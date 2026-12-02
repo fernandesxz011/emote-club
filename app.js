@@ -1,6 +1,7 @@
 import {getRecency, formatAddedDate, recommendEmotesForDocument} from './library.js';
 import {createSessionStore} from './session-store.js';
 import {createPeopleView} from './people.js';
+import {parseArcHeading} from './script-arcs.js';
 'use strict';
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
@@ -48,6 +49,9 @@ let profileNameDirty=false;
 let sceneReading=false;
 let sceneReadVersion=0;
 let sceneAnalysisResults=[];
+let sceneFilteredResults=[];
+let selectedSceneArc='all';
+let sceneAvailableArcs=[];
 let sceneVisibleCount=0;
 const SCENE_PAGE_SIZE=25;
 const peopleView=createPeopleView({requestJSON,onOpenAccount:openProfile,copyId,safeImage});
@@ -84,6 +88,9 @@ function sceneStatus(message,kind='') {
 }
 function clearSceneResults() {
  sceneAnalysisResults=[];
+ sceneFilteredResults=[];
+ selectedSceneArc='all';
+ sceneAvailableArcs=[];
  sceneVisibleCount=0;
  const results=$('#scene-results');
  results.replaceChildren();
@@ -123,9 +130,11 @@ function sceneExpressionMark(label) {
 }
 function createSceneResult(result,catalog) {
   const article=sceneElement('article','scene-result');
+  article.dataset.arc=result.arc?.id||'unassigned';
   const header=sceneElement('header','scene-result-heading');
   const identity=sceneElement('div','scene-result-identity');
   identity.append(sceneElement('span','scene-number',`CENA ${String(result.scene).padStart(2,'0')}`));
+  if(result.arc)identity.append(sceneElement('span','scene-arc-label',result.arc.label));
   const title=sceneElement('h4','',String(result.title||'Expressão da cena').slice(0,180));
   identity.append(title,sceneElement('p','scene-face-label',result.face?.label||'Expressão não identificada'));
   header.append(sceneExpressionMark(result.face?.label||''),identity);
@@ -187,19 +196,20 @@ function appendSceneResults(moveFocus=false) {
  const button=$('#scene-more');
  const catalog=new Map(state.items.map(item=>[String(item.id),item]));
  const fragment=document.createDocumentFragment();
- const nextCount=Math.min(sceneVisibleCount+SCENE_PAGE_SIZE,sceneAnalysisResults.length);
+ const nextCount=Math.min(sceneVisibleCount+SCENE_PAGE_SIZE,sceneFilteredResults.length);
  let firstAdded;
- for(const result of sceneAnalysisResults.slice(sceneVisibleCount,nextCount)) {
+ for(const result of sceneFilteredResults.slice(sceneVisibleCount,nextCount)) {
   const article=createSceneResult(result,catalog);
   if(!firstAdded)firstAdded=article;
   fragment.append(article);
  }
  list.append(fragment);
  sceneVisibleCount=nextCount;
- $('#scene-visible-count').textContent=`Mostrando ${sceneVisibleCount} de ${sceneAnalysisResults.length} ${sceneAnalysisResults.length===1?'cena':'cenas'}`;
- button.disabled=sceneVisibleCount>=sceneAnalysisResults.length;
+ const arcLabel=selectedSceneArc==='all'?'':selectedSceneArc==='unassigned'?' · Sem arco identificado':` · Arco ${selectedSceneArc}`;
+ $('#scene-visible-count').textContent=`Mostrando ${sceneVisibleCount} de ${sceneFilteredResults.length} ${sceneFilteredResults.length===1?'cena':'cenas'}${arcLabel}`;
+ button.disabled=sceneVisibleCount>=sceneFilteredResults.length;
  button.textContent=button.disabled?'Todas as cenas exibidas':'Mostrar mais cenas';
- button.hidden=sceneAnalysisResults.length<=SCENE_PAGE_SIZE;
+ button.hidden=sceneFilteredResults.length<=SCENE_PAGE_SIZE;
  if(moveFocus&&firstAdded) {
   const heading=$('h4',firstAdded);
   heading.tabIndex=-1;
@@ -207,8 +217,21 @@ function appendSceneResults(moveFocus=false) {
   firstAdded.scrollIntoView({block:'start',behavior:'auto'});
  }
 }
-function renderSceneResults(results) {
+function filterSceneArc(value) {
+ const valid=value==='all'||value==='unassigned'&&sceneAnalysisResults.some(scene=>!scene.arc)||sceneAvailableArcs.includes(value);
+ selectedSceneArc=valid?value:'all';
+ sceneFilteredResults=sceneAnalysisResults.filter(scene=>selectedSceneArc==='all'||(selectedSceneArc==='unassigned'?!scene.arc:scene.arc?.id===selectedSceneArc));
+ sceneVisibleCount=0;
+ $('#scene-results-list').replaceChildren();
+ if(!sceneFilteredResults.length)$('#scene-results-list').append(sceneElement('p','scene-no-match','Não encontrei cenas iniciadas com “ROSTO...” neste arco. Confira a coluna D do roteiro.'));
+ const suffix=selectedSceneArc==='all'?(sceneFilteredResults.length===1?' analisada':' analisadas'):selectedSceneArc==='unassigned'?' sem arco identificado':` no Arco ${selectedSceneArc}`;
+ $('#scene-results-title').textContent=`${sceneFilteredResults.length} ${sceneFilteredResults.length===1?'cena':'cenas'}${suffix}`;
+ appendSceneResults();
+}
+function renderSceneResults(results,arcSections=[]) {
  sceneAnalysisResults=results;
+ sceneFilteredResults=results;
+ selectedSceneArc='all';
  sceneVisibleCount=0;
  const heading=sceneElement('h3','scene-results-title',`${results.length} ${results.length===1?'cena analisada':'cenas analisadas'}`);
  heading.id='scene-results-title';
@@ -217,6 +240,27 @@ function renderSceneResults(results) {
  count.setAttribute('role','status');
  count.setAttribute('aria-live','polite');
  const hint=sceneElement('p','scene-document-help','Clique em um emote para copiar o ID. O botão ao lado abre o Roblox.');
+ const arcs=new Map();
+ for(const section of arcSections){const arc=parseArcHeading(`ARCO ${section.arc}`);if(arc&&!arcs.has(arc.id))arcs.set(arc.id,{...arc,count:0});}
+ for(const scene of results)if(scene.arc){const arc=arcs.get(scene.arc.id)||{...scene.arc,count:0};arc.count++;arcs.set(arc.id,arc);}
+ sceneAvailableArcs=[...arcs.keys()];
+ const filter=sceneElement('div','scene-arc-filter');
+ const label=sceneElement('label','','Filtrar por arco');
+ label.htmlFor='scene-arc-filter';
+ const select=sceneElement('select','');
+ select.id='scene-arc-filter';
+ select.setAttribute('aria-controls','scene-results-list');
+ select.setAttribute('aria-describedby','scene-arc-help');
+ const option=(value,text)=>{const node=sceneElement('option','',text);node.value=value;select.append(node);};
+ option('all',`Todos os arcos · ${results.length} ${results.length===1?'cena':'cenas'}`);
+ for(const arc of [...arcs.values()].sort((a,b)=>Number(a.id)-Number(b.id)))option(arc.id,`${arc.label} · ${arc.count} ${arc.count===1?'cena':'cenas'}`);
+ const unassigned=results.filter(scene=>!scene.arc).length;
+ if(arcs.size&&unassigned)option('unassigned',`Sem arco identificado · ${unassigned} ${unassigned===1?'cena':'cenas'}`);
+ select.addEventListener('change',()=>filterSceneArc(select.value));
+ filter.append(label,select);
+ filter.hidden=!arcs.size;
+ const arcHelp=sceneElement('p','scene-arc-help',arcs.size?'Escolha um arco para ver somente suas cenas e sugestões de emotes.':'Nenhum marcador de arco identificado. Todas as cenas estão sendo exibidas.');
+ arcHelp.id='scene-arc-help';
  const list=sceneElement('div','scene-results-list');
  list.id='scene-results-list';
  const actions=sceneElement('div','scene-pagination');
@@ -228,7 +272,7 @@ function renderSceneResults(results) {
  more.addEventListener('click',()=>appendSceneResults(true));
  actions.append(more);
  const root=$('#scene-results');
- root.replaceChildren(heading,count,hint,list,actions);
+ root.replaceChildren(heading,filter,count,arcHelp,hint,list,actions);
  root.hidden=false;
  root.setAttribute('aria-labelledby','scene-results-title');
  appendSceneResults();
@@ -256,10 +300,10 @@ $('#analyze-scenes').addEventListener('click',async()=>{
   const {readPdfScript}=await import('./pdf-reader.js');
   const script=await readPdfScript(file);
   if(version!==sceneReadVersion||input.files?.[0]!==file)return;
-  const results=recommendEmotesForDocument(script.text,state.items,5,script.contextRows);
+  const results=recommendEmotesForDocument(script.text,state.items,5,script.contextRows,script.arcSections);
   if(!results.length)throw new Error('Não encontrei texto para analisar neste documento.');
   if(results.length>500)throw new Error('O roteiro ultrapassa o limite de 500 cenas. Divida o documento e tente novamente.');
-  renderSceneResults(results);
+  renderSceneResults(results,script.arcSections);
   const initialCatalog=state.storage==='shared'?'':' As sugestões usam o acervo inicial, pois o catálogo compartilhado está indisponível.';
   sceneStatus(`${results.length} ${results.length===1?'cena analisada':'cenas analisadas'}. As sugestões consideram somente a emoção do rosto na coluna D; a coluna C fica em “Ver texto da cena”.${initialCatalog}`,'success');
  } catch(error) {
