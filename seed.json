@@ -6261,5 +6261,3900 @@
       "animationIds": [],
       "testedInGame": false
     }
+  },
+  {
+    "id": "89773150666498",
+    "name": "Happy smile",
+    "category": "Feliz",
+    "description": "Sorriso para uma reação positiva e leve.",
+    "tags": [
+      "feliz",
+      "sorriso"
+    ],
+    "creator": "Angels Dreams.",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/89773150666498",
+    "thumbnail": "/assets/emote-89773150666498.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:50.202823+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "96996059906904",
+    "name": "Laughing Hard Emote",
+    "category": "Feliz",
+    "description": "Risada intensa para uma fala engraçada.",
+    "tags": [
+      "feliz",
+      "risada"
+    ],
+    "creator": "KilekoEmotes",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/96996059906904",
+    "thumbnail": "/assets/emote-96996059906904.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:12:59.603503+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "120377955931156",
+    "name": "Shy Smile Pose",
+    "category": "Feliz",
+    "description": "Sorriso tímido para alegria contida.",
+    "tags": [
+      "feliz",
+      "sorriso tímido"
+    ],
+    "creator": "prodbyxvr",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/120377955931156",
+    "thumbnail": "/assets/emote-120377955931156.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:50.593587+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "93667486418150",
+    "name": "Laughing Loudly",
+    "category": "Feliz",
+    "description": "Gargalhada para um momento divertido.",
+    "tags": [
+      "feliz",
+      "gargalhada"
+    ],
+    "creator": "XVII Studios.",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/93667486418150",
+    "thumbnail": "/assets/emote-93667486418150.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:12:59.618133+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "97600663931647",
+    "name": "Smile [ NEW ]",
+    "category": "Feliz",
+    "description": "Sorriso para uma resposta bem-humorada.",
+    "tags": [
+      "feliz",
+      "sorriso"
+    ],
+    "creator": "CLASS1C UGC'S",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/97600663931647",
+    "thumbnail": "/assets/emote-97600663931647.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:50.884853+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "115590261565539",
+    "name": "Shy laugh",
+    "category": "Feliz",
+    "description": "Risada tímida para uma reação discreta.",
+    "tags": [
+      "feliz",
+      "risada tímida"
+    ],
+    "creator": "acidtiara",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/115590261565539",
+    "thumbnail": "/assets/emote-115590261565539.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:50.905628+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "95381088473823",
+    "name": "cute hehe laughing doll idle pose",
+    "category": "Feliz",
+    "description": "Risadinha para um momento de humor leve.",
+    "tags": [
+      "feliz",
+      "risadinha"
+    ],
+    "creator": "maerina",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/95381088473823",
+    "thumbnail": "/assets/emote-95381088473823.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:51.216598+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "121893485712492",
+    "name": "Laughing",
+    "category": "Feliz",
+    "description": "Risada para uma fala divertida.",
+    "tags": [
+      "feliz",
+      "risada"
+    ],
+    "creator": "Create UGC",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/121893485712492",
+    "thumbnail": "/assets/emote-121893485712492.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:51.213835+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "119292936847205",
+    "name": "Laugh Out Loud",
+    "category": "Feliz",
+    "description": "Gargalhada para uma reação de bom humor.",
+    "tags": [
+      "feliz",
+      "gargalhada"
+    ],
+    "creator": "syco ugc",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/119292936847205",
+    "thumbnail": "/assets/emote-119292936847205.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:51.555705+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "112859338876030",
+    "name": "laugh a lot",
+    "category": "Feliz",
+    "description": "Risada prolongada para uma cena engraçada.",
+    "tags": [
+      "feliz",
+      "risada"
+    ],
+    "creator": "Make a big smile!",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/112859338876030",
+    "thumbnail": "/assets/emote-112859338876030.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:51.537233+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "135513377448640",
+    "name": "🎉Mii Cheering🎉",
+    "category": "Muito feliz",
+    "description": "Comemoração para uma conquista empolgante.",
+    "tags": [
+      "muito feliz",
+      "comemoração"
+    ],
+    "creator": "gamernoobub",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/135513377448640",
+    "thumbnail": "/assets/emote-135513377448640.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:51.877526+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "92354116736998",
+    "name": "Happy Cheering",
+    "category": "Muito feliz",
+    "description": "Torcida alegre para uma vitória.",
+    "tags": [
+      "muito feliz",
+      "alegria intensa"
+    ],
+    "creator": "Super Emotes",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/92354116736998",
+    "thumbnail": "/assets/emote-92354116736998.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:51.868474+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "91825914019996",
+    "name": "Jump and Cheer! Knight Studios",
+    "category": "Muito feliz",
+    "description": "Pulo de comemoração para uma conquista.",
+    "tags": [
+      "muito feliz",
+      "pulo alegre"
+    ],
+    "creator": "Knights. Studios",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/91825914019996",
+    "thumbnail": "/assets/emote-91825914019996.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:52.212493+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "91493533146082",
+    "name": "Excited Happy Jumps",
+    "category": "Muito feliz",
+    "description": "Pulos de felicidade para entusiasmo.",
+    "tags": [
+      "muito feliz",
+      "pulos de alegria"
+    ],
+    "creator": "olyx",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/91493533146082",
+    "thumbnail": "/assets/emote-91493533146082.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:52.206478+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "130154140722574",
+    "name": "really happy cheerful jumping emote",
+    "category": "Muito feliz",
+    "description": "Pulos animados para felicidade intensa.",
+    "tags": [
+      "muito feliz",
+      "euforia"
+    ],
+    "creator": "kwarm",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/130154140722574",
+    "thumbnail": "/assets/emote-130154140722574.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:52.504821+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "83362515790472",
+    "name": "Classic Celebration",
+    "category": "Muito feliz",
+    "description": "Celebração clássica para um resultado positivo.",
+    "tags": [
+      "muito feliz",
+      "celebração"
+    ],
+    "creator": "Partey Empire",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/83362515790472",
+    "thumbnail": "/assets/emote-83362515790472.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:52.638919+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "129432639701288",
+    "name": "Silly Celebrating jump",
+    "category": "Muito feliz",
+    "description": "Salto de comemoração para uma surpresa feliz.",
+    "tags": [
+      "muito feliz",
+      "salto alegre"
+    ],
+    "creator": "EFSANETEOX",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/129432639701288",
+    "thumbnail": "/assets/emote-129432639701288.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:52.808162+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "137259285788018",
+    "name": "Excited",
+    "category": "Muito feliz",
+    "description": "Empolgação para uma notícia muito boa.",
+    "tags": [
+      "muito feliz",
+      "empolgação"
+    ],
+    "creator": "Flyntics",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/137259285788018",
+    "thumbnail": "/assets/emote-137259285788018.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:52.979709+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "102088500224444",
+    "name": "Excited Cutie Jumps",
+    "category": "Muito feliz",
+    "description": "Pulinhos de entusiasmo para uma reação animada.",
+    "tags": [
+      "muito feliz",
+      "entusiasmo"
+    ],
+    "creator": "[ Content Deleted 122992017 ]",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/102088500224444",
+    "thumbnail": "/assets/emote-102088500224444.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:53.145882+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "94078224121461",
+    "name": "Little excitement jumps! ♡",
+    "category": "Muito feliz",
+    "description": "Pequenos pulos de alegria para uma fala empolgada.",
+    "tags": [
+      "muito feliz",
+      "alegria intensa"
+    ],
+    "creator": "veinfull",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/94078224121461",
+    "thumbnail": "/assets/emote-94078224121461.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:53.304448+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "85717283943447",
+    "name": "Sad Look [Face expression]",
+    "category": "Triste",
+    "description": "Olhar triste para uma fala abatida.",
+    "tags": [
+      "triste",
+      "olhar triste"
+    ],
+    "creator": "LinkLogicDevs",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/85717283943447",
+    "thumbnail": "/assets/emote-85717283943447.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:53.483830+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "86061538929135",
+    "name": "Disappointed",
+    "category": "Triste",
+    "description": "Decepção para uma notícia desanimadora.",
+    "tags": [
+      "triste",
+      "decepção"
+    ],
+    "creator": "NOTLD",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/86061538929135",
+    "thumbnail": "/assets/emote-86061538929135.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:53.637578+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "103940912369396",
+    "name": "Disappointed Emote",
+    "category": "Triste",
+    "description": "Reação decepcionada para uma expectativa frustrada.",
+    "tags": [
+      "triste",
+      "desapontamento"
+    ],
+    "creator": "Wow Clothes",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/103940912369396",
+    "thumbnail": "/assets/emote-103940912369396.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:53.811439+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "127483833056125",
+    "name": "Cute Sad Disappointed Pose Emote",
+    "category": "Triste",
+    "description": "Pose triste de decepção para uma resposta abatida.",
+    "tags": [
+      "triste",
+      "tristeza"
+    ],
+    "creator": "a peanut butter house",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/127483833056125",
+    "thumbnail": "/assets/emote-127483833056125.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:53.931589+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "107110921454185",
+    "name": "Sad Defeat 😔",
+    "category": "Triste",
+    "description": "Derrota triste para uma cena de frustração.",
+    "tags": [
+      "triste",
+      "derrota"
+    ],
+    "creator": "Kursed Creations",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/107110921454185",
+    "thumbnail": "/assets/emote-107110921454185.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:54.146492+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "112442975014865",
+    "name": "Sad Emote",
+    "category": "Triste",
+    "description": "Tristeza para uma fala sem ânimo.",
+    "tags": [
+      "triste",
+      "abatimento"
+    ],
+    "creator": "EmoteOne",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/112442975014865",
+    "thumbnail": "/assets/emote-112442975014865.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:54.280984+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "125080041527510",
+    "name": "Sad",
+    "category": "Triste",
+    "description": "Reação triste para um momento melancólico.",
+    "tags": [
+      "triste",
+      "melancolia"
+    ],
+    "creator": "Kori style",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/125080041527510",
+    "thumbnail": "/assets/emote-125080041527510.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:54.441796+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "81232510239250",
+    "name": "Sad Curled Up Pose",
+    "category": "Triste",
+    "description": "Pose encolhida para tristeza e vulnerabilidade.",
+    "tags": [
+      "triste",
+      "encolhido"
+    ],
+    "creator": "Super Emotes",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/81232510239250",
+    "thumbnail": "/assets/emote-81232510239250.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:54.915377+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "109205363572884",
+    "name": "Sad Sit - Head on Knees",
+    "category": "Triste",
+    "description": "Cabeça apoiada nos joelhos para abatimento.",
+    "tags": [
+      "triste",
+      "cabeça baixa"
+    ],
+    "creator": "KatzeGames",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/109205363572884",
+    "thumbnail": "/assets/emote-109205363572884.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:54.761748+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "82440767932253",
+    "name": "Upset",
+    "category": "Triste",
+    "description": "Reação chateada para uma fala de desânimo.",
+    "tags": [
+      "triste",
+      "chateado"
+    ],
+    "creator": "Kori style",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/82440767932253",
+    "thumbnail": "/assets/emote-82440767932253.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:55.103899+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "110608689838773",
+    "name": "Sobbing (Crying) ☹️🥺",
+    "category": "Muito triste",
+    "description": "Soluço de choro para tristeza intensa.",
+    "tags": [
+      "muito triste",
+      "soluço"
+    ],
+    "creator": "Ozen's UGC",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/110608689838773",
+    "thumbnail": "/assets/emote-110608689838773.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:55.308797+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "93962991100856",
+    "name": "Boohoo Cry",
+    "category": "Muito triste",
+    "description": "Choro para uma reação de tristeza profunda.",
+    "tags": [
+      "muito triste",
+      "choro"
+    ],
+    "creator": "The Penguins Squad Group",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/93962991100856",
+    "thumbnail": "/assets/emote-93962991100856.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:55.409848+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "100753722354167",
+    "name": "Hiding & Crying",
+    "category": "Muito triste",
+    "description": "Esconder-se chorando para uma cena de vulnerabilidade.",
+    "tags": [
+      "muito triste",
+      "chorando"
+    ],
+    "creator": "Super Emotes",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/100753722354167",
+    "thumbnail": "/assets/emote-100753722354167.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:55.600416+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "118393117990601",
+    "name": "Crying Tantrum",
+    "category": "Muito triste",
+    "description": "Crise de choro para frustração intensa.",
+    "tags": [
+      "muito triste",
+      "crise de choro"
+    ],
+    "creator": "SuperSleepyPenguin",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/118393117990601",
+    "thumbnail": "/assets/emote-118393117990601.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:55.757607+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "84397545992677",
+    "name": "Crying and Sobbing 😭",
+    "category": "Muito triste",
+    "description": "Choro e soluços para sofrimento intenso.",
+    "tags": [
+      "muito triste",
+      "soluçando"
+    ],
+    "creator": "Juno's Animations",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/84397545992677",
+    "thumbnail": "/assets/emote-84397545992677.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:55.939416+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "93343028296969",
+    "name": "Crying (Sobbing)",
+    "category": "Muito triste",
+    "description": "Choro com soluços para uma fala muito triste.",
+    "tags": [
+      "muito triste",
+      "soluço"
+    ],
+    "creator": "Neura",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/93343028296969",
+    "thumbnail": "/assets/emote-93343028296969.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:56.111685+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "123322853900444",
+    "name": "Sobbing",
+    "category": "Muito triste",
+    "description": "Soluçar para uma reação de dor emocional.",
+    "tags": [
+      "muito triste",
+      "choro intenso"
+    ],
+    "creator": "Studio Lucent",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/123322853900444",
+    "thumbnail": "/assets/emote-123322853900444.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:56.267847+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "72563874283215",
+    "name": "Sob 😭",
+    "category": "Muito triste",
+    "description": "Soluço para uma cena de tristeza profunda.",
+    "tags": [
+      "muito triste",
+      "soluçando"
+    ],
+    "creator": "Essentials Co.",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/72563874283215",
+    "thumbnail": "/assets/emote-72563874283215.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:56.487494+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "130209844364472",
+    "name": "Crying and Sobbing",
+    "category": "Muito triste",
+    "description": "Choro e soluços para um momento de desespero.",
+    "tags": [
+      "muito triste",
+      "desespero"
+    ],
+    "creator": "thunatic",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/130209844364472",
+    "thumbnail": "/assets/emote-130209844364472.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:56.614519+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "120585082447726",
+    "name": "Crying In Hands (Sobbing)",
+    "category": "Muito triste",
+    "description": "Chorar com o rosto nas mãos para tristeza intensa.",
+    "tags": [
+      "muito triste",
+      "rosto nas mãos"
+    ],
+    "creator": "EMOTES EMOTES EMOTES",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/120585082447726",
+    "thumbnail": "/assets/emote-120585082447726.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:56.809377+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "97758548682195",
+    "name": "Head Nod",
+    "category": "Confirmação",
+    "description": "Aceno de cabeça para uma resposta afirmativa.",
+    "tags": [
+      "confirmação",
+      "aceno de sim"
+    ],
+    "creator": "WackysYourFriend",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/97758548682195",
+    "thumbnail": "/assets/emote-97758548682195.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:12:59.950128+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 97,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "92126149862237",
+    "name": "Nod of Approval",
+    "category": "Confirmação",
+    "description": "Aceno de cabeça em concordância.",
+    "tags": [
+      "confirmação",
+      "aceno de sim"
+    ],
+    "creator": "Lonestar UGC",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/92126149862237",
+    "thumbnail": "/assets/emote-92126149862237.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:57.149662+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "95529768904817",
+    "name": "Cartoony Nod",
+    "category": "Confirmação",
+    "description": "Aceno cartunesco de cabeça para confirmar.",
+    "tags": [
+      "confirmação",
+      "positivo"
+    ],
+    "creator": "SinSpookin",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/95529768904817",
+    "thumbnail": "/assets/emote-95529768904817.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:12:59.935454+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "119273838020006",
+    "name": "Cute head Nodding Emote",
+    "category": "Confirmação",
+    "description": "Aceno de cabeça para concordar com uma fala.",
+    "tags": [
+      "confirmação",
+      "concordância"
+    ],
+    "creator": "L&K UGC",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/119273838020006",
+    "thumbnail": "/assets/emote-119273838020006.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:13:00.251403+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "92808909764332",
+    "name": "Yes.",
+    "category": "Confirmação",
+    "description": "Resposta de sim para uma confirmação.",
+    "tags": [
+      "confirmação",
+      "sim"
+    ],
+    "creator": "UGC Side Hustle",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/92808909764332",
+    "thumbnail": "/assets/emote-92808909764332.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:13:00.267167+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "86400996382114",
+    "name": "Yes",
+    "category": "Confirmação",
+    "description": "Resposta afirmativa para uma decisão.",
+    "tags": [
+      "confirmação",
+      "aprovação"
+    ],
+    "creator": "TYGER785",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/86400996382114",
+    "thumbnail": "/assets/emote-86400996382114.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:13:00.597708+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "117017204142241",
+    "name": "Yes!",
+    "category": "Confirmação",
+    "description": "Afirmação para aceitar uma proposta.",
+    "tags": [
+      "confirmação",
+      "aceitação"
+    ],
+    "creator": "Bohzah",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/117017204142241",
+    "thumbnail": "/assets/emote-117017204142241.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:13:00.601524+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "128151709241588",
+    "name": "Aura Lean Nod 🙂‍↕️",
+    "category": "Confirmação",
+    "description": "Aceno descontraído de cabeça para uma confirmação.",
+    "tags": [
+      "confirmação",
+      "positivo"
+    ],
+    "creator": "Kursed Creations",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/128151709241588",
+    "thumbnail": "/assets/emote-128151709241588.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:13:00.889758+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "126729884505618",
+    "name": "Relaxed Nonchalant Head Nod 🙂‍↕️ 🎩",
+    "category": "Confirmação",
+    "description": "Aceno relaxado de cabeça para concordar.",
+    "tags": [
+      "confirmação",
+      "concordância"
+    ],
+    "creator": "Kursed Creations",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/126729884505618",
+    "thumbnail": "/assets/emote-126729884505618.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:13:00.922227+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "105491466110769",
+    "name": "cute head nodding vibing sit idle",
+    "category": "Confirmação",
+    "description": "Aceno de cabeça sentado para uma confirmação breve.",
+    "tags": [
+      "confirmação",
+      "sim"
+    ],
+    "creator": "venimous",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/105491466110769",
+    "thumbnail": "/assets/emote-105491466110769.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:13:01.279260+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "85431767439010",
+    "name": "Disappointed Head Shake",
+    "category": "Negação",
+    "description": "Balanço de cabeça em desaprovação.",
+    "tags": [
+      "negação",
+      "balançar cabeça"
+    ],
+    "creator": "Bou_55",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/85431767439010",
+    "thumbnail": "/assets/emote-85431767439010.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:58.575581+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "108062686385190",
+    "name": "[NO] Shaking Head [HEAD ONLY]",
+    "category": "Negação",
+    "description": "Movimento apenas da cabeça para dizer não.",
+    "tags": [
+      "negação",
+      "não"
+    ],
+    "creator": "Keyframe Marketplace",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/108062686385190",
+    "thumbnail": "/assets/emote-108062686385190.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:58.713712+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "98723628875611",
+    "name": "Dissapointed No Head Shake",
+    "category": "Negação",
+    "description": "Negação com a cabeça e decepção.",
+    "tags": [
+      "negação"
+    ],
+    "creator": "Jaykurri",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/98723628875611",
+    "thumbnail": "/assets/emote-98723628875611.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:58.898649+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 65,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "96775205670355",
+    "name": "Shaking one's head",
+    "category": "Negação",
+    "description": "Balanço de cabeça para discordar.",
+    "tags": [
+      "negação",
+      "discordância"
+    ],
+    "creator": "Coraline and the World of Emotes",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/96775205670355",
+    "thumbnail": "/assets/emote-96775205670355.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:59.049712+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "112652023957397",
+    "name": "Fast Head Shake",
+    "category": "Negação",
+    "description": "Balanço rápido de cabeça para recusar.",
+    "tags": [
+      "negação",
+      "recusa"
+    ],
+    "creator": "angelsarchive",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/112652023957397",
+    "thumbnail": "/assets/emote-112652023957397.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:59.237593+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "75260497835875",
+    "name": "Crossed Arms Shake Head No",
+    "category": "Negação",
+    "description": "Braços cruzados e cabeça negando para discordância.",
+    "tags": [
+      "negação",
+      "discordância"
+    ],
+    "creator": "ZX fits",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/75260497835875",
+    "thumbnail": "/assets/emote-75260497835875.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:59.389572+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "105402674046740",
+    "name": "Shake My Head",
+    "category": "Negação",
+    "description": "Balanço de cabeça para desaprovação.",
+    "tags": [
+      "negação",
+      "desaprovação"
+    ],
+    "creator": "Yourius",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/105402674046740",
+    "thumbnail": "/assets/emote-105402674046740.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:01.358493+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": true,
+      "payloadAccess": "verified",
+      "animationIds": [
+        "90137023810759"
+      ],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "120538195527210",
+    "name": "Idle Playful Head Shaking ♥",
+    "category": "Negação",
+    "description": "Balanço de cabeça brincalhão para uma recusa leve.",
+    "tags": [
+      "negação",
+      "não"
+    ],
+    "creator": "Ai Tiam <3’",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/120538195527210",
+    "thumbnail": "/assets/emote-120538195527210.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:09:59.712594+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "106103380424459",
+    "name": "No Nodding",
+    "category": "Negação",
+    "description": "Movimento de cabeça para sinalizar não.",
+    "tags": [
+      "negação",
+      "reprovação"
+    ],
+    "creator": "16kRoberto's Group",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/106103380424459",
+    "thumbnail": "/assets/emote-106103380424459.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:13:01.261229+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "132930406353963",
+    "name": "Сrazy Head Shake",
+    "category": "Negação",
+    "description": "Balanço intenso de cabeça para rejeitar uma ideia.",
+    "tags": [
+      "negação",
+      "rejeição"
+    ],
+    "creator": "Lucky Emotes!",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/132930406353963",
+    "thumbnail": "/assets/emote-132930406353963.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:13:01.593299+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "126852945647496",
+    "name": "Cute Angry Anime Pose (Dynamic Head)",
+    "category": "Raiva",
+    "description": "Pose irritada com indicação de cabeça dinâmica no catálogo.",
+    "tags": [
+      "raiva",
+      "irritação"
+    ],
+    "creator": "Flobodos",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/126852945647496",
+    "thumbnail": "/assets/emote-126852945647496.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:00.675503+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "83285992830248",
+    "name": "Angry Cross Arms Idle",
+    "category": "Raiva",
+    "description": "Braços cruzados para uma reação contrariada.",
+    "tags": [
+      "raiva",
+      "contrariado"
+    ],
+    "creator": "prodbyxvr",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/83285992830248",
+    "thumbnail": "/assets/emote-83285992830248.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:00.974570+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "136188611265380",
+    "name": "Angry Cute Tsundere 😡",
+    "category": "Raiva",
+    "description": "Irritação para uma fala de impaciência.",
+    "tags": [
+      "raiva"
+    ],
+    "creator": "Catova",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/136188611265380",
+    "thumbnail": "/assets/emote-136188611265380.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:01.311787+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "104720248573495",
+    "name": "😡 Cute Angry Tsundere Idle [LOOP] 😡",
+    "category": "Raiva",
+    "description": "Pose irritada para uma resposta brava.",
+    "tags": [
+      "raiva",
+      "bravo"
+    ],
+    "creator": "Cinful",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/104720248573495",
+    "thumbnail": "/assets/emote-104720248573495.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:01.629330+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "111450000126126",
+    "name": "Cute Angry Tsundere Hmph!",
+    "category": "Raiva",
+    "description": "Reação de contrariedade para uma fala irritada.",
+    "tags": [
+      "raiva",
+      "contrariedade"
+    ],
+    "creator": "55Epaa",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/111450000126126",
+    "thumbnail": "/assets/emote-111450000126126.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:01.688488+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "129363932971126",
+    "name": "Cute Angry Pout Idle",
+    "category": "Raiva",
+    "description": "Bico irritado para uma reação de desagrado.",
+    "tags": [
+      "raiva",
+      "bico"
+    ],
+    "creator": "TaleOfScripting's UGC",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/129363932971126",
+    "thumbnail": "/assets/emote-129363932971126.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:01.965392+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "124873399037541",
+    "name": "♡︎ : anime angry hmph",
+    "category": "Raiva",
+    "description": "Reação irritada para uma fala de protesto.",
+    "tags": [
+      "raiva",
+      "protesto"
+    ],
+    "creator": "paranoіd",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/124873399037541",
+    "thumbnail": "/assets/emote-124873399037541.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:02.008652+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "140641208735697",
+    "name": "Cute Shy Angry Look",
+    "category": "Raiva",
+    "description": "Olhar irritado para uma reação contida.",
+    "tags": [
+      "raiva",
+      "olhar bravo"
+    ],
+    "creator": "TΛCORA",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/140641208735697",
+    "thumbnail": "/assets/emote-140641208735697.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:02.275636+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "95352206745737",
+    "name": "Cute Frustrated Anime Rage",
+    "category": "Raiva",
+    "description": "Frustração intensa para uma cena de raiva.",
+    "tags": [
+      "raiva",
+      "frustração"
+    ],
+    "creator": "daniellla",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/95352206745737",
+    "thumbnail": "/assets/emote-95352206745737.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:02.345432+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "74718604621413",
+    "name": "Cute Angry Idle 😡",
+    "category": "Raiva",
+    "description": "Pose de irritação para uma fala zangada.",
+    "tags": [
+      "raiva",
+      "zangado"
+    ],
+    "creator": "how did we get here..",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/74718604621413",
+    "thumbnail": "/assets/emote-74718604621413.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:02.610290+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "124594509997508",
+    "name": "Shocked",
+    "category": "Surpresa",
+    "description": "Choque para uma notícia inesperada.",
+    "tags": [
+      "surpresa",
+      "choque"
+    ],
+    "creator": "byesharp",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/124594509997508",
+    "thumbnail": "/assets/emote-124594509997508.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:02.639951+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "106030934291282",
+    "name": "Shock Gasp",
+    "category": "Surpresa",
+    "description": "Espanto para uma revelação repentina.",
+    "tags": [
+      "surpresa",
+      "espanto"
+    ],
+    "creator": "EmotiXS",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/106030934291282",
+    "thumbnail": "/assets/emote-106030934291282.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:02.949345+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 1,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "83400377790314",
+    "name": "In Shock",
+    "category": "Surpresa",
+    "description": "Reação de choque para uma cena inesperada.",
+    "tags": [
+      "surpresa",
+      "chocado"
+    ],
+    "creator": "Angels Dreams.",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/83400377790314",
+    "thumbnail": "/assets/emote-83400377790314.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:02.934751+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "75731329695536",
+    "name": ". ‿ ♡ adorable shocked profile pose",
+    "category": "Surpresa",
+    "description": "Pose espantada para uma reação de surpresa.",
+    "tags": [
+      "surpresa",
+      "surpreso"
+    ],
+    "creator": "valentiny",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/75731329695536",
+    "thumbnail": "/assets/emote-75731329695536.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:13:01.639398+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "126551042836664",
+    "name": "Shocked animation",
+    "category": "Surpresa",
+    "description": "Reação assustada para um acontecimento inesperado.",
+    "tags": [
+      "surpresa"
+    ],
+    "creator": "Qu_arez",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/126551042836664",
+    "thumbnail": "/assets/emote-126551042836664.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:03.271315+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "88840543496799",
+    "name": "⚡ SHOCKED ⚡",
+    "category": "Surpresa",
+    "description": "Choque para uma fala de espanto.",
+    "tags": [
+      "surpresa",
+      "espanto"
+    ],
+    "creator": "Ozen's UGC",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/88840543496799",
+    "thumbnail": "/assets/emote-88840543496799.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:03.550527+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "126846437320712",
+    "name": "♡ ꒰ Cute Shocked Reaching Out Pose",
+    "category": "Surpresa",
+    "description": "Pose de choque com os braços estendidos.",
+    "tags": [
+      "surpresa",
+      "choque"
+    ],
+    "creator": "bwunsy",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/126846437320712",
+    "thumbnail": "/assets/emote-126846437320712.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:13:01.889311+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "104281058203639",
+    "name": "cute shocked gasping idle pose",
+    "category": "Surpresa",
+    "description": "Pose de espanto para uma reação de surpresa.",
+    "tags": [
+      "surpresa",
+      "boquiaberto"
+    ],
+    "creator": "unuki",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/104281058203639",
+    "thumbnail": "/assets/emote-104281058203639.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:03.886431+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "105055059220681",
+    "name": "Cute Shocked Kawaii Profile Idle Pose",
+    "category": "Surpresa",
+    "description": "Pose surpresa para uma notícia inesperada.",
+    "tags": [
+      "surpresa"
+    ],
+    "creator": "yushu",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/105055059220681",
+    "thumbnail": "/assets/emote-105055059220681.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:03.925935+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "107438280530673",
+    "name": "cutesy shocked idle pose",
+    "category": "Surpresa",
+    "description": "Pose de choque para uma fala espantada.",
+    "tags": [
+      "surpresa",
+      "chocado"
+    ],
+    "creator": "Famousprincessnation studios",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/107438280530673",
+    "thumbnail": "/assets/emote-107438280530673.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:04.201149+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "135974351161463",
+    "name": "X-Step Shuffle Dance",
+    "category": "Dança",
+    "description": "Dança X-Step Shuffle para uma cena com ritmo.",
+    "tags": [
+      "dança",
+      "shuffle"
+    ],
+    "creator": "CYP2E1",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/135974351161463",
+    "thumbnail": "/assets/emote-135974351161463.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:04.265053+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "97472187853216",
+    "name": "Cupid Shuffle",
+    "category": "Dança",
+    "description": "Cupid Shuffle para uma sequência de dança.",
+    "tags": [
+      "dança",
+      "shuffle"
+    ],
+    "creator": "JDragonL's UGC",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/97472187853216",
+    "thumbnail": "/assets/emote-97472187853216.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:04.523144+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "103812361950641",
+    "name": "(NEW) Electro Shuffle",
+    "category": "Dança",
+    "description": "Electro Shuffle para uma cena animada.",
+    "tags": [
+      "dança",
+      "electro"
+    ],
+    "creator": "#tusio",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/103812361950641",
+    "thumbnail": "/assets/emote-103812361950641.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:04.610574+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "105907190407213",
+    "name": "Jumpstyle Shuffle",
+    "category": "Dança",
+    "description": "Jumpstyle Shuffle para uma cena dançante.",
+    "tags": [
+      "dança",
+      "jumpstyle"
+    ],
+    "creator": "LensEmote",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/105907190407213",
+    "thumbnail": "/assets/emote-105907190407213.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:04.894611+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "123152773137199",
+    "name": "Street Shuffle Dance",
+    "category": "Dança",
+    "description": "Street Shuffle para uma sequência de dança.",
+    "tags": [
+      "dança",
+      "dança de rua"
+    ],
+    "creator": "acidtiara",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/123152773137199",
+    "thumbnail": "/assets/emote-123152773137199.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:04.941962+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "137450146966726",
+    "name": "Top Rock Groove Setalcix",
+    "category": "Dança",
+    "description": "Top Rock Groove para uma cena de dança.",
+    "tags": [
+      "dança",
+      "top rock"
+    ],
+    "creator": "Setalcix Emote Creations",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/137450146966726",
+    "thumbnail": "/assets/emote-137450146966726.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:05.233125+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "113242187372064",
+    "name": "Wavy Groove Dance",
+    "category": "Dança",
+    "description": "Wavy Groove para uma cena com balanço.",
+    "tags": [
+      "dança",
+      "groove"
+    ],
+    "creator": "Ozen's UGC",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/113242187372064",
+    "thumbnail": "/assets/emote-113242187372064.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:05.274890+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "133462388819570",
+    "name": "Smooth Bounce Groove - Emote",
+    "category": "Dança",
+    "description": "Smooth Bounce Groove para uma sequência de dança.",
+    "tags": [
+      "dança",
+      "groove"
+    ],
+    "creator": "RBXgames1230",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/133462388819570",
+    "thumbnail": "/assets/emote-133462388819570.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:05.569941+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "122430083397424",
+    "name": "Let's Groove Tonight (In Tempo)",
+    "category": "Dança",
+    "description": "Let’s Groove Tonight para uma cena de dança.",
+    "tags": [
+      "dança",
+      "groove"
+    ],
+    "creator": "sushiseya",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/122430083397424",
+    "thumbnail": "/assets/emote-122430083397424.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:05.594501+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "138490641984857",
+    "name": "Head in the Groove",
+    "category": "Dança",
+    "description": "Head in the Groove para uma cena com ritmo.",
+    "tags": [
+      "dança"
+    ],
+    "creator": "Space Ethereal",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/138490641984857",
+    "thumbnail": "/assets/emote-138490641984857.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:05.986913+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "83950091677456",
+    "name": "cute greetings wave",
+    "category": "Cumprimentos",
+    "description": "Aceno de boas-vindas para cumprimentar.",
+    "tags": [
+      "cumprimentos",
+      "aceno"
+    ],
+    "creator": "Pity",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/83950091677456",
+    "thumbnail": "/assets/emote-83950091677456.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:05.961616+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 105,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "111972708539890",
+    "name": "Elegant Casual Greeting",
+    "category": "Cumprimentos",
+    "description": "Cumprimento casual para uma chegada.",
+    "tags": [
+      "cumprimentos",
+      "boas-vindas"
+    ],
+    "creator": "Drew Original UGC",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/111972708539890",
+    "thumbnail": "/assets/emote-111972708539890.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:06.329680+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "71555837867329",
+    "name": "NPC Greeting",
+    "category": "Cumprimentos",
+    "description": "Saudação para iniciar uma conversa.",
+    "tags": [
+      "cumprimentos",
+      "saudação"
+    ],
+    "creator": "Ambience Moon",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/71555837867329",
+    "thumbnail": "/assets/emote-71555837867329.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:06.327740+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "135030421704027",
+    "name": "Cool & Cute Greeting",
+    "category": "Cumprimentos",
+    "description": "Cumprimento descontraído para uma apresentação.",
+    "tags": [
+      "cumprimentos",
+      "olá"
+    ],
+    "creator": "Haririkuro's house",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/135030421704027",
+    "thumbnail": "/assets/emote-135030421704027.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:06.705608+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "124957385562970",
+    "name": "Cute Greeting",
+    "category": "Cumprimentos",
+    "description": "Saudação amigável para receber alguém.",
+    "tags": [
+      "cumprimentos",
+      "cumprimento"
+    ],
+    "creator": "Angels Dreams.",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/124957385562970",
+    "thumbnail": "/assets/emote-124957385562970.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:06.666954+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "80587731934424",
+    "name": "Cute Cheerful energetic Bouncy Greeting hello wave",
+    "category": "Cumprimentos",
+    "description": "Aceno animado para uma chegada alegre.",
+    "tags": [
+      "cumprimentos",
+      "aceno alegre"
+    ],
+    "creator": "SleepyAng3l",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/80587731934424",
+    "thumbnail": "/assets/emote-80587731934424.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:06.983781+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "71499293856228",
+    "name": "Japanese Greeting! (Konnichiwa / こんにちは)",
+    "category": "Cumprimentos",
+    "description": "Saudação japonesa para uma apresentação respeitosa.",
+    "tags": [
+      "cumprimentos",
+      "reverência"
+    ],
+    "creator": "Emote Dance",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/71499293856228",
+    "thumbnail": "/assets/emote-71499293856228.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:07.050377+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "88738094720907",
+    "name": "Japanese greeting bow",
+    "category": "Cumprimentos",
+    "description": "Reverência de cumprimento para receber alguém.",
+    "tags": [
+      "cumprimentos",
+      "reverência"
+    ],
+    "creator": "OTOMEIKO",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/88738094720907",
+    "thumbnail": "/assets/emote-88738094720907.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:07.320934+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "96698229822733",
+    "name": "Welcoming Salute",
+    "category": "Cumprimentos",
+    "description": "Saudação de boas-vindas para uma chegada.",
+    "tags": [
+      "cumprimentos",
+      "saudação"
+    ],
+    "creator": "ISG Gaming",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/96698229822733",
+    "thumbnail": "/assets/emote-96698229822733.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:07.382304+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ExperiencesDevApiOnly",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "122407471960652",
+    "name": "✨ Wave / Salute! ✨",
+    "category": "Cumprimentos",
+    "description": "Aceno de saudação para uma resposta de olá.",
+    "tags": [
+      "cumprimentos",
+      "olá"
+    ],
+    "creator": "FANTASYhero1000",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/122407471960652",
+    "thumbnail": "/assets/emote-122407471960652.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:07.653975+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "84099361360446",
+    "name": "Sleepy Dozing Off - AFK Sleep Emote",
+    "category": "Descanso",
+    "description": "Cochilo para uma pausa sonolenta.",
+    "tags": [
+      "descanso",
+      "cochilo"
+    ],
+    "creator": "Grinlight Studio",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/84099361360446",
+    "thumbnail": "/assets/emote-84099361360446.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:07.713773+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "140070150861376",
+    "name": "Sleeping",
+    "category": "Descanso",
+    "description": "Sono para uma cena de descanso.",
+    "tags": [
+      "descanso",
+      "dormindo"
+    ],
+    "creator": "Kori style",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/140070150861376",
+    "thumbnail": "/assets/emote-140070150861376.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:07.941787+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "128846867757427",
+    "name": "Casually Resting",
+    "category": "Descanso",
+    "description": "Repouso casual para uma pausa tranquila.",
+    "tags": [
+      "descanso",
+      "repouso"
+    ],
+    "creator": "Evelyn's Emote Group",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/128846867757427",
+    "thumbnail": "/assets/emote-128846867757427.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:08.038660+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "91055083511272",
+    "name": "Relaxed Rest",
+    "category": "Descanso",
+    "description": "Descanso relaxado para uma cena de calma.",
+    "tags": [
+      "descanso",
+      "relaxado"
+    ],
+    "creator": "55Epa",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/91055083511272",
+    "thumbnail": "/assets/emote-91055083511272.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:08.269853+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "92521799811738",
+    "name": "Sitting Rest",
+    "category": "Descanso",
+    "description": "Descanso sentado para uma pausa.",
+    "tags": [
+      "descanso",
+      "sentado"
+    ],
+    "creator": "Aeroqus",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/92521799811738",
+    "thumbnail": "/assets/emote-92521799811738.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:08.394653+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "77304986121187",
+    "name": "Comfortably Resting",
+    "category": "Descanso",
+    "description": "Repouso confortável para uma pausa tranquila.",
+    "tags": [
+      "descanso",
+      "conforto"
+    ],
+    "creator": "55Epa",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/77304986121187",
+    "thumbnail": "/assets/emote-77304986121187.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:08.604237+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "82204146992802",
+    "name": "Resting On Side",
+    "category": "Descanso",
+    "description": "Descanso de lado para um momento de repouso.",
+    "tags": [
+      "descanso"
+    ],
+    "creator": "Silent Xiu UGC",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/82204146992802",
+    "thumbnail": "/assets/emote-82204146992802.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:08.726167+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopOnly",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "93903979507056",
+    "name": "Relaxed Sit",
+    "category": "Descanso",
+    "description": "Sentar relaxado para uma cena de descanso.",
+    "tags": [
+      "descanso",
+      "relaxado"
+    ],
+    "creator": "Whitewood",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/93903979507056",
+    "thumbnail": "/assets/emote-93903979507056.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:08.944999+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "112523725797453",
+    "name": "Peaceful Relaxed Sit",
+    "category": "Descanso",
+    "description": "Sentar em paz para uma pausa serena.",
+    "tags": [
+      "descanso",
+      "serenidade"
+    ],
+    "creator": "Emote Wheel",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/112523725797453",
+    "thumbnail": "/assets/emote-112523725797453.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:09.064236+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "77738189540919",
+    "name": "Casual Slouch Resting Sit",
+    "category": "Descanso",
+    "description": "Sentar descontraído para uma pausa de descanso.",
+    "tags": [
+      "descanso",
+      "descontraído"
+    ],
+    "creator": "EMOTES EMOTES EMOTES",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/77738189540919",
+    "thumbnail": "/assets/emote-77738189540919.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:09.259751+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "128231680476086",
+    "name": "cower",
+    "category": "Medo",
+    "description": "Encolher-se para uma reação de medo.",
+    "tags": [
+      "medo",
+      "encolhido"
+    ],
+    "creator": "xzyfs0",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/128231680476086",
+    "thumbnail": "/assets/emote-128231680476086.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:09.395670+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "79821565840911",
+    "name": "[R6 Converter] Cower / Scared",
+    "category": "Medo",
+    "description": "Pose de medo em versão R6 indicada no catálogo.",
+    "tags": [
+      "medo",
+      "assustado"
+    ],
+    "creator": "J4deMTF",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/79821565840911",
+    "thumbnail": "/assets/emote-79821565840911.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:09.572965+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "118686056577431",
+    "name": "Nervous Shaking",
+    "category": "Medo",
+    "description": "Tremor de nervosismo para uma cena de tensão.",
+    "tags": [
+      "medo",
+      "tremendo"
+    ],
+    "creator": "Harmonic Series",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/118686056577431",
+    "thumbnail": "/assets/emote-118686056577431.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:09.697699+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 70,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "73162856732839",
+    "name": "Nervous Shake",
+    "category": "Medo",
+    "description": "Tremor nervoso para uma reação insegura.",
+    "tags": [
+      "medo",
+      "nervosismo"
+    ],
+    "creator": "Emotes Galore",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/73162856732839",
+    "thumbnail": "/assets/emote-73162856732839.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:09.902975+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "83242380418844",
+    "name": "Nervous Look Around - Shy AFK Emote",
+    "category": "Medo",
+    "description": "Olhar ao redor com nervosismo para tensão.",
+    "tags": [
+      "medo",
+      "olhar nervoso"
+    ],
+    "creator": "Grinlight Studio",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/83242380418844",
+    "thumbnail": "/assets/emote-83242380418844.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:10.014878+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "109256793575307",
+    "name": "nervous arm rub pose",
+    "category": "Medo",
+    "description": "Esfregar o braço com nervosismo para insegurança.",
+    "tags": [
+      "medo",
+      "insegurança"
+    ],
+    "creator": "littl'",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/109256793575307",
+    "thumbnail": "/assets/emote-109256793575307.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:10.218214+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "118010965657875",
+    "name": "♡: Worried Shy Nervous Cutesy Anime Pose Idle :♡",
+    "category": "Medo",
+    "description": "Pose preocupada para uma fala apreensiva.",
+    "tags": [
+      "medo",
+      "preocupação"
+    ],
+    "creator": "іnnocent",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/118010965657875",
+    "thumbnail": "/assets/emote-118010965657875.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:10.340165+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "73409522372867",
+    "name": "nervous",
+    "category": "Medo",
+    "description": "Nervosismo para uma reação de apreensão.",
+    "tags": [
+      "medo",
+      "apreensão"
+    ],
+    "creator": "u5y",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/73409522372867",
+    "thumbnail": "/assets/emote-73409522372867.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:10.572291+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "94183342819334",
+    "name": "nervous little stance",
+    "category": "Medo",
+    "description": "Postura nervosa para uma fala insegura.",
+    "tags": [
+      "medo",
+      "tensão"
+    ],
+    "creator": "littl'",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/94183342819334",
+    "thumbnail": "/assets/emote-94183342819334.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:10.682517+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "79077664895558",
+    "name": "♡ Nervous Idle Pose ♡",
+    "category": "Medo",
+    "description": "Pose nervosa para uma reação de medo contido.",
+    "tags": [
+      "medo",
+      "medo contido"
+    ],
+    "creator": "୨୧ LaLaLand ୨୧",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/79077664895558",
+    "thumbnail": "/assets/emote-79077664895558.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:10.934297+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "132266682502123",
+    "name": "Confident",
+    "category": "Confiança",
+    "description": "Confiança para uma fala decidida.",
+    "tags": [
+      "confiança",
+      "confiante"
+    ],
+    "creator": ".Only Emotes",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/132266682502123",
+    "thumbnail": "/assets/emote-132266682502123.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:11.021155+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "84534639528501",
+    "name": "✅ Confidence Emote",
+    "category": "Confiança",
+    "description": "Postura de confiança para uma resposta segura.",
+    "tags": [
+      "confiança",
+      "segurança"
+    ],
+    "creator": "Nightmare Wears",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/84534639528501",
+    "thumbnail": "/assets/emote-84534639528501.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:11.246115+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 130,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "85537320109829",
+    "name": "Confidence Hands on hips Idle",
+    "category": "Confiança",
+    "description": "Mãos na cintura para uma postura confiante.",
+    "tags": [
+      "confiança",
+      "mãos na cintura"
+    ],
+    "creator": "MIDPIOYLOVER",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/85537320109829",
+    "thumbnail": "/assets/emote-85537320109829.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:11.352228+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "90954524821152",
+    "name": "Confidence",
+    "category": "Confiança",
+    "description": "Confiança para uma cena de determinação.",
+    "tags": [
+      "confiança",
+      "determinação"
+    ],
+    "creator": "Y6sir",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/90954524821152",
+    "thumbnail": "/assets/emote-90954524821152.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:11.587311+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "126097140079340",
+    "name": "Poise Confidence Idle",
+    "category": "Confiança",
+    "description": "Postura firme para uma fala segura.",
+    "tags": [
+      "confiança",
+      "firmeza"
+    ],
+    "creator": "Miracle Motion",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/126097140079340",
+    "thumbnail": "/assets/emote-126097140079340.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:11.673600+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "114862740347486",
+    "name": "Rihanna's Confident Crossed arms Profile Pose",
+    "category": "Confiança",
+    "description": "Braços cruzados para uma postura de autoconfiança.",
+    "tags": [
+      "confiança",
+      "autoconfiança"
+    ],
+    "creator": "verssace",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/114862740347486",
+    "thumbnail": "/assets/emote-114862740347486.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:11.929532+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 60,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "133300689430739",
+    "name": "R6 Idle Pose | Proud Showoff",
+    "category": "Confiança",
+    "description": "Pose orgulhosa em versão R6 indicada no catálogo.",
+    "tags": [
+      "confiança",
+      "orgulho"
+    ],
+    "creator": "「Onigiri」",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/133300689430739",
+    "thumbnail": "/assets/emote-133300689430739.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:12.005496+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "104612775997327",
+    "name": "Show Off Confident Dance",
+    "category": "Confiança",
+    "description": "Dança de exibição para uma cena de autoconfiança.",
+    "tags": [
+      "confiança",
+      "exibição"
+    ],
+    "creator": "[ Content Deleted 122992017 ]",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/104612775997327",
+    "thumbnail": "/assets/emote-104612775997327.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:12.243413+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "139950728717721",
+    "name": "Arnold Flex",
+    "category": "Confiança",
+    "description": "Flexão de músculos para uma postura de confiança.",
+    "tags": [
+      "confiança",
+      "força"
+    ],
+    "creator": "KilekoEmotes",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/139950728717721",
+    "thumbnail": "/assets/emote-139950728717721.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:12.305252+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
+  },
+  {
+    "id": "74248485441791",
+    "name": "Flex Your Muscles 💪",
+    "category": "Confiança",
+    "description": "Exibir os músculos para uma cena de autoconfiança.",
+    "tags": [
+      "confiança"
+    ],
+    "creator": "Rolimon's x CrimsonHeart",
+    "verified": true,
+    "source": "https://www.roblox.com/catalog/74248485441791",
+    "thumbnail": "/assets/emote-74248485441791.png",
+    "addedBy": null,
+    "createdAt": "2026-12-02T23:14:20.699Z",
+    "verifiedAt": "2026-12-02",
+    "testedInGame": false,
+    "validation": {
+      "checkedAt": "2026-12-02T23:10:12.559428+00:00",
+      "assetType": 61,
+      "thumbnailState": "Completed",
+      "isPurchasable": null,
+      "listedPrice": 55,
+      "saleLocationType": "ShopAndAllExperiences",
+      "payloadAuditPassed": false,
+      "payloadAccess": "authentication-required",
+      "animationIds": [],
+      "testedInGame": false
+    }
   }
 ]
