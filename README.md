@@ -18,6 +18,8 @@ Para Google Planilhas, exporte a tabela como PDF com a grade e as colunas visív
 
 Clique na imagem ou no nome de uma sugestão para copiar seu ID. O botão ao lado abre a página oficial do emote no Roblox.
 
+Depois da análise, use **Filtrar por arco** para mostrar apenas as cenas e sugestões de um arco, como **Arco 3**. Os cabeçalhos `ARCO 1`, `ARCO 2` etc. identificam o início de cada trecho, inclusive quando a tabela continua nas páginas seguintes. A seleção informa a quantidade de cenas do arco e mantém a paginação em grupos de 25. **Todos os arcos** restaura o roteiro completo; cenas sem associação segura ficam em **Sem arco identificado**. Sem marcadores, todas as cenas continuam disponíveis. A identificação do arco organiza os resultados e não altera a escolha da emoção na coluna D.
+
 ## Pessoas e coleções
 
 A aba **Pessoas** permite buscar contas, abrir perfis e consultar as abas **Enviados** e **Salvos**. Essa área exige login e fica disponível para todos os usuários cadastrados. As coleções salvas são visíveis aos demais membros conectados; salvar ou remover um emote continua alterando somente a coleção da própria conta.

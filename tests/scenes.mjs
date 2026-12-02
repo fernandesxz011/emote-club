@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {recommendEmotesForDocument} from '../library.js';
+import {parseArcHeading} from '../script-arcs.js';
 
 const happy = Array.from({length: 7}, (_, index) => ({
   id: String(111111 + index), name: 'Happy ' + index, category: index % 2 ? 'Muito feliz' : 'Feliz',
@@ -239,4 +240,124 @@ test('facial metadata and the specified emotion rank compatible emotes without a
   assert.equal(scene.recommendations.length, 5);
   assert.deepEqual(scene.recommendations.slice(0, 2).map(item => item.id), ['900003', '900004']);
   assert.ok(scene.recommendations.every(item => item.category === 'Surpresa'));
+});
+
+test('arc headings have canonical identities and reject incidental mentions or invalid numbers', () => {
+  for (const heading of ['ARCO 3', 'arco3', 'ARCO: 03', 'ARCO 003 - Um novo começo', 'ARCO III', 'ARCO iii: Um novo começo']) {
+    assert.deepEqual(parseArcHeading(heading), {id: '3', label: 'Arco 3'}, heading);
+  }
+  assert.deepEqual(parseArcHeading('ARCO XXX'), {id: '30', label: 'Arco 30'});
+  for (const value of ['CONTAGEM ARCO', 'ARCO E FLECHA', 'MESMO TAKE DO ARCO 9', 'No arco 3', 'ARCO 3 tem 60 takes', 'ROSTO FELIZ no ARCO 3', 'ARCO 0', 'ARCO 1000000', 'ARCO IIV', 'ARCO IIII', 'ARCO 3\nROSTO FELIZ', null, {}]) {
+    assert.equal(parseArcHeading(value), null, String(value));
+  }
+});
+
+test('standalone arc headings group their following scenes without becoming take text or changing emotions', () => {
+  const d = 'ROSTO TRISTE\nUma pausa.\nARCO 003 - A chegada\nROSTO FELIZ\nPega um arco e flecha.\nARCO 30\nROSTO BRAVO';
+  const scenes = recommendEmotesForDocument(d, catalog);
+  assert.equal(scenes.length, 3);
+  assert.equal(scenes[0].arc, undefined);
+  assert.deepEqual(scenes[1].arc, {id: '3', label: 'Arco 3'});
+  assert.deepEqual(scenes[2].arc, {id: '30', label: 'Arco 30'});
+  assert.equal(scenes[1].scene, 2);
+  assert.ok(scenes[1].recommendations.every(item => ['Feliz', 'Muito feliz'].includes(item.category)));
+  assert.doesNotMatch(scenes[0].description, /ARCO|chegada/);
+  assert.doesNotMatch(scenes[1].description, /ARCO 30/);
+  assert.match(scenes[1].description, /arco e flecha/);
+});
+
+test('a 60-take arc is distinct from arc 30 and repeated headings do not create extra scenes', () => {
+  const d = 'ARCO 2\nROSTO BRAVO\nARCO 3\n' + 'ROSTO FELIZ\n'.repeat(30) + 'ARCO 03\n' + 'ROSTO FELIZ\n'.repeat(30) + 'ARCO 30\nROSTO TRISTE';
+  const scenes = recommendEmotesForDocument(d, catalog);
+  const selected = scenes.filter(scene => scene.arc?.id === '3');
+  assert.equal(scenes.length, 62);
+  assert.equal(selected.length, 60);
+  assert.deepEqual([selected[0].scene, selected.at(-1).scene], [2, 61]);
+  assert.ok(selected.every(scene => scene.recommendations.length === 5));
+  assert.equal(scenes.at(-1).arc.id, '30');
+});
+
+test('arc metadata uses the actual facial heading offset and cannot be derived from column C', () => {
+  const d = 'Apresentação antes da primeira cena.\r\n   ROSTO FELIZ\r\nUma pausa.\r\nROSTO BRAVO';
+  const first = d.indexOf('ROSTO FELIZ');
+  const second = d.indexOf('ROSTO BRAVO');
+  const sections = [{start: first, end: second, arc: '003', label: '<img src=x>'}, {start: second, end: d.length, arc: '30'}];
+  const context = [{start: 0, end: d.length, text: 'ARCO 99\nROSTO TRISTE'}];
+  const before = JSON.stringify(sections);
+  const scenes = recommendEmotesForDocument(d, catalog, 5, context, sections);
+  assert.deepEqual(scenes.map(scene => scene.arc), [{id: '3', label: 'Arco 3'}, {id: '30', label: 'Arco 30'}]);
+  assert.equal(scenes[0].face.emoji, '😄');
+  assert.equal(scenes[1].face.emoji, '😠');
+  assert.equal(scenes[0].columnC, context[0].text);
+  assert.equal(JSON.stringify(sections), before);
+  assert.equal(recommendEmotesForDocument(d, catalog, 5, context)[0].arc, undefined);
+});
+
+test('metadata arcs preserve unassigned scenes and gaps instead of guessing from other scene text', () => {
+  const d = 'ROSTO FELIZ\nMESMO TAKE DO ARCO 9\nROSTO BRAVO\nROSTO TRISTE';
+  const second = d.indexOf('ROSTO BRAVO');
+  const third = d.indexOf('ROSTO TRISTE');
+  const sections = [{start: second, end: third, arc: '3'}];
+  const scenes = recommendEmotesForDocument(d, catalog, 5, [], sections);
+  assert.equal(scenes[0].arc, undefined);
+  assert.equal(scenes[1].arc.id, '3');
+  assert.equal(scenes[2].arc, undefined);
+  assert.deepEqual(recommendEmotesForDocument('ARCO 2\nROSTO FELIZ', catalog, 5, [], [{start: 0, end: 18, arc: '3'}])[0].arc, {id: '3', label: 'Arco 3'});
+});
+
+test('invalid or overlapping arc metadata fails clearly before assigning scenes', () => {
+  const d = 'ROSTO FELIZ\nROSTO BRAVO';
+  for (const sections of [null, {}, [{start: -1, end: 1, arc: '3'}], [{start: 0, end: 999, arc: '3'}], [{start: 3, end: 2, arc: '3'}], [{start: 0, end: d.length, arc: '0'}], [{start: 0, end: d.length, arc: '<img>'}], [{start: 0, end: d.length, arc: 3}], [{start: 0, end: 14, arc: '3'}, {start: 13, end: d.length, arc: '4'}], Array(10001).fill({start: 0, end: 0, arc: '1'})]) {
+    assert.throws(() => recommendEmotesForDocument(d, catalog, 5, [], sections), /arco/);
+  }
+});
+
+test('metadata arc boundaries clip descriptions and column C across arcs without ROSTO', () => {
+  const parts = ['ROSTO FELIZ\nAÇÃO_ARCO_1\n', 'AÇÃO_ARCO_2_SEM_ROSTO\n', 'AÇÃO_ARCO_3_SEM_ROSTO\n', 'ROSTO BRAVO\nAÇÃO_ARCO_4'];
+  const text = parts.join('');
+  let offset = 0;
+  const sections = parts.map((part, index) => {const start = offset; offset += part.length; return {start, end: offset, arc: String(index + 1)};});
+  const contexts = sections.map((section, index) => ({start: section.start, end: section.end, text: `FALA_ARCO_${index + 1}`}));
+  const scenes = recommendEmotesForDocument(text, catalog, 5, contexts, sections);
+  assert.equal(scenes.length, 2, 'faceless arcs must not introduce new scenes');
+  assert.deepEqual(scenes.map(scene => scene.scene), [1, 2]);
+  assert.deepEqual(scenes.map(scene => scene.arc.id), ['1', '4']);
+  assert.equal(scenes[0].columnC, 'FALA_ARCO_1');
+  assert.equal(scenes[1].columnC, 'FALA_ARCO_4');
+  assert.match(scenes[0].description, /AÇÃO_ARCO_1/);
+  assert.doesNotMatch(scenes[0].description, /ARCO_[234]/);
+  assert.doesNotMatch(scenes[1].description, /ARCO_[123]/);
+});
+
+test('arc scopes exclude earlier introductory text and clip unassigned scenes before the next arc', () => {
+  const intro = 'INTRODUÇÃO_DE_OUTRO_ARCO\n';
+  const first = 'ROSTO FELIZ\nAÇÃO_2\n';
+  const d = intro + first + 'ROSTO BRAVO';
+  const sections = [{start: 0, end: intro.length, arc: '1'}, {start: intro.length, end: d.length, arc: '2'}];
+  const scenes = recommendEmotesForDocument(d, catalog, 5, [{start: 0, end: intro.length, text: 'FALA_ARCO_1'}], sections);
+  assert.equal(scenes.length, 2);
+  assert.ok(scenes.every(scene => scene.arc.id === '2'));
+  assert.doesNotMatch(scenes[0].description, /OUTRO_ARCO/);
+  assert.equal(scenes[0].columnC, '');
+  const gap = 'ROSTO FELIZ\nPAUSA\n';
+  const faceless = 'TEXTO_DE_ARCO_SEM_ROSTO\n';
+  const last = 'ROSTO BRAVO';
+  const mixed = recommendEmotesForDocument(gap + faceless + last, catalog, 5, [], [
+    {start: gap.length, end: gap.length + faceless.length, arc: '2'},
+    {start: gap.length + faceless.length, end: gap.length + faceless.length + last.length, arc: '3'},
+  ]);
+  assert.equal(mixed.length, 2);
+  assert.equal(mixed[0].arc, undefined);
+  assert.doesNotMatch(mixed[0].description, /SEM_ROSTO/);
+  assert.equal(mixed[1].arc.id, '3');
+});
+
+test('a whole document without ROSTO keeps its existing fallback without attributing several arcs to one', () => {
+  const d = 'Ação do primeiro arco.\nAção do segundo arco.';
+  const boundary = d.indexOf('Ação do segundo');
+  const scenes = recommendEmotesForDocument(d, catalog, 5, [], [{start: 0, end: boundary, arc: '1'}, {start: boundary, end: d.length, arc: '2'}]);
+  assert.equal(scenes.length, 1);
+  assert.equal(scenes[0].description, d);
+  assert.equal(scenes[0].arc, undefined);
+  assert.deepEqual(scenes[0].recommendations, []);
 });

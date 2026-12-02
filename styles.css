@@ -256,6 +256,13 @@ dialog{border:1px solid var(--line);border-radius:24px;padding:32px;width:min(60
 .scene-emote strong{font-size:16px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
 .scene-emote small{font-size:13px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere}
 .scene-emote-action{flex-shrink:0;font-size:13px;font-weight:600;color:var(--muted)}
+.scene-arc-filter{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:20px 0 14px}
+.scene-arc-filter[hidden]{display:none}
+.scene-arc-filter label{font-size:14px;font-weight:600}
+.scene-arc-filter select{width:min(100%,340px);min-height:48px;padding:10px 38px 10px 14px;border:1px solid var(--line);border-radius:10px;background-color:var(--white);color:var(--ink);font:inherit;font-size:16px}
+.scene-arc-help{margin:8px 0;color:var(--muted);font-size:14px;line-height:1.7;max-width:70ch}
+.scene-arc-label{display:inline-block;margin-left:12px;color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.04em}
+@media(max-width:480px){.scene-arc-filter{align-items:stretch;flex-direction:column;gap:7px}.scene-arc-filter select{width:100%}}
 @media(max-width:850px){.scene-tool-heading{align-items:flex-start;flex-direction:column;gap:16px}.scene-tool-heading>p{max-width:70ch}.scene-result{gap:20px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.scene-emote-action{display:none}}
 @media(max-width:720px){.scene-tool{margin:30px 0;padding:24px 0}.scene-tool-heading{margin-bottom:20px}.scene-tool-heading h2{font-size:40px}.scene-upload-panel{padding:16px}.scene-upload-row{flex-direction:column;gap:10px}.scene-upload-row>.button{width:100%}.scene-upload-row input[type=file]{flex:auto}.scene-document-help{font-size:14px}.scene-result{grid-template-columns:minmax(0,1fr);gap:16px;padding:22px 0}.scene-result-heading h4{font-size:28px}.scene-emote-action{display:block}.scene-description{margin-top:10px}.scene-note{margin-top:10px}}
 @media(max-width:400px){.scene-tool-heading h2{font-size:36px}.scene-emote{gap:9px;padding:9px}.scene-emote-action{display:none}.scene-upload-row input::file-selector-button{padding:8px;font-size:13px;margin-right:6px}}

@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {pdfAssets} from './pdf-assets.mjs';
 
 export const DEFAULT_API_BASE_URL = 'https://emote-club-studio.fernandesxz011.chatgpt.site';
-export const PUBLIC_FILES = ['index.html', 'styles.css', 'app.js', 'people.js', 'library.js', 'document-reader.js', 'pdf-reader.js', 'session-store.js', 'seed.json', 'catalog-audit.json'];
+export const PUBLIC_FILES = ['index.html', 'styles.css', 'app.js', 'people.js', 'library.js', 'script-arcs.js', 'document-reader.js', 'pdf-reader.js', 'session-store.js', 'seed.json', 'catalog-audit.json'];
 const assetExtensions = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg', '.ico', '.avif', '.woff', '.woff2', '.ttf', '.otf']);
 
 function publicApiOrigin(value) {

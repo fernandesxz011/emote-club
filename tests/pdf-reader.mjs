@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createPdfTextCollector, readPdfFile, collectPdfTableGeometry, choosePdfTableColumns, selectPdfColumnD, collectPdfColumnDText, collectPdfScriptPage} from '../pdf-reader.js';
+import {createPdfTextCollector, readPdfFile, collectPdfTableGeometry, choosePdfTableColumns, selectPdfColumnD, collectPdfColumnDText, collectPdfScriptPage, createPdfArcCollector} from '../pdf-reader.js';
 import {readSceneDocument} from '../document-reader.js';
 
 const item = (str, x = 0, y = 100, width = str.length * 6, hasEOL = false) => ({str, transform: [12, 0, 0, 12, x, y], width, height: 12, hasEOL});
@@ -145,4 +145,81 @@ test('a merged C cell is shared as context without merging the D cells used for 
   assert.ok(result.contextRows.every(row=>row.text==='C MESCLADA'));
   assert.equal(result.contextCharacters,'C MESCLADA'.length);
   assert.doesNotMatch(result.text,/C MESCLADA/);
+});
+
+test('merged arc headings follow vertical position between D cells without entering scene or speech text',()=>{
+  const geometry=collectPdfTableGeometry(grid(),view);
+  for(const line of geometry.candidates[0].vertical.slice(1,-1))line.intervals=[[100,180],[260,340]];
+  const result=collectPdfScriptPage([
+    item('ROSTO FELIZ',235,310,80),item('Arco',270,220,26),item('3',300,220,8),
+    item('ROSTO BRAVO',235,140,80),item('FALA ACIMA',155,310,68),item('FALA ABAIXO',155,140,68),
+  ],geometry,borders);
+  assert.equal(result.text,'ROSTO FELIZ\n\nROSTO BRAVO');
+  assert.deepEqual(result.arcMarkers,[{offset:'ROSTO FELIZ\n\n'.length,arc:'3'}]);
+  assert.deepEqual(result.contextRows.map(row=>row.text),['FALA ACIMA','FALA ABAIXO']);
+  assert.doesNotMatch(result.text,/Arco/);
+});
+
+test('arc labels in speech, incidental instructions, distant page titles and footers are not section headings',()=>{
+  const geometry=collectPdfTableGeometry(grid(),view);
+  const result=collectPdfScriptPage([
+    item('ARCO 30 - citado',155,220,70),item('Usa um arco 30.',235,220,90),
+    item('ROSTO FELIZ',235,200,80),item('CONTAGEM ARCO 107',235,390,100),
+    item('ARCO 7',270,650,42),item('ARCO 8',270,80,42),
+  ],geometry,borders);
+  assert.deepEqual(result.arcMarkers,[]);
+  assert.match(result.contextRows[0].text,/ARCO 30/);
+});
+
+test('an isolated arc header immediately above a confirmed table is supported',()=>{
+  const geometry=collectPdfTableGeometry(grid(),view);
+  const result=collectPdfScriptPage([item('ARCO 03',270,360,50),item('ROSTO FELIZ',235,310,80)],geometry,borders);
+  assert.deepEqual(result.arcMarkers,[{offset:0,arc:'3'}]);
+  assert.equal(result.text,'ROSTO FELIZ');
+});
+
+test('an isolated D cell can mark an arc without including its label or unrelated C text in scene data',()=>{
+  const geometry=collectPdfTableGeometry(grid(),view);
+  const result=collectPdfScriptPage([
+    item('ARCO 3',235,310,45),item('FALA SEM TAKE',155,310,70),
+    item('ROSTO FELIZ',235,220,80),item('FALA DO TAKE',155,220,70),
+  ],geometry,borders);
+  assert.equal(result.text,'ROSTO FELIZ');
+  assert.deepEqual(result.arcMarkers,[{offset:0,arc:'3'}]);
+  assert.deepEqual(result.contextRows,[{start:0,end:result.text.length,text:'FALA DO TAKE'}]);
+});
+
+test('an arc-only merged page retains its heading for the next page and has no invented D text',()=>{
+  const geometry=collectPdfTableGeometry({fnArray:[91],argsArray:[pathOperation([0,40,100,1,40,300,1,560,300,1,560,100,4])]},view);
+  assert.equal(geometry.candidates.length,0);
+  const result=collectPdfScriptPage([item('Arco 3',270,220,45)],geometry,borders);
+  assert.equal(result.text,'');
+  assert.deepEqual(result.contextRows,[]);
+  assert.deepEqual(result.arcMarkers,[{offset:0,arc:'3'}]);
+});
+
+test('arc offsets carry across continuation and heading-only pages while repeated headers merge',()=>{
+  const arcs=createPdfArcCollector();
+  arcs.write([{offset:0,arc:'1'},{offset:10,arc:'3'}],0);
+  arcs.write([],12);
+  arcs.write([{offset:0,arc:'3'}],30);
+  arcs.write([{offset:0,arc:'30'}],40);
+  assert.deepEqual(arcs.finish(60),[
+    {start:0,end:10,arc:'1'},
+    {start:10,end:40,arc:'3'},
+    {start:40,end:60,arc:'30'},
+  ]);
+  const unknown=createPdfArcCollector();
+  unknown.write([{offset:0,arc:'3'}],12);
+  assert.deepEqual(unknown.finish(24),[{start:12,end:24,arc:'3'}]);
+});
+
+test('arc headings without following D text remain available as empty sections',()=>{
+  const arcs=createPdfArcCollector();
+  arcs.write([{offset:0,arc:'1'},{offset:10,arc:'3'},{offset:10,arc:'12'}],0);
+  assert.deepEqual(arcs.finish(10),[
+    {start:0,end:10,arc:'1'},
+    {start:10,end:10,arc:'3'},
+    {start:10,end:10,arc:'12'},
+  ]);
 });

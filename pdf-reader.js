@@ -1,3 +1,5 @@
+import {parseArcHeading} from './script-arcs.js';
+
 const MAX_PDF_BYTES = 10 * 1024 * 1024;
 const MAX_PDF_PAGES = 200;
 const MAX_TEXT_CHARACTERS = 200000;
@@ -98,21 +100,22 @@ export function collectPdfTableGeometry(operatorList,view,rotation=0) {
       }
     }
   }
-  const candidates=[];
+  const candidates=[],frames=[];
   const minimumHeight=Math.max(24,(view[3]-view[1])*.07);
   for(const group of groups) {
     const vertical=clusteredLines(group.vertical).filter(line=>line.intervals.reduce((sum,pair)=>sum+pair[1]-pair[0],0)>=6);
+    const horizontal=clusteredLines(group.horizontal);
+    if(vertical.length>=2&&horizontal.length>=2)frames.push({vertical,horizontal});
     if(vertical.length<5)continue;
     const x=vertical.map(line=>line.coordinate);
     if(x.slice(1).some((value,i)=>value-x[i]<5))continue;
-    const horizontal=clusteredLines(group.horizontal);
     const rows=horizontal.filter(line=>line.intervals.some(pair=>pair[0]<=x[0]+2&&pair[1]>=x[x.length-1]-2));
     if(rows.length<2)continue;
     const bottom=rows[0].coordinate,top=rows[rows.length-1].coordinate;
     if(top-bottom<minimumHeight)continue;
     candidates.push({x,vertical,horizontal,box:[x[0],bottom,x[x.length-1],top],pageWidth:view[2]-view[0]});
   }
-  return {candidates,view:view.slice()};
+  return {candidates,frames,view:view.slice()};
 }
 
 function sameColumns(a,b) {return a.length===b.length&&a.every((value,i)=>Math.abs(value-b[i])<=2);}
@@ -185,10 +188,84 @@ export function collectPdfColumnDText(items,column,maxCharacters=MAX_TEXT_CHARAC
   return collector.finish();
 }
 
+function pdfArcHeadings(items,geometry,reference,columns,blocks) {
+  const rows=[];
+  for(const item of items.filter(item=>typeof item.str==='string'&&item.str.trim()&&position(item)).sort((a,b)=>b.transform[5]-a.transform[5]||a.transform[4]-b.transform[4])) {
+    const point=position(item);
+    let row=rows[rows.length-1];
+    if(!row||Math.abs(row.y-point.y)>Math.max(1,Math.min(row.height,point.height)*.4)){row={y:point.y,height:point.height,items:[]};rows.push(row);}
+    row.items.push(item);
+  }
+  const left=reference[0],right=reference[reference.length-1];
+  const frames=geometry.frames||geometry.candidates;
+  const headings=[];
+  for(const block of blocks) {
+    const arc=parseArcHeading(block.text);
+    if(!arc)continue;
+    const positions=items.map(position).filter(point=>point&&point.x>=columns[3].left-.7&&point.x+point.width<=columns[3].right+.7&&point.y>=block.cell[0]-.7&&point.y<=block.cell[1]+.7);
+    if(positions.length)headings.push({y:Math.max(...positions.map(point=>point.y)),arc:arc.id});
+  }
+  for(const row of rows) {
+    if(row.items.reduce((sum,item)=>sum+item.str.length,0)>120)continue;
+    if(row.items.some(item=>Math.abs(item.transform[1])>Math.abs(item.transform[0])*.2||Math.abs(item.transform[2])>Math.abs(item.transform[3])*.2))continue;
+    const collector=createPdfTextCollector(200);
+    collector.write(row.items.slice().sort((a,b)=>a.transform[4]-b.transform[4]));
+    const arc=parseArcHeading(collector.finish());
+    if(!arc)continue;
+    const minX=Math.min(...row.items.map(item=>Math.min(position(item).x,position(item).x+item.width)));
+    const maxX=Math.max(...row.items.map(item=>Math.max(position(item).x,position(item).x+item.width)));
+    if(minX<left-.7||maxX>right+.7)continue;
+    const columnIndex=columns.findIndex(column=>minX>=column.left-.7&&maxX<=column.right+.7&&column.regions.some(([low,high])=>row.y>=low-.7&&row.y<=high+.7));
+    if(columnIndex>=0) {
+      // A spoken "Arco 3" in C (or text in another data column) is never a section heading.
+      if(columnIndex!==3||!blocks.some(block=>row.y>=block.cell[0]-.7&&row.y<=block.cell[1]+.7&&parseArcHeading(block.text)?.id===arc.id))continue;
+      headings.push({y:row.y,arc:arc.id});
+      continue;
+    }
+    const inMergedRow=frames.some(frame=>{
+      const a=frame.vertical.find(line=>Math.abs(line.coordinate-left)<=2);
+      const b=frame.vertical.find(line=>Math.abs(line.coordinate-right)<=2);
+      if(!a||!b||![a,b].every(line=>line.intervals.some(([low,high])=>row.y>=low-.7&&row.y<=high+.7)))return false;
+      if(frame.vertical.some(line=>line.coordinate>left+2&&line.coordinate<right-2&&line.intervals.some(([low,high])=>row.y>low+.7&&row.y<high-.7)))return false;
+      const bounds=frame.horizontal.filter(line=>line.intervals.some(pair=>pair[0]<=left+2&&pair[1]>=right-2)).map(line=>line.coordinate);
+      return bounds.some(y=>y<row.y)&&bounds.some(y=>y>row.y);
+    });
+    const justAboveTable=geometry.candidates.some(candidate=>sameColumns(candidate.x,reference)&&row.y>candidate.box[3]&&row.y-candidate.box[3]<=Math.max(24,row.height*4));
+    if(inMergedRow||justAboveTable)headings.push({y:row.y,arc:arc.id});
+  }
+  return headings.sort((a,b)=>b.y-a.y).filter((heading,index,all)=>!index||heading.arc!==all[index-1].arc||Math.abs(heading.y-all[index-1].y)>1);
+}
+
+/** Build document offsets without putting section headings into columns D or C. */
+export function createPdfArcCollector() {
+  const markers=[];
+  return {
+    write(pageMarkers,offset) {
+      for(const marker of pageMarkers) {
+        if(markers.length>=10000)throw new Error(PDF_TOO_COMPLEX);
+        markers.push({offset:marker.offset+offset,arc:marker.arc});
+      }
+    },
+    finish(length) {
+      const sections=[];
+      let active=null,start=0;
+      for(const marker of markers) {
+        const offset=Math.min(marker.offset,length);
+        if(marker.arc===active)continue;
+        if(active&&offset>=start)sections.push({start,end:offset,arc:active});
+        active=marker.arc;start=offset;
+      }
+      if(active&&length>=start)sections.push({start,end:length,arc:active});
+      return sections;
+    },
+  };
+}
+
 /** Offsets identify physical D cells; C is returned separately and never participates in scene analysis. */
 export function collectPdfScriptPage(items,geometry,reference,maxText=MAX_TEXT_CHARACTERS,maxContext=MAX_TEXT_CHARACTERS) {
-  const d=selectPdfColumn(geometry,reference,3),c=selectPdfColumn(geometry,reference,2);
-  const blocks=[];
+  const columns=reference.slice(0,-1).map((_,index)=>selectPdfColumn(geometry,reference,index));
+  const d=columns[3],c=columns[2];
+  let blocks=[];
   let textLength=0;
   for(const cell of d.cells.slice().sort((a,b)=>b[1]-a[1])) {
     const text=collectPdfColumnDText(items,{...d,regions:[cell]},maxText-textLength);
@@ -197,7 +274,9 @@ export function collectPdfScriptPage(items,geometry,reference,maxText=MAX_TEXT_C
     if(textLength>maxText)throw new Error(TEXT_TOO_LARGE);
     blocks.push({cell,text});
   }
-  if(!blocks.length)return {text:'',contextRows:[],contextCharacters:0};
+  const headings=pdfArcHeadings(items,geometry,reference,columns,blocks);
+  blocks=blocks.filter(block=>!parseArcHeading(block.text)||!headings.some(heading=>heading.y>=block.cell[0]-.7&&heading.y<=block.cell[1]+.7));
+  if(!blocks.length)return {text:'',contextRows:[],contextCharacters:0,arcMarkers:headings.map(heading=>({offset:0,arc:heading.arc}))};
   const contexts=[];
   let contextCharacters=0;
   for(const cell of c.cells) {
@@ -213,12 +292,14 @@ export function collectPdfScriptPage(items,geometry,reference,maxText=MAX_TEXT_C
   for(const block of blocks) {
     if(textParts.length)offset+=2;
     const start=offset;
+    block.start=start;
     textParts.push(block.text);
     offset+=block.text.length;
     const matches=contexts.filter(context=>Math.min(block.cell[1],context.cell[1])-Math.max(block.cell[0],context.cell[0])>1).sort((a,b)=>b.cell[1]-a.cell[1]);
     if(matches.length)contextRows.push({start,end:offset,text:matches.length===1?matches[0].text:matches.map(context=>context.text).join('\n\n')});
   }
-  return {text:textParts.join('\n\n'),contextRows,contextCharacters};
+  const arcMarkers=headings.map(heading=>({offset:blocks.find(block=>block.cell[1]<=heading.y+.7)?.start??offset,arc:heading.arc}));
+  return {text:textParts.join('\n\n'),contextRows,contextCharacters,arcMarkers};
 }
 
 function validatePdfFile(file) {
@@ -368,6 +449,7 @@ export async function readPdfScript(file) {
     }
     const pages = [];
     const contextRows=[];
+    const arcs=createPdfArcCollector();
     let characters = 0;
     let contextCharacters=0;
     let items = 0;
@@ -391,9 +473,10 @@ export async function readPdfScript(file) {
             }
           }
         } finally {streamReader.releaseLock(); streamReader = null;}
-        if(!column.regions.length&&!geometries[number-1].candidates.length&&pageItems.some(item=>typeof item.str==='string'&&item.str.trim()&&position(item)?.x>=column.left&&position(item)?.x<column.right))throw new Error(NO_COLUMN_D);
         const result=collectPdfScriptPage(pageItems,geometries[number-1],reference,MAX_TEXT_CHARACTERS-characters,MAX_TEXT_CHARACTERS-contextCharacters);
+        if(!column.regions.length&&!geometries[number-1].candidates.length&&!result.arcMarkers.length&&pageItems.some(item=>typeof item.str==='string'&&item.str.trim()&&position(item)?.x>=column.left&&position(item)?.x<column.right))throw new Error(NO_COLUMN_D);
         const text=result.text;
+        arcs.write(result.arcMarkers,characters+(text&&pages.length?2:0));
         contextCharacters+=result.contextCharacters;
         if (text) {
           const offset=characters+(pages.length?2:0);
@@ -405,7 +488,7 @@ export async function readPdfScript(file) {
       } finally {page.cleanup();}
     }
     if (!pages.length) throw new Error(anyText?NO_COLUMN_D:NO_PDF_TEXT);
-    return {text:pages.join('\n\n'),contextRows};
+    return {text:pages.join('\n\n'),contextRows,arcSections:arcs.finish(characters)};
   };
   try {
     return await Promise.race([extract(), timeout]);
@@ -422,3 +505,4 @@ export async function readPdfScript(file) {
 
 /** Compatibility entry point: callers requesting plain text still receive column D only. */
 export async function readPdfFile(file) {return (await readPdfScript(file)).text;}
+

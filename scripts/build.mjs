@@ -15,7 +15,7 @@ async function assetDirectory(relative) {
     if (entry.isDirectory()) await assetDirectory(child); else await assetFile(child);
   }
 }
-for (const file of ['index.html', 'styles.css', 'app.js', 'people.js', 'library.js', 'document-reader.js', 'pdf-reader.js', 'session-store.js', 'config.js', 'seed.json', 'catalog-audit.json']) await assetFile(file);
+for (const file of ['index.html', 'styles.css', 'app.js', 'people.js', 'library.js', 'script-arcs.js', 'document-reader.js', 'pdf-reader.js', 'session-store.js', 'config.js', 'seed.json', 'catalog-audit.json']) await assetFile(file);
 for (const file of await pdfAssets()) await assetFile(file.destination, file.source);
 try { await assetDirectory('assets'); } catch (error) { if (error.code !== 'ENOENT') throw error; }
 const seed = JSON.parse(await readFile(path.join(root, 'seed.json'), 'utf8'));

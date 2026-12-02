@@ -1,3 +1,5 @@
+import {parseArcHeading} from './script-arcs.js';
+
 const HOUR = 60 * 60 * 1000;
 
 function addedDate(item) {
@@ -88,27 +90,88 @@ function facialExpressions(line) {
 function sceneBlocks(text) {
   const blocks = [];
   const context = [];
+  let pendingContext = [];
+  let pendingStart;
   let current;
+  let arc;
   for (const match of text.matchAll(/([^\r\n]*)(?:\r\n|\r|\n|$)/g)) {
     if (!match[0].length) continue;
     const line = match[1].replace(/^\uFEFF/, '');
+    const heading = parseArcHeading(line);
+    if (heading) {
+      if (current) current.end = match.index;
+      current = null;
+      arc = heading;
+      continue;
+    }
     if (FACE_HEADING.test(line)) {
       if (blocks.length === MAX_SCENES) throw new Error('O roteiro ultrapassa o limite de 500 cenas. Divida o documento e tente novamente.');
       if (current) current.end = match.index;
-      current = {expression: line.trim(), lines: [line.trim()], start: blocks.length ? match.index : 0, end: text.length};
+      current = {expression: line.trim(), lines: [line.trim()], context: pendingContext.join('\n').trim(), start: blocks.length ? pendingStart ?? match.index : 0, expressionStart: match.index + /ROSTO\b/iu.exec(match[1]).index, end: text.length, arc};
       blocks.push(current);
+      pendingContext = [];
+      pendingStart = undefined;
     } else if (current) current.lines.push(line.trimEnd());
-    else context.push(line.trimEnd());
+    else if (!blocks.length) context.push(line.trimEnd());
+    else {
+      if (!pendingContext.length) pendingStart = match.index;
+      pendingContext.push(line.trimEnd());
+    }
   }
   if (!blocks.length) return text.trim() ? [{expression: '', text: text.trim(), context: '', start: 0, end: text.length}] : [];
   const introduction = context.join('\n').trim();
   return blocks.map((block, index) => ({
     expression: block.expression,
     text: block.lines.join('\n').trim(),
-    context: index === 0 ? introduction : '',
+    context: index === 0 ? introduction : block.context,
     start: block.start,
+    expressionStart: block.expressionStart,
     end: block.end,
+    arc: block.arc,
   }));
+}
+
+function documentArcSections(sections, textLength) {
+  if (!Array.isArray(sections) || sections.length > 10000) throw new TypeError('Informe as seções de arco do roteiro.');
+  const normalized = sections.map(section => {
+    if (!section || !Number.isSafeInteger(section.start) || !Number.isSafeInteger(section.end) || section.start < 0 || section.end < section.start || section.end > textLength || typeof section.arc !== 'string' || !/^\d{1,6}$/.test(section.arc)) {
+      throw new TypeError('Uma seção de arco contém uma posição ou identificação inválida.');
+    }
+    const arc = parseArcHeading(`ARCO ${section.arc}`);
+    if (!arc) throw new TypeError('Uma seção de arco contém uma identificação inválida.');
+    return {start: section.start, end: section.end, arc};
+  }).sort((a, b) => a.start - b.start || a.end - b.end);
+  for (let index = 1; index < normalized.length; index++) {
+    if (normalized[index].start < normalized[index - 1].end) throw new TypeError('As seções de arco não podem se sobrepor.');
+  }
+  return normalized;
+}
+
+function arcForScene(sections, block) {
+  // The first scene includes introductory context at offset zero; ownership follows its actual ROSTO line.
+  const offset = block.expressionStart ?? block.start;
+  const section = sections.find(section => section.start <= offset && offset < section.end);
+  // An undivided fallback without ROSTO may contain several arcs; do not label all of that text as one arc.
+  if (!block.expression && section && (section.start > block.start || section.end < block.end)) return undefined;
+  return section?.arc;
+}
+
+function scopedSceneBlocks(text, sections) {
+  const blocks = sceneBlocks(text);
+  if (!sections.length || !blocks.some(block => block.expression)) return blocks;
+  return blocks.map(block => {
+    const offset = block.expressionStart;
+    const section = sections.find(section => section.start <= offset && offset < section.end);
+    const previous = section ? null : sections.filter(section => section.end <= offset).at(-1);
+    const next = section ? null : sections.find(section => section.start > offset);
+    const start = Math.max(block.start, section?.start ?? previous?.end ?? 0);
+    const end = Math.min(block.end, section?.end ?? next?.start ?? text.length);
+    if (start === block.start && end === block.end) return block;
+    // Reuse the existing line normalization on the clipped range, preserving every original ROSTO scene.
+    const scoped = sceneBlocks(text.slice(start, end)).find(candidate => candidate.expression);
+    if (!scoped || scoped.expressionStart + start !== offset) throw new TypeError('Uma seção de arco divide uma linha ROSTO. Exporte a planilha com os limites dos arcos preservados.');
+    return {...scoped, start: scoped.start + start, expressionStart: scoped.expressionStart + start, end: scoped.end + start};
+  });
 }
 
 function catalogEntries(catalog) {
@@ -172,7 +235,7 @@ function facialRecommendations(entries, emotions, limit, searchable) {
 }
 
 /** Match scene instructions against the loaded catalog; this is rule-based curation. */
-export function recommendEmotesForDocument(documentText, catalog, limit = 5, contextRows = []) {
+export function recommendEmotesForDocument(documentText, catalog, limit = 5, contextRows = [], arcSections = []) {
   if (typeof documentText !== 'string' || !Array.isArray(catalog)) {
     throw new TypeError('Informe o texto do documento e a lista de emotes do catálogo.');
   }
@@ -180,18 +243,20 @@ export function recommendEmotesForDocument(documentText, catalog, limit = 5, con
   if (documentText.length > MAX_SCENE_TEXT_CHARACTERS) throw new Error('O roteiro ultrapassa o limite de 200 mil caracteres. Divida o documento e tente novamente.');
   const entries = catalogEntries(catalog);
   const contexts = displayContexts(contextRows, documentText.length);
+  const sections = documentArcSections(arcSections, documentText.length);
   const searchable = new Map(entries.map(item => {
     const value = sceneNormalize([item.name ?? item.n, item.description ?? item.d, ...(Array.isArray(item.tags ?? item.t) ? item.tags ?? item.t : [])].filter(value => typeof value === 'string').join(' '));
     return [item, {value, words: new Set(value.match(/[a-z]+/g) || [])}];
   }));
-  return sceneBlocks(documentText).map((block, index) => {
+  return scopedSceneBlocks(documentText, sections).map((block, index) => {
+    const arc = sections.length ? arcForScene(sections, block) : block.arc;
     const facial = block.expression ? facialExpressions(block.expression) : {emotions: [], title: 'Rosto não identificado'};
     const emotions = facial.emotions;
     const recommendations = facialRecommendations(entries, emotions, limit, searchable);
     const notes = [];
     if (!emotions.length) notes.push('Não identifiquei uma expressão facial clara. Inclua uma linha começando com “ROSTO ...”; as ações não determinam a expressão.');
     if (emotions.length > 1) notes.push('Mais de uma expressão facial foi indicada. Confira a intenção da cena ao escolher entre as sugestões.');
-    if (block.context) notes.push('O texto antes da primeira linha ROSTO foi mantido como contexto da primeira cena.');
+    if (block.context) notes.push('O texto antes da linha ROSTO foi mantido como contexto da cena.');
     if (emotions.length && recommendations.length < limit) notes.push(recommendations.length ? `Encontrei apenas ${recommendations.length} ${recommendations.length === 1 ? 'emote compatível' : 'emotes compatíveis'} no catálogo carregado.` : 'Não encontrei emotes dessa emoção no catálogo carregado.');
     const title = facial.title;
     return {
@@ -203,6 +268,7 @@ export function recommendEmotesForDocument(documentText, catalog, limit = 5, con
       recommendations,
       note: notes.join(' '),
       ...(contexts.length ? {columnC: contextForScene(contexts, block, documentText.length)} : {}),
+      ...(arc ? {arc: {...arc}} : {}),
     };
   });
 }
