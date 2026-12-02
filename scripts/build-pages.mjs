@@ -1,9 +1,10 @@
 import {cp, mkdir, readFile, readdir, rm, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {pdfAssets} from './pdf-assets.mjs';
 
 export const DEFAULT_API_BASE_URL = 'https://emote-club-studio.fernandesxz011.chatgpt.site';
-export const PUBLIC_FILES = ['index.html', 'styles.css', 'app.js', 'library.js', 'session-store.js', 'seed.json', 'catalog-audit.json'];
+export const PUBLIC_FILES = ['index.html', 'styles.css', 'app.js', 'people.js', 'library.js', 'document-reader.js', 'pdf-reader.js', 'session-store.js', 'seed.json', 'catalog-audit.json'];
 const assetExtensions = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg', '.ico', '.avif', '.woff', '.woff2', '.ttf', '.otf']);
 
 function publicApiOrigin(value) {
@@ -43,10 +44,16 @@ export async function buildPages({root = process.cwd(), apiBaseUrl = process.env
   const output = path.join(root, 'pages');
   // Read required files before replacing a previous successful output.
   const files = await Promise.all(PUBLIC_FILES.map(async file => [file, await readFile(path.join(root, file))]));
+  const pdfFiles = await pdfAssets();
   await rm(output, {recursive: true, force: true});
   await mkdir(output, {recursive: true});
   for (const [file, body] of files) await writeFile(path.join(output, file), file === 'index.html' ? configureConnectPolicy(body.toString('utf8'), apiOrigin) : body);
   await copyAssets(root, output);
+  for (const file of pdfFiles) {
+    const destination = path.join(output, file.destination);
+    await mkdir(path.dirname(destination), {recursive: true});
+    await cp(file.source, destination);
+  }
   await writeFile(path.join(output, 'config.js'), `window.EMOTECLUB_CONFIG = Object.freeze(${JSON.stringify({apiBaseUrl: apiOrigin})});\n`);
   await writeFile(path.join(output, '.nojekyll'), '');
   console.log(`GitHub Pages pronto em pages/; API pública: ${apiOrigin}`);

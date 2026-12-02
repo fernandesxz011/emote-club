@@ -22,6 +22,7 @@ function fakeDB() {
   database.exec(readFileSync(new URL('../drizzle/0000_catalog.sql', import.meta.url), 'utf8'));
   database.exec(readFileSync(new URL('../drizzle/0001_personal_library.sql', import.meta.url), 'utf8'));
   database.exec(readFileSync(new URL('../drizzle/0002_password_auth.sql', import.meta.url), 'utf8'));
+  database.exec(readFileSync(new URL('../drizzle/0003_emote_authorship.sql', import.meta.url), 'utf8'));
   for (const [id, username] of [['user-123', 'ana123'], ['user-456', 'user456'], ['other-user', 'otheruser']]) {
     database.prepare('INSERT INTO accounts (id, username, password_hash, created_at) VALUES (?, ?, ?, ?)').run(id, username, 'not-used-by-session-tests', '2026-01-01T00:00:00.000Z');
     database.prepare('INSERT INTO sessions (token_hash, account_id, created_at, expires_at) VALUES (?, ?, ?, ?)').run(createHash('sha256').update(testToken(id)).digest('hex'), id, '2026-01-01T00:00:00.000Z', '2099-01-01T00:00:00.000Z');
@@ -77,7 +78,9 @@ test('shared additions persist across requests and preserve official metadata', 
   const listed = await (await worker.fetch(req('/api/emotes'), {DB: db})).json();
   assert.equal(listed.storage, 'shared');
   assert.equal(listed.items.length, 2);
-  assert.deepEqual(listed.items[1], item);
+  const {addedByUsername, ...publicItem} = item;
+  assert.equal(addedByUsername, 'ana123');
+  assert.deepEqual(listed.items[1], publicItem);
   assert.equal((await worker.fetch(req('/api/emotes', input), {DB: db})).status, 409);
 });
 

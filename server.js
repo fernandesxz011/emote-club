@@ -10,6 +10,23 @@ const responseHeaders = {
 const json = (data, status = 200) => new Response(JSON.stringify(data), {status, headers: responseHeaders});
 const fail = (message, status = 400, code) => json({error: message, ...(code ? {code} : {})}, status);
 
+function pageNumber(value, fallback, maximum) {
+  if (value === null) return fallback;
+  if (!/^\d{1,7}$/.test(value)) return null;
+  const number = Number(value);
+  return number >= (fallback === 0 ? 0 : 1) && number <= maximum ? number : null;
+}
+
+function publicPerson(row) {
+  return {username: row.username, displayName: row.display_name || row.username, createdAt: row.created_at, uploadedCount: row.uploaded_count, savedCount: row.saved_count};
+}
+
+function publicCatalogItem(item) {
+  const publicItem = {...item};
+  delete publicItem.addedByUsername;
+  return publicItem;
+}
+
 async function readProfile(db, userId) {
   const row = await db.prepare('SELECT display_name, created_at FROM profiles WHERE user_id = ?').bind(userId).first();
   return row ? {displayName: row.display_name, createdAt: row.created_at} : null;
@@ -87,6 +104,14 @@ export async function verifyRoblox(id, fetcher = fetch) {
 
 export function createWorker({seed = [], assets = {}, fetcher = fetch} = {}) {
   const catalogSeed = seed.map(item => ({...item, createdAt: item.createdAt || '2026-11-16T23:47:52.897Z'}));
+  const publicSeed = catalogSeed.map(publicCatalogItem);
+  const seedById = new Map(catalogSeed.map(item => [String(item.id), item]));
+  const seedIdsJSON = JSON.stringify([...seedById.keys()]);
+  // A single JSON binding keeps the query below SQLite/D1's binding limit as the curated catalog grows.
+  const knownSaved = 'EXISTS (SELECT 1 FROM emotes known WHERE known.id = saved.emote_id) OR saved.emote_id IN (SELECT value FROM json_each(?))';
+  const personFields = `accounts.username, profiles.display_name, accounts.created_at,
+    (SELECT COUNT(*) FROM emotes WHERE emotes.created_by = accounts.id) AS uploaded_count,
+    (SELECT COUNT(*) FROM saved_emotes saved WHERE saved.user_id = accounts.id AND (${knownSaved})) AS saved_count`;
   async function userSnapshot(db, user) {
     const [profile, saved] = await Promise.all([readProfile(db, user.id), readSaved(db, user.id)]);
     return {signedIn: true, name: profile?.displayName || user.name, username: user.username, profile, saved, storage: 'shared'};
@@ -104,8 +129,49 @@ export function createWorker({seed = [], assets = {}, fetcher = fetch} = {}) {
       }
       if (path === '/api/auth/logout' && request.method === 'POST') return json(await logoutAccount(env.DB, request));
 
-      const needsIdentity = path === '/api/me' || path === '/api/profile' || path === '/api/saved' || (request.method === 'POST' && (path === '/api/emotes' || path === '/api/validate'));
+      const peopleRoute = path === '/api/people' || path.startsWith('/api/people/');
+      const needsIdentity = peopleRoute || path === '/api/me' || path === '/api/profile' || path === '/api/saved' || (request.method === 'POST' && (path === '/api/emotes' || path === '/api/validate'));
       const user = needsIdentity ? await sessionIdentity(request, env.DB) : null;
+      if (peopleRoute) {
+        if (!user) return fail('Entre na sua conta para conhecer os perfis da comunidade.', 401);
+        if (request.method !== 'GET') return fail('Método não permitido.', 405);
+        const limit = pageNumber(url.searchParams.get('limit'), 24, 50);
+        if (limit === null) return fail('Escolha uma quantidade entre 1 e 50 por página.');
+        if (path === '/api/people') {
+          const query = (url.searchParams.get('q') || '').trim();
+          const cursor = url.searchParams.get('cursor') || '';
+          if (query.length > 50 || /[\u0000-\u001f\u007f]/.test(query)) return fail('Busque por um nome com até 50 caracteres.');
+          if (cursor && !/^[a-z0-9_]{3,24}$/.test(cursor)) return fail('A página de perfis informada é inválida.');
+          const pattern = '%' + query.replace(/[\\%_]/g, character => '\\' + character) + '%';
+          const result = await env.DB.prepare(`SELECT ${personFields} FROM accounts LEFT JOIN profiles ON profiles.user_id = accounts.id
+            WHERE accounts.username > ? AND (? = '' OR accounts.username LIKE ? ESCAPE '\\' OR profiles.display_name LIKE ? ESCAPE '\\')
+            ORDER BY accounts.username ASC LIMIT ?`).bind(seedIdsJSON, cursor, query, pattern, pattern, limit + 1).all();
+          const rows = result.results || [];
+          const page = rows.slice(0, limit);
+          const unknown = await env.DB.prepare('SELECT COUNT(*) AS count FROM emotes WHERE created_by IS NULL').first();
+          return json({people: page.map(publicPerson), nextCursor: rows.length > limit ? page[page.length - 1].username : null, unattributedUploadCount: unknown.count, storage: 'shared'});
+        }
+        const username = path.slice('/api/people/'.length);
+        if (!/^[a-z0-9_]{3,24}$/.test(username)) return fail('Este perfil não foi encontrado.', 404);
+        const tab = url.searchParams.get('tab') || 'uploaded';
+        const offset = pageNumber(url.searchParams.get('offset'), 0, 1000000);
+        if (!['uploaded', 'saved'].includes(tab) || offset === null) return fail('A página de emotes informada é inválida.');
+        const row = await env.DB.prepare(`SELECT accounts.id, ${personFields} FROM accounts LEFT JOIN profiles ON profiles.user_id = accounts.id WHERE accounts.username = ?`).bind(seedIdsJSON, username).first();
+        if (!row) return fail('Este perfil não foi encontrado.', 404);
+        let items;
+        if (tab === 'uploaded') {
+          const result = await env.DB.prepare('SELECT item_json FROM emotes WHERE created_by = ? ORDER BY created_at DESC, id ASC LIMIT ? OFFSET ?').bind(row.id, limit, offset).all();
+          items = (result.results || []).map(item => JSON.parse(item.item_json));
+        } else {
+          const result = await env.DB.prepare(`SELECT saved.emote_id, saved.saved_at, emotes.item_json FROM saved_emotes saved LEFT JOIN emotes ON emotes.id = saved.emote_id
+            WHERE saved.user_id = ? AND (${knownSaved}) ORDER BY saved.saved_at DESC, saved.emote_id ASC LIMIT ? OFFSET ?`).bind(row.id, seedIdsJSON, limit, offset).all();
+          items = (result.results || []).map(item => ({...(seedById.get(item.emote_id) || JSON.parse(item.item_json)), savedAt: item.saved_at}));
+        }
+        const total = tab === 'uploaded' ? row.uploaded_count : row.saved_count;
+        const nextOffset = offset + items.length;
+        const hasMore = nextOffset < total;
+        return json({person: publicPerson(row), tab, items, total, hasMore, nextOffset: hasMore ? nextOffset : null});
+      }
       if (path === '/api/me' && request.method === 'GET') {
         const base = {signedIn: false, name: null, username: null, profile: null, saved: [], storage: env.DB ? 'shared' : 'unavailable'};
         if (!user) return json(base);
@@ -155,13 +221,13 @@ export function createWorker({seed = [], assets = {}, fetcher = fetch} = {}) {
       }
 
       if (path === '/api/emotes' && request.method === 'GET') {
-        if (!env.DB) return json({items: catalogSeed, storage: 'unavailable', warning: 'O catálogo está disponível para consulta. O cadastro compartilhado está temporariamente indisponível.'});
+        if (!env.DB) return json({items: publicSeed, storage: 'unavailable', warning: 'O catálogo está disponível para consulta. O cadastro compartilhado está temporariamente indisponível.'});
         try {
           const result = await env.DB.prepare('SELECT item_json FROM emotes ORDER BY created_at DESC LIMIT 2000').all();
-          const additions = (result.results || []).map(row => JSON.parse(row.item_json));
-          return json({items: [...catalogSeed, ...additions.filter(item => !seed.some(existing => String(existing.id) === String(item.id)))], storage: 'shared'});
+          const additions = (result.results || []).map(row => publicCatalogItem(JSON.parse(row.item_json)));
+          return json({items: [...publicSeed, ...additions.filter(item => !seed.some(existing => String(existing.id) === String(item.id)))], storage: 'shared'});
         } catch {
-          return json({items: catalogSeed, storage: 'unavailable', warning: 'Não foi possível carregar os cadastros da equipe agora. Tente novamente em instantes.'});
+          return json({items: publicSeed, storage: 'unavailable', warning: 'Não foi possível carregar os cadastros da equipe agora. Tente novamente em instantes.'});
         }
       }
 
@@ -193,9 +259,9 @@ export function createWorker({seed = [], assets = {}, fetcher = fetch} = {}) {
         const checked = await verifyRoblox(id, fetcher);
         if (checked.error) return fail(checked.error, checked.status);
         const createdAt = new Date().toISOString();
-        const item = {...checked.item, category: body.category, description, tags: [...new Set(body.tags.map(tag => tag.trim().toLowerCase()))], addedBy: profile?.displayName || user.name, createdAt, verifiedAt: createdAt.slice(0, 10), testedInGame: false};
+        const item = {...checked.item, category: body.category, description, tags: [...new Set(body.tags.map(tag => tag.trim().toLowerCase()))], addedBy: profile?.displayName || user.name, addedByUsername: user.username, createdAt, verifiedAt: createdAt.slice(0, 10), testedInGame: false};
         try {
-          await env.DB.prepare('INSERT INTO emotes (id, item_json, created_at) VALUES (?, ?, ?)').bind(id, JSON.stringify(item), item.createdAt).run();
+          await env.DB.prepare('INSERT INTO emotes (id, item_json, created_at, created_by) VALUES (?, ?, ?, ?)').bind(id, JSON.stringify(item), item.createdAt, user.id).run();
           return json({item}, 201);
         } catch (error) {
           if (/unique|constraint/i.test(String(error?.message))) return fail('Este emote acabou de ser adicionado pela equipe. Atualize a biblioteca.', 409);

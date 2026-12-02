@@ -7,5 +7,8 @@
     "test": "node --test tests/*.mjs",
     "build:pages": "node scripts/build-pages.mjs",
     "build:redesign": "npm --prefix redesign run build"
+  },
+  "devDependencies": {
+    "pdfjs-dist": "6.5.438"
   }
 }

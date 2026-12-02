@@ -19,7 +19,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
+      - name: Instalar leitor de PDF
+        run: npm ci --omit=optional --ignore-scripts --no-audit --no-fund
       - name: Preparar arquivos públicos
         run: npm run build:pages
         env:

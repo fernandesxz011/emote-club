@@ -13,7 +13,7 @@ const credentials = {username: 'Ana_Criativa', displayName: 'Ana do Estúdio', p
 
 function database() {
   const sqlite = new DatabaseSync(':memory:');
-  for (const file of ['0000_catalog.sql', '0001_personal_library.sql', '0002_password_auth.sql']) sqlite.exec(readFileSync(new URL('../drizzle/' + file, import.meta.url), 'utf8'));
+  for (const file of ['0000_catalog.sql', '0001_personal_library.sql', '0002_password_auth.sql', '0003_emote_authorship.sql']) sqlite.exec(readFileSync(new URL('../drizzle/' + file, import.meta.url), 'utf8'));
   const db = {
     sqlite,
     prepare(sql) {

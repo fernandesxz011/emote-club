@@ -22,7 +22,11 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-          cache-dependency-path: redesign/package-lock.json
+          cache-dependency-path: |
+            package-lock.json
+            redesign/package-lock.json
+      - name: Instalar leitor de PDF
+        run: npm ci --omit=optional --ignore-scripts --no-audit --no-fund
       - name: Testar catálogo, contas, sessões e publicação
         run: npm test
       - name: Gerar Worker e GitHub Pages

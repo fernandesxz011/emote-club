@@ -1,11 +1,12 @@
 import {readFile, readdir, mkdir, writeFile, rm, cp} from 'node:fs/promises';
 import path from 'node:path';
+import {pdfAssets} from './pdf-assets.mjs';
 
 const root = process.cwd();
-const mime = {'.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2'};
+const mime = {'.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.ttf': 'font/ttf'};
 const assets = {};
-async function assetFile(relative) {
-  const data = await readFile(path.join(root, relative));
+async function assetFile(relative, source = path.join(root, relative)) {
+  const data = await readFile(source);
   assets['/' + relative.replaceAll(path.sep, '/')] = {body: data.toString('base64'), type: mime[path.extname(relative)] || 'application/octet-stream'};
 }
 async function assetDirectory(relative) {
@@ -14,7 +15,8 @@ async function assetDirectory(relative) {
     if (entry.isDirectory()) await assetDirectory(child); else await assetFile(child);
   }
 }
-for (const file of ['index.html', 'styles.css', 'app.js', 'library.js', 'session-store.js', 'config.js', 'seed.json', 'catalog-audit.json']) await assetFile(file);
+for (const file of ['index.html', 'styles.css', 'app.js', 'people.js', 'library.js', 'document-reader.js', 'pdf-reader.js', 'session-store.js', 'config.js', 'seed.json', 'catalog-audit.json']) await assetFile(file);
+for (const file of await pdfAssets()) await assetFile(file.destination, file.source);
 try { await assetDirectory('assets'); } catch (error) { if (error.code !== 'ENOENT') throw error; }
 const seed = JSON.parse(await readFile(path.join(root, 'seed.json'), 'utf8'));
 if (!Array.isArray(seed) || !seed.length) throw new Error('seed.json precisa conter os emotes pesquisados.');
