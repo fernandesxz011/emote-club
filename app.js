@@ -1,5 +1,6 @@
-import {getRecency, formatAddedDate} from './library.js';
+import {getRecency, formatAddedDate, recommendEmotesForDocument} from './library.js';
 import {createSessionStore} from './session-store.js';
+import {createPeopleView} from './people.js';
 'use strict';
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
@@ -44,6 +45,12 @@ try { savedFavorites = JSON.parse(localStorage.getItem('emoteclub-favorites') ||
 const state = {items:[],view:'all',category:'all',query:'',sort:'curated',favorites:new Set(),legacyFavorites:new Set(Array.isArray(savedFavorites) ? savedFavorites.map(String) : []),pendingSaves:new Set(),personalReady:false,personalStorage:'loading',storage:'loading',user:null,detailId:null};
 let toastTimer;
 let profileNameDirty=false;
+let sceneReading=false;
+let sceneReadVersion=0;
+let sceneAnalysisResults=[];
+let sceneVisibleCount=0;
+const SCENE_PAGE_SIZE=25;
+const peopleView=createPeopleView({requestJSON,onOpenAccount:openProfile,copyId,safeImage});
 function toast(message) { const el = $('#toast'); const dialogs=$$('dialog[open]'); const surface=dialogs[dialogs.length-1]||document.body; if(el.parentElement!==surface)surface.append(el); $('span', el).textContent = message; el.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => {el.hidden = true;}, 3600); }
 function safeImage(url) {
  if(typeof url==='string'&&/^\/?(?:\.\/)?assets\/[a-zA-Z0-9-]+\.png$/.test(url))return './'+url.replace(/^\.?\//,'');
@@ -52,6 +59,216 @@ function safeImage(url) {
 }
 function cardStyles(c) { return `--card-color:${c.color};--card-bg:${c.bg};--tag-bg:${c.bg};--tag-ink:${c.ink}`; }
 function catalogLink(item) { return `https://www.roblox.com/catalog/${encodeURIComponent(item.id)}`; }
+function sceneElement(tag,className,text) {
+ const element=document.createElement(tag);
+ if(className)element.className=className;
+ if(text!==undefined)element.textContent=text;
+ return element;
+}
+function updateSceneControls() {
+ const ready=state.items.length>0;
+ const button=$('#analyze-scenes');
+ button.disabled=sceneReading||!ready;
+ button.textContent=sceneReading?'Lendo roteiro…':'Analisar roteiro';
+ $('#scene-document').disabled=sceneReading;
+ $('#scene-tool').setAttribute('aria-busy',String(sceneReading));
+ const notice=$('#scene-catalog-state');
+ notice.hidden=ready;
+ notice.textContent=state.storage==='loading'?'Aguardando o carregamento do catálogo…':'O catálogo não carregou. Atualize a página para analisar seu roteiro.';
+}
+function sceneStatus(message,kind='') {
+ const status=$('#scene-tool-status');
+ status.textContent=message;
+ status.className='scene-tool-status'+(kind?' '+kind:'');
+ status.hidden=false;
+}
+function clearSceneResults() {
+ sceneAnalysisResults=[];
+ sceneVisibleCount=0;
+ const results=$('#scene-results');
+ results.replaceChildren();
+ results.removeAttribute('aria-labelledby');
+ results.hidden=true;
+}
+function sceneExpressionMark(label) {
+ const expression=normalize(label);
+ const kind=expression.includes(' + ')?'mixed':/duvida/.test(expression)?'doubt':/bravo|furioso/.test(expression)?'angry':/triste|dor/.test(expression)?'sad':/medo|tenso/.test(expression)?'fear':/surpreso/.test(expression)?'surprised':/serio|determinado/.test(expression)?'serious':/confiante/.test(expression)?'confident':/feliz|animado/.test(expression)?'happy':'unknown';
+ const designs={
+  happy:{accent:'#FFD93D',eyes:['M16 22q2-4 4 0','M28 22q2-4 4 0'],mouth:'M17 28q7 8 14 0'},
+  sad:{accent:'#7DAEFF',eyes:['M16 21h4','M28 21h4'],mouth:'M18 32q6-6 12 0'},
+  angry:{accent:'#FF5A4E',eyes:['M15 18l6 3','M27 21l6-3','M18 23h1','M29 23h1'],mouth:'M19 31q5-4 10 0'},
+  fear:{accent:'#B9A3E6',eyes:['M15 19l5-2','M28 17l5 2','M18 23h1','M29 23h1'],mouth:'M18 31q2-3 4 0t4 0t4 0'},
+  surprised:{accent:'#D08BFF',eyes:['M17 21h1','M30 21h1'],mouth:'M24 28c-5 0-5 8 0 8s5-8 0-8Z'},
+  confident:{accent:'#4FD69A',eyes:['M15 20h6','M28 20l5-2','M18 23h1','M29 23h1'],mouth:'M18 29q7 6 13-1'},
+  serious:{accent:'#9EABC3',eyes:['M15 20h6','M27 20h6'],mouth:'M19 30h10'},
+  doubt:{accent:'#D08BFF',eyes:['M15 18l6-2','M27 20h6','M18 23h1','M29 23h1'],mouth:'M19 31l10-2'},
+  mixed:{accent:'#A9A6CF',eyes:['M16 21h4','M28 19q3-2 5 1'],mouth:'M18 30q7 3 12-1'},
+  unknown:{accent:'#9EABC3',eyes:['M17 22h1','M30 22h1'],mouth:'M20 30h8'}
+ };
+ const design=designs[kind];
+ const mark=sceneElement('span','scene-expression-mark');
+ mark.style.setProperty('--expression-accent',design.accent);
+ mark.setAttribute('aria-hidden','true');
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('viewBox','0 0 48 48');
+ const outline=document.createElementNS('http://www.w3.org/2000/svg','circle');
+ outline.setAttribute('cx','24');outline.setAttribute('cy','24');outline.setAttribute('r','18');
+ svg.append(outline);
+ for(const pathData of [...design.eyes,design.mouth]) {
+  const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+  path.setAttribute('d',pathData);svg.append(path);
+ }
+ mark.append(svg);
+ return mark;
+}
+function createSceneResult(result,catalog) {
+  const article=sceneElement('article','scene-result');
+  const header=sceneElement('header','scene-result-heading');
+  const identity=sceneElement('div','scene-result-identity');
+  identity.append(sceneElement('span','scene-number',`CENA ${String(result.scene).padStart(2,'0')}`));
+  const title=sceneElement('h4','',String(result.title||'Expressão da cena').slice(0,180));
+  identity.append(title,sceneElement('p','scene-face-label',result.face?.label||'Expressão não identificada'));
+  header.append(sceneExpressionMark(result.face?.label||''),identity);
+  const copy=sceneElement('div','scene-result-copy');
+  copy.append(header);
+  const description=sceneElement('details','scene-description');
+  description.append(
+   sceneElement('summary','','Ver texto da cena'),
+   sceneElement('h5','','Descrição do take — coluna D'),
+   sceneElement('p','',String(result.description||'')),
+   sceneElement('h5','','Fala em português — coluna C'),
+   sceneElement('p','',String(result.columnC||'Não há texto na coluna C associado a esta cena.'))
+  );
+  copy.append(description);
+  if(result.note)copy.append(sceneElement('p','scene-note',String(result.note)));
+  article.append(copy);
+  const list=sceneElement('ul','scene-emote-list');
+  const included=new Set();
+  for(const recommendation of (result.recommendations||[]).slice(0,5)) {
+   const id=String(recommendation.id);
+   const item=catalog.get(id);
+   if(!item||!/^\d{6,16}$/.test(id)||included.has(id))continue;
+   included.add(id);
+   const row=sceneElement('li','');
+   const link=sceneElement('button','scene-emote');
+   link.type='button';
+   link.dataset.copy=id;
+   link.setAttribute('aria-label',`Copiar ID de ${String(item.name||'Emote')}`);
+   const image=document.createElement('img');
+   image.src=safeImage(item.thumbnail);
+   image.alt='';
+   image.width=56;
+   image.height=56;
+   image.loading='lazy';
+   image.decoding='async';
+   const text=sceneElement('span','scene-emote-copy');
+   text.append(sceneElement('strong','',String(item.name||'Emote')),sceneElement('small','',`${item.category||'Emote'} · ID ${id}`));
+   link.append(image,text,sceneElement('span','scene-emote-action','Copiar ID'));
+   const roblox=sceneElement('a','scene-emote-roblox');
+   roblox.href=`https://www.roblox.com/catalog/${id}`;
+   roblox.target='_blank';
+   roblox.rel='noopener noreferrer';
+   roblox.setAttribute('aria-label',`Ver ${String(item.name||'emote')} no Roblox`);
+   roblox.title='Ver no Roblox';
+   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+   svg.setAttribute('aria-hidden','true');
+   const use=document.createElementNS('http://www.w3.org/2000/svg','use');
+   use.setAttribute('href','#i-external');
+   svg.append(use);roblox.append(svg);
+   row.append(link,roblox);
+   list.append(row);
+  }
+  if(list.children.length)article.append(list);
+  else article.append(sceneElement('p','scene-no-match','Nenhum emote correspondente encontrado no acervo para esta expressão.'));
+  return article;
+}
+function appendSceneResults(moveFocus=false) {
+ const list=$('#scene-results-list');
+ const button=$('#scene-more');
+ const catalog=new Map(state.items.map(item=>[String(item.id),item]));
+ const fragment=document.createDocumentFragment();
+ const nextCount=Math.min(sceneVisibleCount+SCENE_PAGE_SIZE,sceneAnalysisResults.length);
+ let firstAdded;
+ for(const result of sceneAnalysisResults.slice(sceneVisibleCount,nextCount)) {
+  const article=createSceneResult(result,catalog);
+  if(!firstAdded)firstAdded=article;
+  fragment.append(article);
+ }
+ list.append(fragment);
+ sceneVisibleCount=nextCount;
+ $('#scene-visible-count').textContent=`Mostrando ${sceneVisibleCount} de ${sceneAnalysisResults.length} ${sceneAnalysisResults.length===1?'cena':'cenas'}`;
+ button.disabled=sceneVisibleCount>=sceneAnalysisResults.length;
+ button.textContent=button.disabled?'Todas as cenas exibidas':'Mostrar mais cenas';
+ button.hidden=sceneAnalysisResults.length<=SCENE_PAGE_SIZE;
+ if(moveFocus&&firstAdded) {
+  const heading=$('h4',firstAdded);
+  heading.tabIndex=-1;
+  heading.focus({preventScroll:true});
+  firstAdded.scrollIntoView({block:'start',behavior:'auto'});
+ }
+}
+function renderSceneResults(results) {
+ sceneAnalysisResults=results;
+ sceneVisibleCount=0;
+ const heading=sceneElement('h3','scene-results-title',`${results.length} ${results.length===1?'cena analisada':'cenas analisadas'}`);
+ heading.id='scene-results-title';
+ const count=sceneElement('p','scene-visible-count');
+ count.id='scene-visible-count';
+ count.setAttribute('role','status');
+ count.setAttribute('aria-live','polite');
+ const hint=sceneElement('p','scene-document-help','Clique em um emote para copiar o ID. O botão ao lado abre o Roblox.');
+ const list=sceneElement('div','scene-results-list');
+ list.id='scene-results-list';
+ const actions=sceneElement('div','scene-pagination');
+ const more=sceneElement('button','button secondary','Mostrar mais cenas');
+ more.id='scene-more';
+ more.type='button';
+ more.setAttribute('aria-controls','scene-results-list');
+ more.setAttribute('aria-describedby','scene-visible-count');
+ more.addEventListener('click',()=>appendSceneResults(true));
+ actions.append(more);
+ const root=$('#scene-results');
+ root.replaceChildren(heading,count,hint,list,actions);
+ root.hidden=false;
+ root.setAttribute('aria-labelledby','scene-results-title');
+ appendSceneResults();
+}
+$('#scene-document').addEventListener('change',()=>{
+ sceneReadVersion++;
+ clearSceneResults();
+ const status=$('#scene-tool-status');
+ status.textContent='';
+ status.hidden=true;
+});
+$('#analyze-scenes').addEventListener('click',async()=>{
+ if(sceneReading)return;
+ const input=$('#scene-document');
+ const file=input.files?.[0];
+ clearSceneResults();
+ if(!file){sceneStatus('Selecione o PDF da planilha antes de analisar.','error');input.focus();return;}
+ if(!/\.pdf$/i.test(file.name)){sceneStatus('Envie um arquivo PDF da planilha para analisar somente a coluna D (4ª coluna).','error');input.focus();return;}
+ if(!state.items.length){sceneStatus('Aguarde o carregamento do catálogo para analisar o roteiro.','error');return;}
+ const version=++sceneReadVersion;
+ sceneReading=true;
+ updateSceneControls();
+ sceneStatus('Lendo o rosto na coluna D e as falas da coluna C neste navegador…');
+ try {
+  const {readPdfScript}=await import('./pdf-reader.js');
+  const script=await readPdfScript(file);
+  if(version!==sceneReadVersion||input.files?.[0]!==file)return;
+  const results=recommendEmotesForDocument(script.text,state.items,5,script.contextRows);
+  if(!results.length)throw new Error('Não encontrei texto para analisar neste documento.');
+  if(results.length>500)throw new Error('O roteiro ultrapassa o limite de 500 cenas. Divida o documento e tente novamente.');
+  renderSceneResults(results);
+  const initialCatalog=state.storage==='shared'?'':' As sugestões usam o acervo inicial, pois o catálogo compartilhado está indisponível.';
+  sceneStatus(`${results.length} ${results.length===1?'cena analisada':'cenas analisadas'}. As sugestões consideram somente a emoção do rosto na coluna D; a coluna C fica em “Ver texto da cena”.${initialCatalog}`,'success');
+ } catch(error) {
+  if(version===sceneReadVersion){clearSceneResults();sceneStatus(error.message||'Não foi possível analisar o documento.','error');}
+ } finally {
+  sceneReading=false;
+  updateSceneControls();
+ }
+});
 function openDialog(dialog) { if (!dialog.open) dialog.showModal(); }
 function closeDialog(dialog) { dialog.close(); }
 function counts(category) { return state.items.filter(item => item.category === category).length; }
@@ -95,9 +312,17 @@ function renderCard(item) {
  return `<article class="emote-card ${favorite?'is-saved':''}" style="${cardStyles(c)}"><div class="card-image">${badge}<button class="favorite-button ${favorite?'is-favorite':''}" data-favorite="${item.id}" aria-label="${favorite?'Remover dos salvos':'Salvar'} ${escapeHTML(item.name)}" aria-pressed="${favorite}" ${pending||!state.personalReady?'disabled':''}>${icon(favorite?'check':'heart')}</button><button class="detail-trigger" data-detail="${item.id}" aria-label="Ver detalhes de ${escapeHTML(item.name)}"><img src="${escapeHTML(safeImage(item.thumbnail))}" alt="Miniatura do emote ${escapeHTML(item.name)}" loading="lazy" width="420" height="420"></button></div><div class="card-body"><span class="card-category">${c.emoji} ${escapeHTML(item.category)}</span><h3 class="card-title"><button class="card-name" data-detail="${item.id}" title="${escapeHTML(item.name)}">${escapeHTML(item.name)}</button></h3><p class="card-description">${escapeHTML(item.description)}</p><div class="card-footer"><span class="verified-label" title="ID e tipo Emote conferidos no catálogo oficial. Não testado em jogo.">${icon('check')}Catálogo conferido</span><button class="copy-button" data-copy="${item.id}" aria-label="Copiar ID de ${escapeHTML(item.name)}">Copiar ID <span class="copy-id">${escapeHTML(item.id)}</span></button></div><button class="save-status-button ${favorite?'saved':''}" data-favorite="${item.id}" aria-pressed="${favorite}" ${pending||!state.personalReady?'disabled':''}>${icon(favorite?'check':'plus')}${pending?'Salvando…':!state.personalReady?'Carregando salvos…':favorite?'Salvo por você':'Salvar emote'}${favorite?'<span>Remover</span>':''}</button></div></article>`;
 }
 function render() {
+ updateSceneControls();
  renderNavigation();
  renderAccount();
  renderPersonalNotice();
+ const peopleActive=state.view==='people';
+ $('#catalog-section').hidden=peopleActive;
+ $('#hero').hidden=state.view!=='all';
+ $('#scene-tool').hidden=state.view!=='all';
+ $('#breadcrumb-view').textContent={all:'Explorar emotes',favorites:'Meus emotes salvos',recent:'Novidades',added:'Adicionados pela equipe',people:'Pessoas do Club'}[state.view];
+ peopleView.update({user:state.user?.signedIn?state.user:null,ready:state.personalReady,active:peopleActive});
+ if(peopleActive)return;
  const items=filteredItems();
  $('#results-count').textContent = `${items.length} ${items.length===1?'emote encontrado':'emotes encontrados'}`;
  $('#emote-grid').innerHTML=items.map(renderCard).join('');
@@ -106,11 +331,9 @@ function render() {
  $('#clear-filters').hidden=noFilter;
  $('#empty-description').textContent=state.view==='favorites'&&noFilter?'Clique em “Salvar emote” para montar sua coleção pessoal. Os salvos ficam na sua conta.':state.view==='recent'&&noFilter?'Os próximos achados aparecem aqui. Esta aba reúne emotes adicionados nos últimos 7 dias.':state.view==='added'&&noFilter?'O próximo achado pode ser seu. Adicione um novo emote para compartilhar com a equipe.':'Experimente outra palavra ou explore uma nova emoção.';
  $('#catalog-title').innerHTML=state.view==='favorites'?'Meus emotes salvos<span class="heading-dot">.</span>':state.view==='recent'?'Acabaram de chegar<span class="heading-dot">.</span>':state.view==='added'?'Descobertas da equipe<span class="heading-dot">.</span>':(state.category==='all'?'Todas as emoções':state.category);
- $('#breadcrumb-view').textContent={all:'Explorar emotes',favorites:'Meus emotes salvos',recent:'Novidades',added:'Adicionados pela equipe'}[state.view];
- $('#hero').hidden=state.view!=='all';
 }
-function setCategory(category) {state.category=state.category===category?'all':category;state.view='all';render();$('#sidebar').classList.remove('mobile-open');$('#mobile-menu').setAttribute('aria-expanded','false');}
-function setView(view) {state.view=view;state.category='all';state.query='';$('#search').value='';render();$('#sidebar').classList.remove('mobile-open');$('#mobile-menu').setAttribute('aria-expanded','false');}
+function setCategory(category) {state.category=state.category===category?'all':category;state.view='all';render();closeSidebar();}
+function setView(view) {state.view=view;state.category='all';state.query='';$('#search').value='';render();closeSidebar();}
 function reset() {setView('all');}
 async function favorite(id) {
  if (!state.personalReady || state.pendingSaves.has(id)) return;
@@ -141,18 +364,22 @@ function openAdd() {
  if(!state.user?.signedIn){openProfile();return;}
  setAddTab('emote');
  refreshKeywordSuggestions();
- $('#sidebar').classList.remove('mobile-open');$('#mobile-menu').setAttribute('aria-expanded','false');
+ closeSidebar();
  const error=$('#form-error');error.hidden=true;
  if(state.storage!=='shared') {error.textContent='O cadastro compartilhado está temporariamente indisponível. Você pode explorar os emotes enquanto isso.';error.hidden=false;}
  $('#save-emote').disabled=state.storage!=='shared';
  openDialog($('#add-dialog'));
 }
 async function requestJSON(path,options={}) {
+ const requestEpoch=authEpoch;
  const headers={...(options.body?{'Content-Type':'application/json'}:{}),...options.headers};
  if(authSession?.token)headers.Authorization=`Bearer ${authSession.token}`;
  const response=await fetch(new URL(path,apiOrigin),{...options,headers,credentials:'omit',signal:AbortSignal.timeout(30000)});
  let data;try {data=await response.json();} catch {throw new Error('Não foi possível conectar ao servidor do Emote Club. Tente novamente.');}
- if(!response.ok) {const error=new Error(data.error||'Algo deu errado. Tente novamente.');error.status=response.status;error.code=data.code;throw error;}
+ if(!response.ok) {
+  if(response.status===401&&/^\/api\/people(?:[/?]|$)/.test(path)&&requestEpoch===authEpoch){clearClientSession();render();refreshDetail();}
+  const error=new Error(data.error||'Algo deu errado. Tente novamente.');error.status=response.status;error.code=data.code;throw error;
+ }
  return data;
 }
 function formError(message,status) {
@@ -178,6 +405,7 @@ async function saveEmote(event) {
  finally {submit.disabled=false;submit.innerHTML=`${icon('plus')}Adicionar ao acervo`;}
 }
 document.addEventListener('click',event=>{
+ if(event.target.closest('#people-mobile-menu')){toggleSidebar();return;}
  const addTab=event.target.closest('[data-add-tab]');if(addTab){setAddTab(addTab.dataset.addTab,true);return;}
  const keyword=event.target.closest('[data-keyword]');if(keyword){toggleKeyword(keyword.dataset.keyword);return;}
  if(event.target.closest('[data-profile]')){openProfile();return;}
@@ -189,17 +417,19 @@ document.addEventListener('click',event=>{
  const detail=event.target.closest('[data-detail]');if(detail){showDetail(detail.dataset.detail);return;}
  if(event.target.closest('[data-add]')){openAdd();return;}
  const close=event.target.closest('[data-close]');if(close){closeDialog(close.closest('dialog'));return;}
- if(!event.target.closest('.sidebar')&&!event.target.closest('#mobile-menu')) {$('#sidebar').classList.remove('mobile-open');$('#mobile-menu').setAttribute('aria-expanded','false');}
+ if(!event.target.closest('.sidebar')&&!event.target.closest('#mobile-menu')) {closeSidebar();}
 });
 $$('dialog').forEach(dialog=>dialog.addEventListener('click',event=>{if(event.target===dialog){const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close();}}));
-$('#search').addEventListener('input',event=>{state.query=event.target.value;render();});
+$('#search').addEventListener('input',event=>{if(state.view==='people'){state.view='all';state.category='all';}state.query=event.target.value;render();});
 $('#sort').addEventListener('change',event=>{state.sort=event.target.value;render();});
 $('#clear-filters').addEventListener('click',()=>{state.category='all';state.query='';$('#search').value='';render();});
 $('#empty-reset').addEventListener('click',reset);
 $('#surprise').addEventListener('click',()=>{const items=filteredItems();if(!items.length){toast('Explore todos os emotes para encontrar uma surpresa.');return;}showDetail(items[Math.floor(Math.random()*items.length)].id);});
 $('#open-guide').addEventListener('click',()=>openDialog($('#guide-dialog')));
 $('#catalog-about').addEventListener('click',()=>openDialog($('#guide-dialog')));
-$('#mobile-menu').addEventListener('click',()=>{const open=$('#sidebar').classList.toggle('mobile-open');$('#mobile-menu').setAttribute('aria-expanded',String(open));});
+function closeSidebar() {$('#sidebar').classList.remove('mobile-open');for(const button of $$('#mobile-menu, #people-mobile-menu'))button.setAttribute('aria-expanded','false');}
+function toggleSidebar() {const open=$('#sidebar').classList.toggle('mobile-open');for(const button of $$('#mobile-menu, #people-mobile-menu'))button.setAttribute('aria-expanded',String(open));}
+$('#mobile-menu').addEventListener('click',toggleSidebar);
 $('#grid-view').addEventListener('click',()=>setLayout(false));$('#list-view').addEventListener('click',()=>setLayout(true));
 function setLayout(list) {$('#emote-grid').classList.toggle('list-mode',list);$('#grid-view').classList.toggle('active',!list);$('#list-view').classList.toggle('active',list);$('#grid-view').setAttribute('aria-pressed',String(!list));$('#list-view').setAttribute('aria-pressed',String(list));}
 $('#emote-category').innerHTML='<option value="" disabled selected>Selecione uma emoção</option>'+categories.map(c=>`<option value="${c.name}">${c.name}</option>`).join('');
@@ -247,6 +477,7 @@ function renderPersonalNotice() {
 }
 async function loadPersonal() {
  const epoch=authEpoch;state.personalReady=false;
+ render();
  try {
   const user=await requestJSON('/api/me');if(epoch!==authEpoch)return;
   state.user=user;state.personalStorage=user.storage||'unavailable';
@@ -279,7 +510,7 @@ function renderProfile() {
  if(state.personalStorage!=='shared') {$('#profile-error').textContent='Não foi possível conectar à sua coleção. Feche e reabra Meu cadastro para tentar novamente.';$('#profile-error').hidden=false;}
 }
 function openProfile() {
- $('#sidebar').classList.remove('mobile-open');$('#mobile-menu').setAttribute('aria-expanded','false');
+ closeSidebar();
  $('#profile-error').hidden=true;$('#import-result').hidden=true;
  profileNameDirty=false;
  $('#profile-name').value=state.user?.profile?.displayName||'';
@@ -414,5 +645,10 @@ $('#confirm-password').addEventListener('input',()=>$('#confirm-password').setCu
 $('#auth-password').addEventListener('input',()=>$('#confirm-password').setCustomValidity(''));
 $('#toggle-password').addEventListener('click',()=>{const show=$('#auth-password').type==='password';$('#auth-password').type=show?'text':'password';$('#toggle-password').textContent=show?'Ocultar':'Mostrar';$('#toggle-password').setAttribute('aria-label',show?'Ocultar senha':'Mostrar senha');$('#toggle-password').setAttribute('aria-pressed',String(show));});
 $('.auth-tabs').addEventListener('keydown',event=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(event.key)&&event.target.hasAttribute('data-auth-mode')){event.preventDefault();const mode=event.key==='Home'?'login':event.key==='End'?'register':authMode==='login'?'register':'login';setAuthMode(mode);document.getElementById('auth-tab-'+mode).focus();}});
-window.addEventListener('storage',event=>{if(event.key?.startsWith('emoteclub.session.v1:')){authSession=sessionStore.read();authEpoch++;loadPersonal();}});
+window.addEventListener('storage',event=>{
+ if(event.key===null||event.key==='emoteclub.session.v1:'+apiOrigin){
+  authSession=sessionStore.read();authEpoch++;state.user=null;state.favorites=new Set();state.pendingSaves=new Set();state.personalReady=false;
+  render();refreshDetail();loadPersonal();
+ }
+});
 setAuthMode('login');
