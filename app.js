@@ -52,6 +52,7 @@ let sceneAnalysisResults=[];
 let sceneFilteredResults=[];
 let selectedSceneArc='all';
 let sceneAvailableArcs=[];
+let sceneScriptLayout='table';
 let sceneVisibleCount=0;
 const SCENE_PAGE_SIZE=25;
 const peopleView=createPeopleView({requestJSON,onOpenAccount:openProfile,copyId,safeImage});
@@ -91,6 +92,7 @@ function clearSceneResults() {
  sceneFilteredResults=[];
  selectedSceneArc='all';
  sceneAvailableArcs=[];
+ sceneScriptLayout='table';
  sceneVisibleCount=0;
  const results=$('#scene-results');
  results.replaceChildren();
@@ -143,11 +145,10 @@ function createSceneResult(result,catalog) {
   const description=sceneElement('details','scene-description');
   description.append(
    sceneElement('summary','','Ver texto da cena'),
-   sceneElement('h5','','Descrição do take — coluna D'),
-   sceneElement('p','',String(result.description||'')),
-   sceneElement('h5','','Fala em português — coluna C'),
-   sceneElement('p','',String(result.columnC||'Não há texto na coluna C associado a esta cena.'))
+   sceneElement('h5','',sceneScriptLayout==='table'?'Descrição do take — coluna D':'Descrição do take — roteiro Word'),
+   sceneElement('p','',String(result.description||''))
   );
+  if(sceneScriptLayout==='table')description.append(sceneElement('h5','','Fala em português — coluna C'),sceneElement('p','',String(result.columnC||'Não há texto na coluna C associado a esta cena.')));
   copy.append(description);
   if(result.note)copy.append(sceneElement('p','scene-note',String(result.note)));
   article.append(copy);
@@ -223,7 +224,7 @@ function filterSceneArc(value) {
  sceneFilteredResults=sceneAnalysisResults.filter(scene=>selectedSceneArc==='all'||(selectedSceneArc==='unassigned'?!scene.arc:scene.arc?.id===selectedSceneArc));
  sceneVisibleCount=0;
  $('#scene-results-list').replaceChildren();
- if(!sceneFilteredResults.length)$('#scene-results-list').append(sceneElement('p','scene-no-match','Não encontrei cenas iniciadas com “ROSTO...” neste arco. Confira a coluna D do roteiro.'));
+ if(!sceneFilteredResults.length)$('#scene-results-list').append(sceneElement('p','scene-no-match',`Não encontrei cenas iniciadas com “ROSTO...” neste arco. Confira ${sceneScriptLayout==='paragraphs'?'os marcadores do roteiro Word':'a coluna D do roteiro'}.`));
  const suffix=selectedSceneArc==='all'?(sceneFilteredResults.length===1?' analisada':' analisadas'):selectedSceneArc==='unassigned'?' sem arco identificado':` no Arco ${selectedSceneArc}`;
  $('#scene-results-title').textContent=`${sceneFilteredResults.length} ${sceneFilteredResults.length===1?'cena':'cenas'}${suffix}`;
  appendSceneResults();
@@ -289,23 +290,26 @@ $('#analyze-scenes').addEventListener('click',async()=>{
  const input=$('#scene-document');
  const file=input.files?.[0];
  clearSceneResults();
- if(!file){sceneStatus('Selecione o PDF da planilha antes de analisar.','error');input.focus();return;}
- if(!/\.pdf$/i.test(file.name)){sceneStatus('Envie um arquivo PDF da planilha para analisar somente a coluna D (4ª coluna).','error');input.focus();return;}
+ if(!file){sceneStatus('Selecione seu roteiro em Word (.docx) ou PDF antes de analisar.','error');input.focus();return;}
+ if(/\.doc$/i.test(file.name)){sceneStatus('Este é um arquivo Word antigo (.doc). Abra-o no Word ou Google Docs e salve como Documento do Word (.docx) para analisar.','error');input.focus();return;}
+ if(!/\.(?:docx|pdf)$/i.test(file.name)){sceneStatus('Envie seu roteiro em Word (.docx) ou PDF.','error');input.focus();return;}
  if(!state.items.length){sceneStatus('Aguarde o carregamento do catálogo para analisar o roteiro.','error');return;}
  const version=++sceneReadVersion;
  sceneReading=true;
  updateSceneControls();
- sceneStatus('Lendo o rosto na coluna D e as falas da coluna C neste navegador…');
+ sceneStatus('Lendo seu roteiro neste navegador…');
  try {
-  const {readPdfScript}=await import('./pdf-reader.js');
-  const script=await readPdfScript(file);
+  const {readScriptDocument}=await import('./document-reader.js');
+  const script=await readScriptDocument(file);
   if(version!==sceneReadVersion||input.files?.[0]!==file)return;
   const results=recommendEmotesForDocument(script.text,state.items,5,script.contextRows,script.arcSections);
   if(!results.length)throw new Error('Não encontrei texto para analisar neste documento.');
   if(results.length>500)throw new Error('O roteiro ultrapassa o limite de 500 cenas. Divida o documento e tente novamente.');
+  sceneScriptLayout=script.layout||'table';
   renderSceneResults(results,script.arcSections);
   const initialCatalog=state.storage==='shared'?'':' As sugestões usam o acervo inicial, pois o catálogo compartilhado está indisponível.';
-  sceneStatus(`${results.length} ${results.length===1?'cena analisada':'cenas analisadas'}. As sugestões consideram somente a emoção do rosto na coluna D; a coluna C fica em “Ver texto da cena”.${initialCatalog}`,'success');
+  const readingDescription=sceneScriptLayout==='paragraphs'?'As sugestões consideram somente a expressão da linha “ROSTO...”.':'As sugestões consideram somente a emoção do rosto na coluna D; a coluna C fica em “Ver texto da cena”.';
+  sceneStatus(`${results.length} ${results.length===1?'cena analisada':'cenas analisadas'}. ${readingDescription}${initialCatalog}`,'success');
  } catch(error) {
   if(version===sceneReadVersion){clearSceneResults();sceneStatus(error.message||'Não foi possível analisar o documento.','error');}
  } finally {
