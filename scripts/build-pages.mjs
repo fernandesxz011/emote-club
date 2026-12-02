@@ -21,7 +21,7 @@ function configureConnectPolicy(html, apiOrigin) {
     const index = directives.findIndex(value => /^connect-src(?:\s|$)/i.test(value));
     const connect = `connect-src 'self' ${apiOrigin}`;
     if (index === -1) directives.push(connect); else directives[index] = connect;
-    return before + directives.join('; ') + after;
+    return before + directives.join('; ') + ';' + after;
   }));
 }
 

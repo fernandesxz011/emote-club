@@ -2,6 +2,8 @@
 
 Catálogo compartilhado de emotes Roblox, com coleção pessoal e cadastro de novos itens.
 
+A interface de produção usa a apresentação por emoções com a lógica de contas, sessões e colaboração da aplicação principal. A prévia React continua disponível em `redesign/` como referência visual independente.
+
 ## Desenvolvimento e validação
 
 Use Node.js 24. A aplicação principal não exige instalação de dependências:
@@ -35,3 +37,5 @@ node --test tests/pages.mjs
 O resultado fica em `pages/`, com `config.js` gerado apenas com a URL pública da API. O build copia uma lista limitada de arquivos estáticos e imagens/fontes. Código do servidor, `.openai`, migrações e arquivos de ambiente não são publicados.
 
 Os caminhos estáticos são relativos para funcionar tanto no domínio principal quanto em uma URL de projeto como `https://usuario.github.io/emote-club/`. Sem a API disponível, o acervo inicial continua consultável; funções de conta e colaboração precisam da conexão.
+
+Para atualizar a produção, valide as alterações na `main`, gere `pages/` com `npm run build:pages` e publique somente seu conteúdo na branch `gh-pages`. Aguarde o workflow **pages build and deployment** terminar com sucesso e confira a URL pública. O novo visual usa a API existente; publicar a interface não exige migração ou substituição dos dados de contas e coleções.
