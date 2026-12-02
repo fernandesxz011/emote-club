@@ -15,19 +15,19 @@ let authEpoch=0;
 let authMode='login';
 let authBusy=false;
 const categories = [
- {name:'Feliz',emoji:'☺',color:'#c4c177',bg:'#f0efdb',ink:'#8d8841'},
- {name:'Muito feliz',emoji:'✦',color:'#cfb765',bg:'#f5edcf',ink:'#9d8036'},
- {name:'Triste',emoji:'☂',color:'#8aa7cf',bg:'#e7edf6',ink:'#738baa'},
- {name:'Muito triste',emoji:'☁',color:'#8b92bf',bg:'#e8e8f1',ink:'#7a7b9b'},
- {name:'Confirmação',emoji:'✓',color:'#a2b78b',bg:'#e7eddf',ink:'#7d8d63'},
- {name:'Negação',emoji:'×',color:'#cda18e',bg:'#f2e6e1',ink:'#ab8778'},
- {name:'Raiva',emoji:'ϟ',color:'#c78c8b',bg:'#f4e2e1',ink:'#b47b79'},
- {name:'Surpresa',emoji:'✧',color:'#b79ac6',bg:'#efe5f3',ink:'#9e80ad'},
- {name:'Dança',emoji:'♫',color:'#a694cb',bg:'#ede7f6',ink:'#8e76b3'},
- {name:'Cumprimentos',emoji:'✌',color:'#d0ac80',bg:'#f3e9db',ink:'#aa8b65'},
- {name:'Descanso',emoji:'☾',color:'#93b3ad',bg:'#e3eeeb',ink:'#74918b'},
- {name:'Medo',emoji:'!',color:'#a9a69f',bg:'#ebe9e4',ink:'#8b867e'},
- {name:'Confiança',emoji:'↗',color:'#9eabc3',bg:'#e8ecf5',ink:'#7b88a2'}
+ {name:'Raiva',emoji:'ϟ',color:'#FF5A4E',bg:'#FF5A4E',ink:'#17203d',description:'Irritação, birra e bronca.'},
+ {name:'Dança',emoji:'♫',color:'#FF7A3D',bg:'#FF7A3D',ink:'#17203d',description:'Passos e ritmo para celebrar.'},
+ {name:'Muito feliz',emoji:'✦',color:'#FFB020',bg:'#FFB020',ink:'#17203d',description:'Comemoração com tudo.'},
+ {name:'Feliz',emoji:'☺',color:'#FFD93D',bg:'#FFD93D',ink:'#17203d',description:'Alegria leve e boas notícias.'},
+ {name:'Confirmação',emoji:'✓',color:'#A6E04F',bg:'#A6E04F',ink:'#17203d',description:'Sim, certo, combinado.'},
+ {name:'Confiança',emoji:'↗',color:'#4FD69A',bg:'#4FD69A',ink:'#17203d',description:'Postura, presença e poder.'},
+ {name:'Cumprimentos',emoji:'✌',color:'#2FCBC0',bg:'#2FCBC0',ink:'#17203d',description:'Oi, tchau e aceno.'},
+ {name:'Descanso',emoji:'☾',color:'#8FDDF5',bg:'#8FDDF5',ink:'#17203d',description:'Pausa, sono e calma.'},
+ {name:'Triste',emoji:'☂',color:'#7DAEFF',bg:'#7DAEFF',ink:'#17203d',description:'Desânimo e decepção.'},
+ {name:'Muito triste',emoji:'☁',color:'#7A8BFF',bg:'#7A8BFF',ink:'#17203d',description:'Choro e desamparo.'},
+ {name:'Medo',emoji:'!',color:'#B9A3E6',bg:'#B9A3E6',ink:'#17203d',description:'Susto, recuo e tremor.'},
+ {name:'Surpresa',emoji:'✧',color:'#D08BFF',bg:'#D08BFF',ink:'#17203d',description:'Dúvida, choque e “opa”.'},
+ {name:'Negação',emoji:'×',color:'#FF8FC8',bg:'#FF8FC8',ink:'#17203d',description:'Não, recusa e discordância.'},
 ];
 const categoryOf = name => categories.find(c => c.name === name) || categories[0];
 const keywordIdeas = {
@@ -44,25 +44,43 @@ try { savedFavorites = JSON.parse(localStorage.getItem('emoteclub-favorites') ||
 const state = {items:[],view:'all',category:'all',query:'',sort:'curated',favorites:new Set(),legacyFavorites:new Set(Array.isArray(savedFavorites) ? savedFavorites.map(String) : []),pendingSaves:new Set(),personalReady:false,personalStorage:'loading',storage:'loading',user:null,detailId:null};
 let toastTimer;
 let profileNameDirty=false;
-function toast(message) { const el = $('#toast'); $('span', el).textContent = message; el.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => {el.hidden = true;}, 3600); }
+function toast(message) { const el = $('#toast'); const dialogs=$$('dialog[open]'); const surface=dialogs[dialogs.length-1]||document.body; if(el.parentElement!==surface)surface.append(el); $('span', el).textContent = message; el.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => {el.hidden = true;}, 3600); }
 function safeImage(url) {
  if(typeof url==='string'&&/^\/?(?:\.\/)?assets\/[a-zA-Z0-9-]+\.png$/.test(url))return './'+url.replace(/^\.?\//,'');
  if(typeof url==='string'&&/^https:\/\/[^/]+\.rbxcdn\.com\//.test(url))return url;
  return './assets/emote-4849499887.png';
 }
-function cardStyles(c) { return `--card-bg:${c.bg};--tag-bg:${c.bg};--tag-ink:${c.ink}`; }
+function cardStyles(c) { return `--card-color:${c.color};--card-bg:${c.bg};--tag-bg:${c.bg};--tag-ink:${c.ink}`; }
 function catalogLink(item) { return `https://www.roblox.com/catalog/${encodeURIComponent(item.id)}`; }
 function openDialog(dialog) { if (!dialog.open) dialog.showModal(); }
 function closeDialog(dialog) { dialog.close(); }
 function counts(category) { return state.items.filter(item => item.category === category).length; }
 function renderNavigation() {
+ const focusedCategory=document.activeElement?.closest('#sidebar-categories [data-category],#category-filters [data-category]');
+ const focusContainer=focusedCategory?.parentElement.id;
+ const focusCategory=focusedCategory?.dataset.category;
  $('#nav-count').textContent = state.items.length;
  $('#fav-count').textContent = state.items.filter(item => state.favorites.has(item.id)).length;
  $('#recent-count').textContent = state.items.filter(item=>getRecency(item)).length;
  $('#hero-count').textContent = `${state.items.length} emotes`;
- $('#sidebar-categories').innerHTML = categories.map(c => `<button class="category-item ${state.category===c.name?'active':''}" data-category="${c.name}" style="--cat-color:${c.color}" aria-pressed="${state.category===c.name}"><span class="cat-dot"></span>${c.name}<span class="cat-count">${counts(c.name)}</span></button>`).join('');
- $('#category-filters').innerHTML = `<button class="filter-pill ${state.category==='all'?'active':''}" data-category="all" aria-pressed="${state.category==='all'}">Todos os emotes <span class="pill-count">${state.items.length}</span></button>` + categories.map(c => `<button class="filter-pill ${state.category===c.name?'active':''}" data-category="${c.name}" aria-pressed="${state.category===c.name}"><span class="emoji">${c.emoji}</span>${c.name}</button>`).join('');
- $$('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.view===state.view));
+ $('#sidebar-categories').innerHTML = `<button class="category-item ${state.category==='all'?'active':''}" data-category="all" aria-pressed="${state.category==='all'}">Todas<span class="cat-count">${state.items.length}</span></button>` + categories.map(c => `<button class="category-item ${state.category===c.name?'active':''}" data-category="${c.name}" style="--cat-color:${c.color}" aria-pressed="${state.category===c.name}"><span class="cat-dot" aria-hidden="true"></span>${c.name}<span class="cat-count">${counts(c.name)}</span></button>`).join('');
+ $('#category-filters').innerHTML = state.category==='all' ? '' : `<button class="filter-pill active" data-category="all" aria-label="Limpar filtro de ${state.category}">${state.category}<span aria-hidden="true"> ×</span></button>`;
+ const lineup=$('#emotion-lineup');
+ // Keep existing category buttons in place while typing or saving, preserving focus and scroll.
+ if(!lineup.children.length && state.items.length) {
+  lineup.innerHTML=categories.map((c,index)=>{
+   const example=state.items.find(item=>item.category===c.name);
+   return `<button class="emotion-panel" data-category="${c.name}" style="--cat-color:${c.color};--panel-index:${index}" aria-pressed="false" aria-label="${c.name}"><span class="panel-label">${c.name}</span>${example?`<img src="${escapeHTML(safeImage(example.thumbnail))}" width="420" height="420" alt="" decoding="async">`:''}<span class="panel-description"><strong>${c.name}</strong><span>${c.description}</span><em data-lineup-count="${c.name}"></em></span></button>`;
+  }).join('');
+ }
+ for(const panel of $$('.emotion-panel',lineup)) {
+  const selected=panel.dataset.category===state.category;
+  panel.classList.toggle('active',selected);
+  panel.setAttribute('aria-pressed',String(selected));
+  $('[data-lineup-count]',panel).textContent=`${counts(panel.dataset.category)} emotes`;
+ }
+ $$('.nav-item').forEach(el => {const active=el.dataset.view===state.view;el.classList.toggle('active',active);el.setAttribute('aria-pressed',String(active));});
+ if(focusContainer){const target=$$('[data-category]',document.getElementById(focusContainer)).find(button=>button.dataset.category===focusCategory)||$('#sidebar-categories [data-category=all]');target?.focus({preventScroll:true});}
 }
 function filteredItems() {
  const query = normalize(state.query).trim();
@@ -71,10 +89,10 @@ function filteredItems() {
  if (state.sort==='recent'||state.view==='recent') items.sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));
  return items;
 }
-function renderCard(item,index) {
+function renderCard(item) {
  const c = categoryOf(item.category), favorite = state.favorites.has(item.id), recency=getRecency(item), pending=state.pendingSaves.has(item.id);
  const badge=recency?`<span class="recency-badge ${recency.kind}" title="Adicionado ao acervo: ${escapeHTML(formatAddedDate(item))}">${recency.kind==='new'?'✦':'◷'} ${recency.label}</span>`:'';
- return `<article class="emote-card ${favorite?'is-saved':''}" style="${cardStyles(c)}"><div class="card-image"><span class="card-index">EC / ${String(index+1).padStart(2,'0')}</span>${badge}<button class="favorite-button ${favorite?'is-favorite':''}" data-favorite="${item.id}" aria-label="${favorite?'Remover dos salvos':'Salvar'} ${escapeHTML(item.name)}" aria-pressed="${favorite}" ${pending||!state.personalReady?'disabled':''}>${icon(favorite?'check':'heart')}</button><button class="detail-trigger" data-detail="${item.id}" aria-label="Ver detalhes de ${escapeHTML(item.name)}"><img src="${escapeHTML(safeImage(item.thumbnail))}" alt="Miniatura do emote ${escapeHTML(item.name)}" loading="lazy" width="420" height="420"></button><span class="image-caption">MAKE A SCENE.</span></div><div class="card-body"><span class="card-category">${c.emoji} ${escapeHTML(item.category)}</span><button class="card-name" data-detail="${item.id}" title="${escapeHTML(item.name)}">${escapeHTML(item.name)}</button><p class="card-description">${escapeHTML(item.description)}</p><div class="card-footer"><span class="verified-label" title="ID e tipo Emote conferidos no catálogo oficial. Não testado em jogo.">${icon('check')}Catálogo conferido</span><button class="copy-button" data-copy="${item.id}" aria-label="Copiar ID de ${escapeHTML(item.name)}">${icon('copy')}Copiar ID</button></div><button class="save-status-button ${favorite?'saved':''}" data-favorite="${item.id}" aria-pressed="${favorite}" ${pending||!state.personalReady?'disabled':''}>${icon(favorite?'check':'plus')}${pending?'Salvando…':!state.personalReady?'Carregando salvos…':favorite?'Salvo por você':'Salvar emote'}${favorite?'<span>Remover</span>':''}</button></div></article>`;
+ return `<article class="emote-card ${favorite?'is-saved':''}" style="${cardStyles(c)}"><div class="card-image">${badge}<button class="favorite-button ${favorite?'is-favorite':''}" data-favorite="${item.id}" aria-label="${favorite?'Remover dos salvos':'Salvar'} ${escapeHTML(item.name)}" aria-pressed="${favorite}" ${pending||!state.personalReady?'disabled':''}>${icon(favorite?'check':'heart')}</button><button class="detail-trigger" data-detail="${item.id}" aria-label="Ver detalhes de ${escapeHTML(item.name)}"><img src="${escapeHTML(safeImage(item.thumbnail))}" alt="Miniatura do emote ${escapeHTML(item.name)}" loading="lazy" width="420" height="420"></button></div><div class="card-body"><span class="card-category">${c.emoji} ${escapeHTML(item.category)}</span><h3 class="card-title"><button class="card-name" data-detail="${item.id}" title="${escapeHTML(item.name)}">${escapeHTML(item.name)}</button></h3><p class="card-description">${escapeHTML(item.description)}</p><div class="card-footer"><span class="verified-label" title="ID e tipo Emote conferidos no catálogo oficial. Não testado em jogo.">${icon('check')}Catálogo conferido</span><button class="copy-button" data-copy="${item.id}" aria-label="Copiar ID de ${escapeHTML(item.name)}">Copiar ID <span class="copy-id">${escapeHTML(item.id)}</span></button></div><button class="save-status-button ${favorite?'saved':''}" data-favorite="${item.id}" aria-pressed="${favorite}" ${pending||!state.personalReady?'disabled':''}>${icon(favorite?'check':'plus')}${pending?'Salvando…':!state.personalReady?'Carregando salvos…':favorite?'Salvo por você':'Salvar emote'}${favorite?'<span>Remover</span>':''}</button></div></article>`;
 }
 function render() {
  renderNavigation();
@@ -87,12 +105,12 @@ function render() {
  const noFilter=state.category==='all'&&!state.query;
  $('#clear-filters').hidden=noFilter;
  $('#empty-description').textContent=state.view==='favorites'&&noFilter?'Clique em “Salvar emote” para montar sua coleção pessoal. Os salvos ficam na sua conta.':state.view==='recent'&&noFilter?'Os próximos achados aparecem aqui. Esta aba reúne emotes adicionados nos últimos 7 dias.':state.view==='added'&&noFilter?'O próximo achado pode ser seu. Adicione um novo emote para compartilhar com a equipe.':'Experimente outra palavra ou explore uma nova emoção.';
- $('#catalog-title').innerHTML=state.view==='favorites'?'Meus emotes salvos<span class="heading-dot">.</span>':state.view==='recent'?'Acabaram de chegar<span class="heading-dot">.</span>':state.view==='added'?'Descobertas da equipe<span class="heading-dot">.</span>':'Encontre sua próxima reação<span class="heading-dot">.</span>';
+ $('#catalog-title').innerHTML=state.view==='favorites'?'Meus emotes salvos<span class="heading-dot">.</span>':state.view==='recent'?'Acabaram de chegar<span class="heading-dot">.</span>':state.view==='added'?'Descobertas da equipe<span class="heading-dot">.</span>':(state.category==='all'?'Todas as emoções':state.category);
  $('#breadcrumb-view').textContent={all:'Explorar emotes',favorites:'Meus emotes salvos',recent:'Novidades',added:'Adicionados pela equipe'}[state.view];
  $('#hero').hidden=state.view!=='all';
 }
-function setCategory(category) {state.category=category;state.view='all';render();$('#sidebar').classList.remove('mobile-open');}
-function setView(view) {state.view=view;state.category='all';state.query='';$('#search').value='';render();$('#sidebar').classList.remove('mobile-open');}
+function setCategory(category) {state.category=state.category===category?'all':category;state.view='all';render();$('#sidebar').classList.remove('mobile-open');$('#mobile-menu').setAttribute('aria-expanded','false');}
+function setView(view) {state.view=view;state.category='all';state.query='';$('#search').value='';render();$('#sidebar').classList.remove('mobile-open');$('#mobile-menu').setAttribute('aria-expanded','false');}
 function reset() {setView('all');}
 async function favorite(id) {
  if (!state.personalReady || state.pendingSaves.has(id)) return;
@@ -111,7 +129,7 @@ async function favorite(id) {
 function refreshDetail() {if(state.detailId && $('#detail-dialog').open) showDetail(state.detailId,false);}
 async function copyId(id) {
  try { await navigator.clipboard.writeText(id); toast('ID do catálogo copiado. Bora gravar!'); }
- catch { const field=document.createElement('textarea');field.value=id;field.style.position='fixed';field.style.opacity='0';document.body.append(field);field.select();const copied=document.execCommand('copy');field.remove();toast(copied?'ID do catálogo copiado.':`ID do catálogo: ${id}`); }
+ catch { const previousFocus=document.activeElement;const field=document.createElement('textarea');field.value=id;field.style.position='fixed';field.style.opacity='0';($$('dialog').find(dialog=>dialog.open)||document.body).append(field);field.select();let copied=false;try{copied=document.execCommand('copy');}catch{}field.remove();if(previousFocus instanceof HTMLElement)previousFocus.focus({preventScroll:true});toast(copied?'ID do catálogo copiado.':`Não foi possível copiar. ID do catálogo: ${id}`); }
 }
 function showDetail(id,open=true) {
  const item=state.items.find(i=>i.id===id); if(!item)return;
@@ -123,7 +141,7 @@ function openAdd() {
  if(!state.user?.signedIn){openProfile();return;}
  setAddTab('emote');
  refreshKeywordSuggestions();
- $('#sidebar').classList.remove('mobile-open');
+ $('#sidebar').classList.remove('mobile-open');$('#mobile-menu').setAttribute('aria-expanded','false');
  const error=$('#form-error');error.hidden=true;
  if(state.storage!=='shared') {error.textContent='O cadastro compartilhado está temporariamente indisponível. Você pode explorar os emotes enquanto isso.';error.hidden=false;}
  $('#save-emote').disabled=state.storage!=='shared';
@@ -171,7 +189,7 @@ document.addEventListener('click',event=>{
  const detail=event.target.closest('[data-detail]');if(detail){showDetail(detail.dataset.detail);return;}
  if(event.target.closest('[data-add]')){openAdd();return;}
  const close=event.target.closest('[data-close]');if(close){closeDialog(close.closest('dialog'));return;}
- if(!event.target.closest('.sidebar')&&!event.target.closest('#mobile-menu')) $('#sidebar').classList.remove('mobile-open');
+ if(!event.target.closest('.sidebar')&&!event.target.closest('#mobile-menu')) {$('#sidebar').classList.remove('mobile-open');$('#mobile-menu').setAttribute('aria-expanded','false');}
 });
 $$('dialog').forEach(dialog=>dialog.addEventListener('click',event=>{if(event.target===dialog){const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close();}}));
 $('#search').addEventListener('input',event=>{state.query=event.target.value;render();});
@@ -181,7 +199,7 @@ $('#empty-reset').addEventListener('click',reset);
 $('#surprise').addEventListener('click',()=>{const items=filteredItems();if(!items.length){toast('Explore todos os emotes para encontrar uma surpresa.');return;}showDetail(items[Math.floor(Math.random()*items.length)].id);});
 $('#open-guide').addEventListener('click',()=>openDialog($('#guide-dialog')));
 $('#catalog-about').addEventListener('click',()=>openDialog($('#guide-dialog')));
-$('#mobile-menu').addEventListener('click',()=>$('#sidebar').classList.toggle('mobile-open'));
+$('#mobile-menu').addEventListener('click',()=>{const open=$('#sidebar').classList.toggle('mobile-open');$('#mobile-menu').setAttribute('aria-expanded',String(open));});
 $('#grid-view').addEventListener('click',()=>setLayout(false));$('#list-view').addEventListener('click',()=>setLayout(true));
 function setLayout(list) {$('#emote-grid').classList.toggle('list-mode',list);$('#grid-view').classList.toggle('active',!list);$('#list-view').classList.toggle('active',list);$('#grid-view').setAttribute('aria-pressed',String(!list));$('#list-view').setAttribute('aria-pressed',String(list));}
 $('#emote-category').innerHTML='<option value="" disabled selected>Selecione uma emoção</option>'+categories.map(c=>`<option value="${c.name}">${c.name}</option>`).join('');
@@ -261,7 +279,7 @@ function renderProfile() {
  if(state.personalStorage!=='shared') {$('#profile-error').textContent='Não foi possível conectar à sua coleção. Feche e reabra Meu cadastro para tentar novamente.';$('#profile-error').hidden=false;}
 }
 function openProfile() {
- $('#sidebar').classList.remove('mobile-open');
+ $('#sidebar').classList.remove('mobile-open');$('#mobile-menu').setAttribute('aria-expanded','false');
  $('#profile-error').hidden=true;$('#import-result').hidden=true;
  profileNameDirty=false;
  $('#profile-name').value=state.user?.profile?.displayName||'';
