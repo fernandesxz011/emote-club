@@ -52,8 +52,8 @@ function checkPng(bytes, label) {
   for (let row = 0; row < header.height; row++) assert.ok(decoded[row * rowLength] <= 4, `${label}: scanline filter`);
 }
 
-test('catalog has 195 distinct emotes, 15 for each supported emotion, with complete searchable records', () => {
-  assert.equal(seed.length, 195);
+test('catalog has 325 distinct emotes, 25 for each supported emotion, with complete searchable records', () => {
+  assert.equal(seed.length, 325);
   assert.equal(seedById.size, seed.length, 'catalog IDs must be unique');
   assert.equal(CATEGORIES.length, 13);
   const counts = new Map(CATEGORIES.map(category => [category, 0]));
@@ -73,7 +73,7 @@ test('catalog has 195 distinct emotes, 15 for each supported emotion, with compl
     assert.ok(Number.isFinite(Date.parse(item.createdAt)), `${item.id}: added date`);
     assert.ok(Number.isFinite(Date.parse(item.verifiedAt)), `${item.id}: verification date`);
   }
-  for (const [category, count] of counts) assert.equal(count, 15, category);
+  for (const [category, count] of counts) assert.equal(count, 25, category);
 });
 
 test('every catalog thumbnail is a distinct complete 420×420 PNG asset', () => {
@@ -96,7 +96,7 @@ test('audit covers exactly the catalog and retains official catalog and thumbnai
   assert.deepEqual(audit.entries.map(entry => entry.id).sort(), [...seedById.keys()].sort());
   assert.equal(audit.catalogType61Confirmed, seed.length);
   assert.equal(audit.completedThumbnails, seed.length);
-  for (const category of CATEGORIES) assert.equal(audit.perEmotion[category], 15);
+  for (const category of CATEGORIES) assert.equal(audit.perEmotion[category], 25);
   for (const entry of audit.entries) {
     const item = seedById.get(entry.id);
     assert.equal(entry.name, item.name);
@@ -120,7 +120,7 @@ test('audit covers exactly the catalog and retains official catalog and thumbnai
   }
 });
 
-test('payload audit distinguishes 46 verified containers from 149 authenticated assets without claiming in-game tests', () => {
+test('payload audit distinguishes public containers from protected assets without claiming in-game tests', () => {
   const counts = {verified: 0, 'authentication-required': 0};
   const checkPayload = (payload, id) => {
     assert.equal(payload.source, `https://assetdelivery.roblox.com/v1/asset/?id=${id}`);
@@ -174,7 +174,25 @@ test('payload audit distinguishes 46 verified containers from 149 authenticated 
       assert.deepEqual(delivery.animations, []);
     }
   }
-  assert.deepEqual(counts, {verified: 46, 'authentication-required': 149});
+  assert.deepEqual(counts, {verified: 47, 'authentication-required': 278});
   assert.equal(audit.publicPayloadAuditPassed, counts.verified);
   assert.equal(audit.payloadAuthenticationRequired, counts['authentication-required']);
+});
+
+test('expansion adds ten per emotion without reusing community IDs or claiming creator usage', () => {
+  const expansion=JSON.parse(readFileSync(new URL('../research/catalog-expansion-2026-12-02.json',import.meta.url),'utf8'));
+  assert.equal(expansion.entries.length,130);
+  assert.equal(new Set(expansion.entries.map(x=>x.id)).size,130);
+  const excluded=new Set(expansion.existingPublicIdsExcluded);
+  for(const category of CATEGORIES) assert.equal(expansion.entries.filter(x=>x.category===category).length,10,category);
+  for(const entry of expansion.entries){
+    assert.equal(excluded.has(entry.id),false,entry.id+': new ID');
+    assert.equal(seedById.get(entry.id)?.category,entry.category);
+    assert.equal(entry.thumbnailReviewed,true);
+    assert.equal(entry.usedByChannelConfirmed,false);
+    assert.equal(entry.testedInGame,false);
+    assert.equal(new URL(entry.catalogEvidence).hostname,'catalog.roblox.com');
+  }
+  assert.ok(expansion.videoReferences.some(x=>x.channel==='Zoomy'));
+  assert.ok(expansion.videoReferences.some(x=>x.channel==='Silver'));
 });
