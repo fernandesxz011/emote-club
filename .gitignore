@@ -7,3 +7,9 @@ node_modules/
 .dev.vars*
 pages/
 catalog-delivery-audit.json
+
+redesign/node_modules/
+redesign/dist/
+redesign/out.js
+redesign/src/data.json
+redesign/.build/

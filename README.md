@@ -2,6 +2,18 @@
 
 Catálogo compartilhado de emotes Roblox, com coleção pessoal e cadastro de novos itens.
 
+## Desenvolvimento e validação
+
+Use Node.js 24. A aplicação principal não exige instalação de dependências:
+
+```sh
+npm test
+npm run build
+npm run build:pages
+```
+
+A pasta [`redesign/`](redesign/README.md) contém a prévia em React do novo visual, com instruções para instalar, gerar e executar localmente. Os salvos da prévia são locais ao navegador; os recursos de conta e colaboração continuam na aplicação principal. O workflow `ci.yml` valida os testes e os três builds em pushes para `main` e pull requests.
+
 ## GitHub Pages
 
 O GitHub Pages hospeda a interface e o acervo inicial. Login, sessões, emotes adicionados e coleções pessoais usam a API hospedada separadamente; esses dados não entram no pacote público.
