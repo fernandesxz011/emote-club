@@ -6,15 +6,17 @@ A interface de produção usa a apresentação por emoções com a lógica de co
 
 ## Analisador de roteiros
 
-Em **Emotes para o seu roteiro**, selecione o PDF exportado da planilha, com texto selecionável e até 10 MB. O leitor identifica as colunas da tabela e separa a **D (descrição do take)** da **C (falas em português)**. Somente a emoção facial indicada na D determina os emotes. A coluna C aparece em **Ver texto da cena**, como contexto, e não influencia a escolha.
+Em **Emotes para o seu roteiro**, prefira o documento **Word (.docx)**. O PDF continua disponível como alternativa. O limite por arquivo é 10 MB. Em tabelas, o leitor separa a **quarta coluna, D (descrição do take)**, da **terceira coluna, C (falas em português)**. Somente a emoção facial indicada na D determina os emotes. A coluna C aparece em **Ver texto da cena**, como contexto, e não influencia a escolha.
+
+O Word preserva a estrutura da tabela, sem depender de bordas desenhadas. Cabeçalhos de arco podem aparecer em parágrafos ou linhas mescladas. Documentos Word sem tabela também são aceitos: organize o roteiro em parágrafos com cabeçalhos como `ARCO 3` e linhas como `ROSTO FELIZ`. Nesse formato, cada linha `ROSTO ...` inicia uma cena; não há coluna C para mostrar como contexto. Arquivos antigos `.doc` precisam ser salvos como `.docx` no Word ou Google Docs.
 
 Cada linha `ROSTO ...` da coluna D inicia uma cena. O filtro mantém a expressão facial e descarta ações e objetos que apareçam no restante do take, inclusive na mesma linha. Nomes e IDs de emotes nas instruções também não substituem esse filtro. Para uma emoção reconhecida, são sugeridos cinco emotes relacionados disponíveis no catálogo, sem repetir itens. Expressões desconhecidas recebem uma indicação clara, sem sugestões aleatórias.
 
-A tabela precisa manter os limites das colunas no PDF; se a D não puder ser identificada com segurança, a análise informa o problema em vez de ler a página inteira. As falas de C são associadas à célula correspondente da D, inclusive quando há mais de uma cena nessa célula.
+No PDF, a tabela precisa manter os limites das colunas visíveis; se a D não puder ser identificada com segurança, a análise informa o problema em vez de ler a página inteira. No Word, tabelas com mesclagens que impeçam identificar C e D também recebem uma mensagem clara. As falas de C são associadas à célula correspondente da D, inclusive quando há mais de uma cena nessa célula.
 
 A interface mostra inicialmente 25 cenas; use **Mostrar mais cenas** para continuar. Os limites são 500 cenas, 200 mil caracteres por coluna e 200 páginas por PDF. A leitura e as recomendações acontecem no próprio navegador, sem envio do roteiro à API ou armazenamento pelo Emote Club. PDFs escaneados precisam passar por OCR antes da análise.
 
-Para Google Planilhas, exporte a tabela como PDF com a grade e as colunas visíveis. O PDF.js e seu worker são distribuídos no projeto e carregados apenas ao selecionar um PDF. Confira os movimentos na página oficial do Roblox antes da gravação.
+Para Google Docs, use **Arquivo → Fazer download → Microsoft Word (.docx)**. Para Google Planilhas, o PDF com grade e colunas visíveis continua sendo uma opção. O Word é descompactado e lido localmente, com validação de integridade, tamanho e XML. O PDF.js e seu worker são distribuídos no projeto e carregados somente ao analisar um PDF, sem custo de carregamento na leitura de Word. Confira os movimentos na página oficial do Roblox antes da gravação.
 
 Clique na imagem ou no nome de uma sugestão para copiar seu ID. O botão ao lado abre a página oficial do emote no Roblox.
 

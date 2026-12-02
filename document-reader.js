@@ -1,3 +1,5 @@
+import {parseArcHeading} from './script-arcs.js';
+
 const MAX_DOCUMENT_BYTES = 10 * 1024 * 1024;
 const MAX_XML_BYTES = 12 * 1024 * 1024;
 const MAX_TEXT_CHARACTERS = 200000;
@@ -50,7 +52,7 @@ async function inflateRaw(bytes) {
     if (typeof DecompressionStream !== 'function') throw new Error();
     decompressor = new DecompressionStream('deflate-raw');
   } catch {
-    throw new Error('Este navegador não oferece suporte à leitura de .docx. Atualize o navegador ou envie um arquivo .txt.');
+    throw new Error('Este navegador não oferece suporte à leitura de .docx. Atualize o navegador ou envie um PDF.');
   }
   const reader = new Blob([bytes]).stream().pipeThrough(decompressor).getReader();
   const chunks = [];
@@ -175,7 +177,7 @@ async function documentXml(buffer) {
 export async function readDocxFile(file) {
   selectedFile(file, 'docx');
   const xml = await documentXml(await file.arrayBuffer());
-  if (typeof DOMParser !== 'function') throw new Error('Este navegador não oferece suporte à leitura de .docx. Envie um arquivo .txt.');
+  if (typeof DOMParser !== 'function') throw new Error('Este navegador não oferece suporte à leitura de .docx. Envie um PDF.');
   const parsed = new DOMParser().parseFromString(xml, 'application/xml');
   if (parsed.getElementsByTagNameNS('*', 'parsererror').length) throw new Error('Não foi possível interpretar o texto deste .docx.');
   const root = parsed.documentElement;
@@ -202,6 +204,240 @@ export async function readDocxFile(file) {
     if (line) {lines.push(line); textLength += line.length + (lines.length > 1 ? 2 : 0);}
   }
   return readableText(lines.join('\n\n'));
+}
+
+const INVALID_TABLE = 'Não foi possível identificar com segurança as colunas C e D da tabela no Word. Use uma tabela com pelo menos quatro colunas, sem mesclar C com D ou com outras colunas.';
+const DELETED_CONTENT = new Set(['del', 'moveFrom']);
+const NON_SCRIPT_CONTENT = new Set(['drawing', 'pict', 'object', 'txbxContent', 'instrText', 'delText', 'sdtPr', 'customXmlPr']);
+
+function wordChildren(node, namespace, name) {
+  return [...(node?.children || [])].filter(child => child.namespaceURI === namespace && (!name || child.localName === name));
+}
+
+function property(node, namespace, name) {
+  const matches = wordChildren(node, namespace, name);
+  if (matches.length > 1) throw new Error(INVALID_TABLE);
+  return matches[0];
+}
+
+function wordValue(node, namespace) { return node?.getAttributeNS(namespace, 'val'); }
+
+function numericProperty(node, namespace, name, fallback, maximum, minimum = 0) {
+  const element = property(node, namespace, name);
+  if (!element) return fallback;
+  const value = wordValue(element, namespace);
+  if (typeof value !== 'string' || !/^\d{1,5}$/.test(value)) throw new Error(INVALID_TABLE);
+  const number = Number(value);
+  if (number < minimum || number > maximum) throw new Error(INVALID_TABLE);
+  return number;
+}
+
+function enabledProperty(node, namespace, name) {
+  const element = property(node, namespace, name);
+  return element && !['0', 'false', 'off'].includes(wordValue(element, namespace));
+}
+
+function wordBlocks(container, namespace) {
+  const result = [];
+  function walk(node, depth = 0) {
+    if (depth > 256) throw new Error('O documento é complexo demais para leitura local. Simplifique os elementos aninhados do Word.');
+    for (const child of wordChildren(node, namespace)) {
+      if (DELETED_CONTENT.has(child.localName) || NON_SCRIPT_CONTENT.has(child.localName)) continue;
+      if (child.localName === 'p' || child.localName === 'tbl') result.push(child);
+      else if (['sdt', 'sdtContent', 'customXml', 'ins', 'moveTo'].includes(child.localName)) walk(child, depth + 1);
+    }
+  }
+  walk(container);
+  return result;
+}
+
+function paragraphText(paragraph, namespace) {
+  let text = '';
+  function walk(node, depth = 0) {
+    if (depth > 256) throw new Error('O documento é complexo demais para leitura local. Simplifique os elementos aninhados do Word.');
+    for (const child of wordChildren(node, namespace)) {
+      const name = child.localName;
+      if (DELETED_CONTENT.has(name) || NON_SCRIPT_CONTENT.has(name)) continue;
+      if (name === 'r') {
+        const properties = property(child, namespace, 'rPr');
+        if (enabledProperty(properties, namespace, 'vanish') || enabledProperty(properties, namespace, 'webHidden')) continue;
+      }
+      if (name === 't') text += child.textContent || '';
+      else if (name === 'tab') text += '\t';
+      else if (name === 'br' || name === 'cr') text += '\n';
+      else if (!['pPr', 'rPr'].includes(name)) walk(child, depth + 1);
+      if (text.length > MAX_TEXT_CHARACTERS) throw new Error(TEXT_TOO_LARGE);
+    }
+  }
+  walk(paragraph);
+  return text.replace(/\r\n?/g, '\n').trim();
+}
+
+function cellText(cell, namespace) {
+  const blocks = wordBlocks(cell, namespace);
+  if (blocks.some(block => block.localName === 'tbl')) throw new Error('Tabelas aninhadas não são suportadas no roteiro. Coloque as cenas em uma única tabela do Word.');
+  return blocks.map(block => paragraphText(block, namespace)).filter(Boolean).join('\n');
+}
+
+const headerKey = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+const isDescriptionHeader = value => /^(?:d|descri[cç]ao(?: da| do)? (?:cena|take)|scene description)$/.test(headerKey(value));
+
+function scriptCollector() {
+  const blocks = [];
+  const markers = [];
+  let length = 0;
+  function addBlock(text) {
+      if (!text.trim()) return null;
+      const start = length + (blocks.length ? 2 : 0);
+      const end = start + text.length;
+      if (end > MAX_TEXT_CHARACTERS) throw new Error(TEXT_TOO_LARGE);
+      const block = {start, end, text, contexts: new Map()};
+      blocks.push(block); length = end;
+      return block;
+  }
+  const collector = {
+    add(text) {
+      const added = [];
+      let lines = [];
+      const flush = () => {const block = addBlock(lines.join('\n').trim());if (block) added.push(block);lines = [];};
+      for (const line of text.split('\n')) {
+        if (parseArcHeading(line)) {flush();collector.arc(line);}
+        else lines.push(line);
+      }
+      flush();
+      return added;
+    },
+    arc(text) {
+      const arc = parseArcHeading(text);
+      if (!arc) return false;
+      if (markers.length >= 10000) throw new Error('O documento contém arcos demais. Divida o roteiro em arquivos menores.');
+      markers.push({offset: length, arc: arc.id});
+      return true;
+    },
+    finish(layout) {
+      if (!blocks.length) throw new Error(layout === 'table' ? 'Não encontrei descrições legíveis na quarta coluna (D) da tabela do Word.' : 'O documento não contém texto legível.');
+      const contextRows = [];
+      let contextLength = 0;
+      for (const block of blocks) {
+        const text = [...block.contexts.values()].join('\n\n');
+        if (!text) continue;
+        contextLength += text.length;
+        if (contextLength > MAX_TEXT_CHARACTERS) throw new Error('O texto da coluna C ultrapassa o limite de 200 mil caracteres. Divida o documento.');
+        contextRows.push({start: block.start, end: block.end, text});
+      }
+      const arcSections = [];
+      let active = null, start = 0;
+      for (const marker of markers) {
+        if (marker.arc === active) continue;
+        if (active) arcSections.push({start, end: marker.offset, arc: active});
+        active = marker.arc; start = marker.offset;
+      }
+      if (active) arcSections.push({start, end: length, arc: active});
+      return {text: blocks.map(block => block.text).join('\n\n'), contextRows, arcSections, format: 'docx', layout};
+    },
+  };
+  return collector;
+}
+
+function collectScriptTable(table, namespace, output) {
+  if (table.getElementsByTagNameNS(namespace, 'tbl').length) throw new Error('Tabelas aninhadas não são suportadas no roteiro.');
+  const tableProperties = property(table, namespace, 'tblPr');
+  if (enabledProperty(tableProperties, namespace, 'bidiVisual')) throw new Error(INVALID_TABLE);
+  const grid = property(table, namespace, 'tblGrid');
+  const columnCount = wordChildren(grid, namespace, 'gridCol').length;
+  if (columnCount < 4 || columnCount > 64) throw new Error(INVALID_TABLE);
+  let merges = new Map();
+  const rows = wordChildren(table, namespace, 'tr');
+  if (rows.length > 20000) throw new Error('A tabela contém linhas demais. Divida o roteiro.');
+  for (const row of rows) {
+    const rowProperties = property(row, namespace, 'trPr');
+    if (property(rowProperties, namespace, 'del')) continue;
+    let column = numericProperty(rowProperties, namespace, 'gridBefore', 0, columnCount);
+    const after = numericProperty(rowProperties, namespace, 'gridAfter', 0, columnCount);
+    const cells = [];
+    const nextMerges = new Map();
+    for (const node of wordChildren(row, namespace, 'tc')) {
+      const props = property(node, namespace, 'tcPr');
+      if (['hMerge', 'cellDel', 'cellMerge'].some(name => property(props, namespace, name))) throw new Error(INVALID_TABLE);
+      const span = numericProperty(props, namespace, 'gridSpan', 1, columnCount, 1);
+      if (column + span > columnCount) throw new Error(INVALID_TABLE);
+      const vertical = property(props, namespace, 'vMerge');
+      const mergeValue = vertical ? wordValue(vertical, namespace) || 'continue' : null;
+      if (vertical && !['restart', 'continue'].includes(mergeValue)) throw new Error(INVALID_TABLE);
+      // Read text lazily: columns outside C/D never become script content.
+      let text;
+      const cell = {start: column, span, node, continued: mergeValue === 'continue', text() {return text ??= cellText(node, namespace);}};
+      if (cell.continued) {
+        const owner = merges.get(column);
+        if (!owner || owner.span !== span) throw new Error(INVALID_TABLE);
+        const continuationText = cell.text();
+        if (continuationText && continuationText !== owner.text()) throw new Error(INVALID_TABLE);
+        cell.owner = owner; nextMerges.set(column, owner);
+      } else {
+        cell.owner = cell;
+        if (mergeValue === 'restart') nextMerges.set(column, cell);
+      }
+      cells.push(cell); column += span;
+    }
+    if (column + after !== columnCount) throw new Error(INVALID_TABLE);
+    merges = nextMerges;
+    if (cells.length === 1 && cells[0].start === 0 && cells[0].span === columnCount) {
+      const text = cells[0].text();
+      if (/^\s*ROSTO\b/im.test(text)) throw new Error(INVALID_TABLE);
+      for (const line of text.split('\n')) output.arc(line);
+      merges.clear();
+      continue;
+    }
+    const selected = index => cells.find(cell => cell.start <= index && index < cell.start + cell.span);
+    const c = selected(2), d = selected(3);
+    if (!d) continue;
+    if (d.span !== 1 || c && c.span !== 1) throw new Error(INVALID_TABLE);
+    const description = d.owner.text();
+    if (!d.continued && output.arc(description)) {merges.clear();continue;}
+    if (!description || isDescriptionHeader(description)) continue;
+    const selectedBlocks = d.continued ? d.owner.blocks || [] : output.add(description);
+    if (!d.continued) d.owner.blocks = selectedBlocks;
+    if (selectedBlocks.length && c) {
+      const speech = c.owner.text();
+      if (speech) for (const block of selectedBlocks) block.contexts.set(c.owner, speech);
+    }
+  }
+}
+
+/** Read Word table columns directly; a document without tables is read as a linear ROSTO script. */
+export async function readDocxScript(file) {
+  selectedFile(file, 'docx');
+  const xml = await documentXml(await file.arrayBuffer());
+  if (typeof DOMParser !== 'function') throw new Error('Este navegador não oferece suporte à leitura de .docx. Atualize-o ou envie um PDF.');
+  const parsed = new DOMParser().parseFromString(xml, 'application/xml');
+  if (parsed.getElementsByTagNameNS('*', 'parsererror').length) throw new Error('Não foi possível interpretar o texto deste .docx.');
+  const root = parsed.documentElement;
+  const namespace = root?.namespaceURI;
+  if (root?.localName !== 'document' || ![WORD_NAMESPACE, STRICT_WORD_NAMESPACE].includes(namespace)) throw new Error('Não encontrei um documento Word válido neste arquivo.');
+  const body = wordChildren(root, namespace, 'body')[0];
+  if (!body) throw new Error('Não encontrei o texto principal dentro deste .docx.');
+  if (body.getElementsByTagNameNS(namespace, 'p').length > 20000) throw new Error('O documento contém parágrafos demais. Divida o roteiro.');
+  const blocks = wordBlocks(body, namespace);
+  const layout = blocks.some(block => block.localName === 'tbl') ? 'table' : 'paragraphs';
+  const output = scriptCollector();
+  for (const block of blocks) {
+    if (block.localName === 'tbl') collectScriptTable(block, namespace, output);
+    else {
+      const text = paragraphText(block, namespace);
+      if (layout === 'table') for (const line of text.split('\n')) output.arc(line);
+      else if (!output.arc(text)) output.add(text);
+    }
+  }
+  return output.finish(layout);
+}
+
+/** Structured entry point used by the analyzer; legacy plain-text readers remain available. */
+export async function readScriptDocument(file) {
+  if (typeof file?.name === 'string' && /\.doc$/i.test(file.name)) throw new Error('O formato .doc antigo não é suportado. Abra no Word e salve como Documento do Word (.docx).');
+  const extension = selectedFile(file);
+  if (extension === 'docx') return readDocxScript(file);
+  if (extension === 'pdf') return {...await (await import('./pdf-reader.js')).readPdfScript(file), format: 'pdf', layout: 'table'};
+  throw new Error('Envie um documento Word (.docx) ou PDF para analisar o roteiro.');
 }
 
 export async function readSceneDocument(file) {

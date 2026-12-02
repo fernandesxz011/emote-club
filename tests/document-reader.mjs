@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {crc32, deflateRawSync} from 'node:zlib';
-import {readDocxFile, readSceneDocument} from '../document-reader.js';
+import {readDocxFile, readSceneDocument, readDocxScript, readScriptDocument} from '../document-reader.js';
 
 const namespace = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
 const xml = `<w:document xmlns:w="${namespace}"><w:body><w:p><w:r><w:t>ROSTO FELIZ</w:t></w:r></w:p></w:body></w:document>`;
@@ -191,5 +191,196 @@ test('XML parser errors, non-Word documents and excessive extracted text fail cl
   });
   await withParser(parserFixture(xml, {texts: []}), async () => {
     await assert.rejects(readDocxFile(file(archive())), /texto legível/);
+  });
+});
+
+// Small DOM fixtures exercise OOXML structure independently of browser XML parsing.
+// ZIP and XML parsing rejection paths above use the real archive reader.
+function wordNode(localName, children = [], attributes = {}, value = '') {
+  return {
+    localName, namespaceURI: namespace, children,
+    get textContent() {return value + children.map(child => child.textContent).join('');},
+    getAttributeNS(requestedNamespace, name) {return requestedNamespace === this.namespaceURI ? attributes[name] ?? null : null;},
+    getElementsByTagNameNS(requestedNamespace, name) {
+      const found = [];
+      const visit = node => {for (const child of node.children) {
+        if ((requestedNamespace === '*' || child.namespaceURI === requestedNamespace) && (name === '*' || child.localName === name)) found.push(child);
+        visit(child);
+      }};
+      visit(this); return found;
+    },
+  };
+}
+const prop = (name, val) => wordNode(name, [], val === undefined ? {} : {val: String(val)});
+const paragraph = text => wordNode('p', [wordNode('r', [wordNode('t', [], {}, text)])]);
+const cell = (text, properties = []) => wordNode('tc', [...(properties.length ? [wordNode('tcPr', properties)] : []), ...(Array.isArray(text) ? text : [paragraph(text)])]);
+const row = (cells, properties = []) => wordNode('tr', [...(properties.length ? [wordNode('trPr', properties)] : []), ...cells]);
+const table = (rows, columns = 7) => wordNode('tbl', [wordNode('tblGrid', Array.from({length: columns}, () => wordNode('gridCol'))), ...rows]);
+const dataRow = (d, c = 'Fala da cena', dProperties = [], cProperties = []) => row([
+  cell('ROSTO TRISTE A'), cell('ROSTO BRAVO B'), cell(c, cProperties), cell(d, dProperties), cell('ROSTO COM MEDO E'), cell('IGNORAR F'), cell('IGNORAR G'),
+]);
+function bodyParser(body, wordNamespace = namespace) {
+  if (wordNamespace !== namespace) {
+    const change = node => {node.namespaceURI = wordNamespace;for (const child of node.children) change(child);};
+    change(body);
+  }
+  return class {
+    parseFromString(value, type) {
+      assert.equal(value, xml);assert.equal(type, 'application/xml');
+      const root = wordNode('document', [body]);root.namespaceURI = wordNamespace;
+      return {documentElement: root, getElementsByTagNameNS() {return [];}};
+    }
+  };
+}
+async function readBody(body, action, wordNamespace = namespace) {
+  await withParser(bodyParser(body, wordNamespace), async () => action(await readDocxScript(file(archive()))));
+}
+
+test('structured Word tables return only logical D and keep C as separate offset context', async () => {
+  const body = wordNode('body', [paragraph('Metadata ROSTO BRAVO outside the table'), paragraph('ARCO 3'), table([
+    dataRow('DESCRIÇÃO DA CENA', 'FALAS BR'), dataRow('ROSTO FELIZ', 'ARCO 99'), dataRow('ROSTO BRAVO', 'Estou feliz!'),
+  ])]);
+  await readBody(body, script => {
+    assert.equal(script.format, 'docx');assert.equal(script.layout, 'table');
+    assert.equal(script.text, 'ROSTO FELIZ\n\nROSTO BRAVO');
+    assert.deepEqual(script.contextRows, [{start: 0, end: 11, text: 'ARCO 99'}, {start: 13, end: 24, text: 'Estou feliz!'}]);
+    assert.deepEqual(script.arcSections, [{start: 0, end: 24, arc: '3'}]);
+    assert.doesNotMatch(script.text, /Metadata|IGNORAR|COLUNA|MEDO|A\b|B\b/);
+  });
+});
+
+test('merged arc title rows carry between Word tables and retain empty arc groups', async () => {
+  const body = wordNode('body', [table([
+    row([cell('Título do roteiro', [prop('gridSpan', 7)])]),
+    row([cell('ARCO 03 - Chegada', [prop('gridSpan', 7)])]), dataRow('ROSTO FELIZ'),
+  ]), paragraph('Comentário fora da tabela'), table([dataRow('ROSTO BRAVO')]), paragraph('ARCO 12')]);
+  await readBody(body, script => {
+    assert.equal(script.text, 'ROSTO FELIZ\n\nROSTO BRAVO');
+    assert.deepEqual(script.arcSections, [{start: 0, end: 24, arc: '3'}, {start: 24, end: 24, arc: '12'}]);
+  });
+});
+
+test('gridSpan before C and gridBefore offsets preserve the logical fourth column', async () => {
+  const mergedAB = row([cell('IGNORE A+B', [prop('gridSpan', 2)]), cell('FALA C'), cell('ROSTO FELIZ'), cell('IGNORE E'), cell('IGNORE F'), cell('IGNORE G')]);
+  const omittedAB = row([cell('FALA C2'), cell('ROSTO BRAVO'), cell('IGNORE E'), cell('IGNORE F'), cell('IGNORE G')], [prop('gridBefore', 2)]);
+  await readBody(wordNode('body', [table([mergedAB, omittedAB])]), script => {
+    assert.equal(script.text, 'ROSTO FELIZ\n\nROSTO BRAVO');
+    assert.deepEqual(script.contextRows.map(context => context.text), ['FALA C', 'FALA C2']);
+  });
+});
+
+test('vertical C merges share speech with each distinct D cell', async () => {
+  const body = wordNode('body', [table([
+    dataRow('ROSTO FELIZ', 'FALA COMPARTILHADA', [], [prop('vMerge', 'restart')]),
+    dataRow('ROSTO BRAVO', '', [], [prop('vMerge')]),
+  ])]);
+  await readBody(body, script => {
+    assert.equal(script.text, 'ROSTO FELIZ\n\nROSTO BRAVO');
+    assert.equal(script.contextRows.length, 2);
+    assert.ok(script.contextRows.every(context => context.text === 'FALA COMPARTILHADA'));
+  });
+});
+
+test('vertical D merges do not duplicate scenes and collect speech from all covered rows', async () => {
+  const body = wordNode('body', [table([
+    dataRow('ROSTO FELIZ', 'FALA UM', [prop('vMerge', 'restart')]),
+    dataRow('', 'FALA DOIS', [prop('vMerge')]),
+  ])]);
+  await readBody(body, script => {
+    assert.equal(script.text, 'ROSTO FELIZ');
+    assert.deepEqual(script.contextRows, [{start: 0, end: 11, text: 'FALA UM\n\nFALA DOIS'}]);
+  });
+});
+
+test('Word paragraphs preserve arc headings, line breaks and current tracked text only', async () => {
+  const changed = wordNode('p', [
+    wordNode('del', [wordNode('r', [wordNode('delText', [], {}, 'ROSTO TRISTE')])]),
+    wordNode('moveFrom', [wordNode('r', [wordNode('t', [], {}, 'ROSTO BRAVO')])]),
+    wordNode('ins', [wordNode('r', [wordNode('t', [], {}, 'ROSTO FELIZ'), wordNode('br'), wordNode('t', [], {}, 'Ação atual')])]),
+    wordNode('r', [wordNode('instrText', [], {}, 'ROSTO COM MEDO')]),
+    wordNode('r', [wordNode('rPr', [prop('vanish')]), wordNode('t', [], {}, 'ROSTO INVISÍVEL')]),
+  ]);
+  await readBody(wordNode('body', [paragraph('ARCO III'), changed, paragraph('ARCO 4'), paragraph('ROSTO SURPRESO')]), script => {
+    assert.equal(script.layout, 'paragraphs');assert.deepEqual(script.contextRows, []);
+    assert.equal(script.text, 'ROSTO FELIZ\nAção atual\n\nROSTO SURPRESO');
+    assert.deepEqual(script.arcSections.map(section => section.arc), ['3', '4']);
+    assert.doesNotMatch(script.text, /TRISTE|BRAVO|MEDO|INVISÍVEL/);
+  });
+});
+
+test('strict WordprocessingML namespaces use the same table semantics', async () => {
+  const strict = 'http://purl.oclc.org/ooxml/wordprocessingml/main';
+  await readBody(wordNode('body', [table([dataRow('ROSTO FELIZ', 'FALA BR')])]), script => {
+    assert.equal(script.text, 'ROSTO FELIZ');assert.equal(script.contextRows[0].text, 'FALA BR');
+  }, strict);
+});
+
+test('ambiguous merged columns, malformed grids and invalid vertical merges fail closed', async () => {
+  const malformed = [
+    table([row([cell('A'), cell('B'), cell('C')])], 3),
+    table([row([cell('A'), cell('B'), cell('ROSTO FELIZ', [prop('gridSpan', 2)]), cell('E'), cell('F'), cell('G')])]),
+    table([dataRow('ROSTO FELIZ', 'FALA', [prop('gridSpan', 0)])]),
+    table([dataRow('ROSTO FELIZ', 'FALA', [prop('vMerge')])]),
+    table([dataRow('ROSTO FELIZ', 'FALA', [prop('vMerge', 'restart')]), dataRow('TEXTO DIFERENTE', 'FALA', [prop('vMerge')])]),
+    table([row([cell('A'), cell('B'), cell('C'), cell('ROSTO FELIZ')])]),
+    table([dataRow('ROSTO FELIZ', 'FALA', [prop('hMerge', 'restart')])]),
+  ];
+  for (const documentTable of malformed) await withParser(bodyParser(wordNode('body', [documentTable])), async () => {
+    await assert.rejects(readDocxScript(file(archive())), /colunas C e D/);
+  });
+});
+
+test('nested tables and deeply nested inline markup are rejected with readable errors', async () => {
+  const nested = dataRow('ROSTO FELIZ');nested.children[0].children.push(table([dataRow('ROSTO BRAVO')]));
+  await withParser(bodyParser(wordNode('body', [table([nested])])), async () => {
+    await assert.rejects(readDocxScript(file(archive())), /aninhadas/);
+  });
+  let deep = wordNode('r', [wordNode('t', [], {}, 'ROSTO FELIZ')]);
+  for (let count = 0; count < 258; count++) deep = wordNode('ins', [deep]);
+  await withParser(bodyParser(wordNode('body', [wordNode('p', [deep])])), async () => {
+    await assert.rejects(readDocxScript(file(archive())), /complexo demais/);
+  });
+});
+
+test('structured Word readers bound D and C text and reject legacy DOC explicitly', async () => {
+  for (const [description, speech, pattern] of [['x'.repeat(200001), '', /200 mil/], ['ROSTO FELIZ', 'x'.repeat(200001), /200 mil/]]) {
+    await withParser(bodyParser(wordNode('body', [table([dataRow(description, speech)])])), async () => {
+      await assert.rejects(readDocxScript(file(archive())), pattern);
+    });
+  }
+  await assert.rejects(readScriptDocument(file('legacy', 'roteiro.doc', 'application/msword')), /antigo.*docx/);
+  await assert.rejects(readScriptDocument(file('text', 'roteiro.txt', 'text/plain')), /Word.*PDF/);
+  await withParser(bodyParser(wordNode('body', [paragraph('ROSTO FELIZ')])), async () => {
+    const script = await readScriptDocument(file(archive()));
+    assert.equal(script.format, 'docx');assert.equal(script.layout, 'paragraphs');assert.equal(script.text, 'ROSTO FELIZ');
+  });
+});
+
+test('arc headings separated by soft breaks in a paragraph or D cell update structured ownership', async () => {
+  const examples = [
+    wordNode('body', [paragraph('ARCO 1'), paragraph('ROSTO FELIZ'), paragraph('ARCO 3\nROSTO BRAVO')]),
+    wordNode('body', [paragraph('ARCO 1'), table([dataRow('ROSTO FELIZ', 'FALA UM'), dataRow('ARCO 3\nROSTO BRAVO', 'FALA DOIS')])]),
+  ];
+  for (const body of examples) await readBody(body, script => {
+    assert.equal(script.text, 'ROSTO FELIZ\n\nROSTO BRAVO');
+    assert.deepEqual(script.arcSections, [{start: 0, end: 11, arc: '1'}, {start: 11, end: 24, arc: '3'}]);
+  });
+});
+
+test('a full-width merged scene is rejected instead of silently dropping its facial instruction', async () => {
+  const body = wordNode('body', [table([dataRow('ROSTO FELIZ'), row([cell('ROSTO BRAVO', [prop('gridSpan', 7)])])])]);
+  await withParser(bodyParser(body), async () => {
+    await assert.rejects(readDocxScript(file(archive())), /colunas C e D/);
+  });
+});
+
+test('table arc headers with soft-break subtitles work outside tables and in merged title rows', async () => {
+  const body = wordNode('body', [paragraph('ARCO 1'), table([dataRow('ROSTO FELIZ')]),
+    paragraph('ARCO 3\nSubtítulo fora da tabela'), table([dataRow('ROSTO BRAVO')]),
+    table([row([cell('ARCO 4\nOutro subtítulo', [prop('gridSpan', 7)])]), dataRow('ROSTO SURPRESO')])]);
+  await readBody(body, script => {
+    assert.equal(script.text, 'ROSTO FELIZ\n\nROSTO BRAVO\n\nROSTO SURPRESO');
+    assert.deepEqual(script.arcSections.map(section => section.arc), ['1', '3', '4']);
+    assert.doesNotMatch(script.text, /subtítulo/i);
   });
 });
