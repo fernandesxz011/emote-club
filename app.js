@@ -422,7 +422,7 @@ $('#analyze-scenes').addEventListener('click',async()=>{
    const positions=analyzed.map(scene=>byRow?scene.row:scene.scene).filter(Number.isFinite);
    throw new Error(`Nenhuma cena nas ${describeSceneRange(requested.range,byRow)}. Este roteiro tem cenas ${byRow?'nas linhas':'numeradas'} de ${Math.min(...positions)} a ${Math.max(...positions)}.`);
   }
-  if(results.length>500)throw new Error('O trecho ultrapassa o limite de 500 cenas. Escolha um intervalo menor em “Analisar só um trecho” ou divida o documento.');
+  if(results.length>1000)throw new Error('O trecho ultrapassa o limite de 1000 cenas. Escolha um intervalo menor em “Analisar só um trecho” ou divida o documento.');
   sceneScriptLayout=script.layout||'table';
   sceneColumnLetters=script.columnLetters||{description:'D',context:'C'};
   const shownArcs=requested.range?(script.arcSections||[]).filter(section=>results.some(scene=>scene.arc?.id===section.arc)):script.arcSections;

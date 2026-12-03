@@ -14,7 +14,7 @@ Cada linha `ROSTO ...` da coluna D inicia uma cena. O filtro mantém a expressã
 
 No Word, tabelas com mesclagens que impeçam identificar C e D também recebem uma mensagem clara. As falas de C são associadas à célula correspondente da D, inclusive quando há mais de uma cena nessa célula.
 
-A interface mostra inicialmente 25 cenas; use **Mostrar mais cenas** para continuar. Os limites são 500 cenas e 200 mil caracteres por coluna. A leitura e as recomendações acontecem no próprio navegador, sem envio do roteiro à API ou armazenamento pelo Emote Club.
+A interface mostra inicialmente 25 cenas; use **Mostrar mais cenas** para continuar. Os limites são 1000 cenas e 200 mil caracteres por coluna. A leitura e as recomendações acontecem no próprio navegador, sem envio do roteiro à API ou armazenamento pelo Emote Club.
 
 Para Google Docs, use **Arquivo → Fazer download → Microsoft Word (.docx)**. Para Google Planilhas, escolha **Microsoft Excel (.xlsx)**. O arquivo é descompactado e lido localmente, com validação de integridade, tamanho e XML. Confira os movimentos na página oficial do Roblox antes da gravação.
 
