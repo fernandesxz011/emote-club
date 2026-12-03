@@ -42,3 +42,25 @@ test('saved items preserve catalog order and exclude removed or unknown IDs', ()
   assert.deepEqual(items, [{id: 'a'}, {id: 'b'}, {id: 'c'}]);
   assert.deepEqual([...saved], ['c', 'missing', 'a']);
 });
+
+test('emotes are named by emotion and number, keeping the Roblox name', async () => {
+  const {numberEmotes} = await import('../library.js');
+  const items = [
+    {id: '1', name: 'Scared', category: 'Medo'}, {id: '2', name: 'Happy', category: 'Feliz'},
+    {id: '3', name: 'Newer', category: 'Medo', addedBy: 'a', createdAt: '2026-12-02'},
+    {id: '4', name: 'Older', category: 'Medo', addedBy: 'b', createdAt: '2026-11-01'},
+    {id: '5', name: 'Shake', category: 'Medo'},
+  ];
+  const named = numberEmotes(items);
+  assert.deepEqual(named.map(item => item.name), ['Medo 1', 'Feliz 1', 'Medo 4 - Newer', 'Medo 3 - Older', 'Medo 2']);
+  assert.deepEqual(named.map(item => item.originalName), ['Scared', 'Happy', 'Newer', 'Older', 'Shake']);
+  assert.deepEqual(numberEmotes(named), named);
+  assert.equal(items[0].name, 'Scared');
+});
+
+test('the catalog file already carries the numbered names', async () => {
+  const {numberEmotes} = await import('../library.js');
+  const {readFileSync} = await import('node:fs');
+  const seed = JSON.parse(readFileSync(new URL('../seed.json', import.meta.url), 'utf8'));
+  assert.deepEqual(numberEmotes(seed).map(item => item.name), seed.map(item => item.name));
+});

@@ -1,4 +1,4 @@
-import {getRecency, formatAddedDate, recommendEmotesForDocument, filterScenesByRange, selectScenesByLines} from './library.js';
+import {getRecency, formatAddedDate, recommendEmotesForDocument, filterScenesByRange, selectScenesByLines, numberEmotes} from './library.js';
 import {createSessionStore} from './session-store.js';
 import {createPeopleView} from './people.js';
 import {parseArcHeading} from './script-arcs.js';
@@ -57,7 +57,7 @@ let sceneScriptLayout='table';
 let sceneColumnLetters={description:'D',context:'C'};
 let sceneVisibleCount=0;
 const SCENE_PAGE_SIZE=25;
-const peopleView=createPeopleView({requestJSON,onOpenAccount:openProfile,copyId,safeImage});
+const peopleView=createPeopleView({requestJSON,onOpenAccount:openProfile,copyId,safeImage,emoteName:id=>state.items.find(item=>String(item.id)===id)?.name});
 function toast(message) { const el = $('#toast'); const dialogs=$$('dialog[open]'); const surface=dialogs[dialogs.length-1]||document.body; if(el.parentElement!==surface)surface.append(el); $('span', el).textContent = message; el.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => {el.hidden = true;}, 3600); }
 function safeImage(url) {
  if(typeof url==='string'&&/^\/?(?:\.\/)?assets\/[a-zA-Z0-9-]+\.png$/.test(url))return './'+url.replace(/^\.?\//,'');
@@ -470,8 +470,8 @@ function renderNavigation() {
 }
 function filteredItems() {
  const query = normalize(state.query).trim();
- const items = state.items.filter(item => (state.category==='all'||item.category===state.category) && (state.view!=='favorites'||state.favorites.has(item.id)) && (state.view!=='added'||item.addedBy) && (state.view!=='recent'||getRecency(item)) && (!query||normalize([item.name,item.category,item.description,item.id,...item.tags].join(' ')).includes(query)));
- if (state.sort==='name') items.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
+ const items = state.items.filter(item => (state.category==='all'||item.category===state.category) && (state.view!=='favorites'||state.favorites.has(item.id)) && (state.view!=='added'||item.addedBy) && (state.view!=='recent'||getRecency(item)) && (!query||normalize([item.name,item.originalName,item.category,item.description,item.id,...item.tags].join(' ')).includes(query)));
+ if (state.sort==='name') items.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR',{numeric:true}));
  if (state.sort==='recent'||state.view==='recent') items.sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));
  return items;
 }
@@ -526,7 +526,7 @@ async function copyId(id) {
 function showDetail(id,open=true) {
  const item=state.items.find(i=>i.id===id); if(!item)return;
  state.detailId=id;const c=categoryOf(item.category),fav=state.favorites.has(id),recency=getRecency(item),pending=state.pendingSaves.has(id);
- $('#detail-content').innerHTML=`<div class="detail-layout" style="${cardStyles(c)}"><div class="detail-image"><img src="${escapeHTML(safeImage(item.thumbnail))}" alt="Emote ${escapeHTML(item.name)}"></div><section class="detail-info"><span class="card-category">${c.emoji} ${escapeHTML(item.category)}</span>${recency?`<span class="detail-recency ${recency.kind}">${recency.label} no acervo</span>`:''}<h2>${escapeHTML(item.name)}</h2><p class="added-date">Adicionado ao acervo: ${escapeHTML(formatAddedDate(item))}</p><p class="detail-creator">Por ${escapeHTML(item.creator)}${item.addedBy?` · adicionado por ${escapeHTML(item.addedBy)}`:''}</p><p>${escapeHTML(item.description)}</p><div class="detail-tags">${item.tags.map(tag=>`<span>#${escapeHTML(tag)}</span>`).join('')}</div><div class="emote-reference"><div class="id-block"><div><small>ID DO CATÁLOGO</small><code>${escapeHTML(id)}</code></div><button class="icon-button" data-copy="${id}" aria-label="Copiar ID">${icon('copy')}</button></div><div class="catalog-link-block"><small>LINK DO EMOTE</small><a href="${catalogLink(item)}" target="_blank" rel="noopener noreferrer">${escapeHTML(catalogLink(item))}</a></div></div><div class="detail-buttons"><a class="button primary" href="${catalogLink(item)}" target="_blank" rel="noopener noreferrer">Ver emote no Roblox ${icon('external')}</a><button class="button ${fav?'secondary':'ghost'}" data-favorite="${id}" aria-pressed="${fav}" ${pending||!state.personalReady?'disabled':''}>${icon(fav?'check':'plus')}${pending?'Salvando…':fav?'Salvo por você · remover':'Salvar na minha coleção'}</button></div><p class="detail-disclaimer">✓ ID e tipo Emote conferidos no catálogo${item.verifiedAt?` em ${escapeHTML(item.verifiedAt.split('-').reverse().join('/'))}`:''}. Prévia animada, preço e disponibilidade na página oficial. Teste na sua experiência antes de gravar.</p>${verificationInfo(item)}</section></div>`;
+ $('#detail-content').innerHTML=`<div class="detail-layout" style="${cardStyles(c)}"><div class="detail-image"><img src="${escapeHTML(safeImage(item.thumbnail))}" alt="Emote ${escapeHTML(item.name)}"></div><section class="detail-info"><span class="card-category">${c.emoji} ${escapeHTML(item.category)}</span>${recency?`<span class="detail-recency ${recency.kind}">${recency.label} no acervo</span>`:''}<h2>${escapeHTML(item.name)}</h2><p class="added-date">Adicionado ao acervo: ${escapeHTML(formatAddedDate(item))}</p><p class="detail-creator">${item.originalName?`Nome no Roblox: ${escapeHTML(item.originalName)} · `:''}Por ${escapeHTML(item.creator)}${item.addedBy?` · adicionado por ${escapeHTML(item.addedBy)}`:''}</p><p>${escapeHTML(item.description)}</p><div class="detail-tags">${item.tags.map(tag=>`<span>#${escapeHTML(tag)}</span>`).join('')}</div><div class="emote-reference"><div class="id-block"><div><small>ID DO CATÁLOGO</small><code>${escapeHTML(id)}</code></div><button class="icon-button" data-copy="${id}" aria-label="Copiar ID">${icon('copy')}</button></div><div class="catalog-link-block"><small>LINK DO EMOTE</small><a href="${catalogLink(item)}" target="_blank" rel="noopener noreferrer">${escapeHTML(catalogLink(item))}</a></div></div><div class="detail-buttons"><a class="button primary" href="${catalogLink(item)}" target="_blank" rel="noopener noreferrer">Ver emote no Roblox ${icon('external')}</a><button class="button ${fav?'secondary':'ghost'}" data-favorite="${id}" aria-pressed="${fav}" ${pending||!state.personalReady?'disabled':''}>${icon(fav?'check':'plus')}${pending?'Salvando…':fav?'Salvo por você · remover':'Salvar na minha coleção'}</button></div><p class="detail-disclaimer">✓ ID e tipo Emote conferidos no catálogo${item.verifiedAt?` em ${escapeHTML(item.verifiedAt.split('-').reverse().join('/'))}`:''}. Prévia animada, preço e disponibilidade na página oficial. Teste na sua experiência antes de gravar.</p>${verificationInfo(item)}</section></div>`;
  if(open) openDialog($('#detail-dialog'));
 }
 function openAdd() {
@@ -569,7 +569,7 @@ async function saveEmote(event) {
  if(!validateAddForm(form))return;
  const submit=$('#save-emote');submit.disabled=true;submit.innerHTML='Salvando…';$('#form-error').hidden=true;
  const fields=new FormData(form),payload={id:fields.get('id').trim(),name:fields.get('name').trim(),category:fields.get('category'),description:fields.get('description').trim(),tags:parseAddKeywords()};
- try {const {item}=await requestJSON('/api/emotes',{method:'POST',body:JSON.stringify(payload)});state.items.push(item);closeDialog($('#add-dialog'));form.reset();$('#emote-tags').setCustomValidity('');refreshKeywordSuggestions();setAddTab('emote');$('#validation-result').hidden=true;setView('added');toast('Nova reação no acervo. A equipe agradece!');}
+ try {const {item}=await requestJSON('/api/emotes',{method:'POST',body:JSON.stringify(payload)});state.items=numberEmotes([...state.items,item]);closeDialog($('#add-dialog'));form.reset();$('#emote-tags').setCustomValidity('');refreshKeywordSuggestions();setAddTab('emote');$('#validation-result').hidden=true;setView('added');toast('Nova reação no acervo. A equipe agradece!');}
  catch(error){formError(error.name==='TimeoutError'?'A resposta demorou mais que o esperado. Busque pelo ID antes de tentar salvar novamente.':error.message,error.status);}
  finally {submit.disabled=false;submit.innerHTML=`${icon('plus')}Adicionar ao acervo`;}
 }
@@ -617,8 +617,8 @@ $('#add-form').addEventListener('submit',saveEmote);
 $('#emote-id').addEventListener('input',()=>{$('#validation-result').hidden=true;});
 document.addEventListener('keydown',event=>{if(event.key==='/'&&!event.ctrlKey&&!event.metaKey&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)&&!$$('dialog').some(d=>d.open)){event.preventDefault();$('#search').focus();}});
 async function load() {
- try {const data=await requestJSON('/api/emotes');state.items=data.items;state.storage=data.storage;if(data.warning){$('#catalog-status').textContent=data.warning;$('#catalog-status').hidden=false;}}
- catch {try {state.items=await (await fetch('./seed.json')).json();state.storage='unavailable';$('#catalog-status').textContent='Exibindo o acervo inicial. Não foi possível conectar aos cadastros da equipe. Atualize a página para tentar novamente.';$('#catalog-status').hidden=false;}catch{$('#catalog-status').textContent='Não foi possível carregar a biblioteca. Atualize a página para tentar novamente.';$('#catalog-status').hidden=false;state.items=[];}}
+ try {const data=await requestJSON('/api/emotes');state.items=numberEmotes(data.items);state.storage=data.storage;if(data.warning){$('#catalog-status').textContent=data.warning;$('#catalog-status').hidden=false;}}
+ catch {try {state.items=numberEmotes(await (await fetch('./seed.json')).json());state.storage='unavailable';$('#catalog-status').textContent='Exibindo o acervo inicial. Não foi possível conectar aos cadastros da equipe. Atualize a página para tentar novamente.';$('#catalog-status').hidden=false;}catch{$('#catalog-status').textContent='Não foi possível carregar a biblioteca. Atualize a página para tentar novamente.';$('#catalog-status').hidden=false;state.items=[];}}
  render();
 }
 load();

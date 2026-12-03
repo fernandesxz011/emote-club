@@ -99,7 +99,7 @@ test('audit covers exactly the catalog and retains official catalog and thumbnai
   for (const category of CATEGORIES) assert.equal(audit.perEmotion[category], 25);
   for (const entry of audit.entries) {
     const item = seedById.get(entry.id);
-    assert.equal(entry.name, item.name);
+    assert.equal(entry.name, item.originalName, `${entry.id}: official name is kept`);
     assert.equal(entry.category, item.category);
     assert.equal(entry.creator, item.creator);
     assert.equal(entry.catalogSource, `https://catalog.roblox.com/v1/catalog/items/${entry.id}/details?itemType=Asset`);
