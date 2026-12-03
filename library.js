@@ -234,8 +234,55 @@ function facialRecommendations(entries, emotions, limit, searchable) {
   return [...selected.values()];
 }
 
+function sourceOrigins(rows, textLength) {
+  if (!Array.isArray(rows) || rows.length > 20000) throw new TypeError('Informe as linhas de origem do roteiro.');
+  return rows.map(row => {
+    if (!row || !Number.isSafeInteger(row.start) || !Number.isSafeInteger(row.end) || row.start < 0 || row.end < row.start || row.end > textLength ||
+        !Number.isSafeInteger(row.row) || row.row < 1 || (row.sheet !== undefined && typeof row.sheet !== 'string')) {
+      throw new TypeError('A linha de origem contém uma posição inválida.');
+    }
+    return {start: row.start, end: row.end, row: row.row, ...(row.sheet ? {sheet: row.sheet.slice(0, 80)} : {})};
+  }).sort((a, b) => a.start - b.start);
+}
+
+function originForScene(origins, block) {
+  const origin = origins.find(row => row.start < block.end && row.end > block.start);
+  return origin ? {row: origin.row, ...(origin.sheet ? {sheet: origin.sheet} : {})} : {};
+}
+
+/** Keep only scenes from a spreadsheet row range, or from a scene-number range when the file has no rows. */
+export function filterScenesByRange(results, range) {
+  if (!Array.isArray(results)) throw new TypeError('Informe as cenas analisadas.');
+  if (!range || range.from == null && range.to == null) return results;
+  const {from = 1, to = Infinity} = range;
+  if (!Number.isSafeInteger(from) || from < 1 || !(to === Infinity || Number.isSafeInteger(to) && to >= from)) throw new RangeError('Informe um intervalo válido, como 20 a 175.');
+  const byRow = results.some(scene => scene.row !== undefined);
+  return results.filter(scene => {
+    const position = byRow ? scene.row : scene.scene;
+    return position !== undefined && position >= from && position <= to;
+  });
+}
+
+/** Pick individual lines such as "12, 15, 20-30"; numbers without a scene are reported instead of ignored. */
+export function selectScenesByLines(results, text) {
+  if (!Array.isArray(results)) throw new TypeError('Informe as cenas analisadas.');
+  const parts = String(text ?? '').replace(/(\d)\s*(?:[-–—]|\ba\b)\s*(?=\d)/gi, '$1-').split(/[\s,;]+/).filter(Boolean);
+  if (!parts.length) throw new RangeError('Digite os números das linhas, como 12, 15, 20-30.');
+  const selected = new Set();
+  const missing = [];
+  for (const part of parts) {
+    const match = /^(\d{1,7})(?:-(\d{1,7}))?$/.exec(part);
+    const from = Number(match?.[1]), to = Number(match?.[2] ?? match?.[1]);
+    if (!match || from < 1 || to < from) throw new RangeError(`Não entendi “${part.slice(0, 30)}”. Use números e intervalos, como 12, 15, 20-30.`);
+    const found = filterScenesByRange(results, {from, to});
+    if (!found.length) missing.push(part);
+    for (const scene of found) selected.add(scene);
+  }
+  return {scenes: results.filter(scene => selected.has(scene)), missing};
+}
+
 /** Match scene instructions against the loaded catalog; this is rule-based curation. */
-export function recommendEmotesForDocument(documentText, catalog, limit = 5, contextRows = [], arcSections = []) {
+export function recommendEmotesForDocument(documentText, catalog, limit = 5, contextRows = [], arcSections = [], sourceRows = []) {
   if (typeof documentText !== 'string' || !Array.isArray(catalog)) {
     throw new TypeError('Informe o texto do documento e a lista de emotes do catálogo.');
   }
@@ -243,6 +290,7 @@ export function recommendEmotesForDocument(documentText, catalog, limit = 5, con
   if (documentText.length > MAX_SCENE_TEXT_CHARACTERS) throw new Error('O roteiro ultrapassa o limite de 200 mil caracteres. Divida o documento e tente novamente.');
   const entries = catalogEntries(catalog);
   const contexts = displayContexts(contextRows, documentText.length);
+  const origins = sourceOrigins(sourceRows, documentText.length);
   const sections = documentArcSections(arcSections, documentText.length);
   const searchable = new Map(entries.map(item => {
     const value = sceneNormalize([item.name ?? item.n, item.description ?? item.d, ...(Array.isArray(item.tags ?? item.t) ? item.tags ?? item.t : [])].filter(value => typeof value === 'string').join(' '));
@@ -268,6 +316,7 @@ export function recommendEmotesForDocument(documentText, catalog, limit = 5, con
       recommendations,
       note: notes.join(' '),
       ...(contexts.length ? {columnC: contextForScene(contexts, block, documentText.length)} : {}),
+      ...originForScene(origins, block),
       ...(arc ? {arc: {...arc}} : {}),
     };
   });
