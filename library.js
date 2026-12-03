@@ -67,13 +67,36 @@ const SCENE_EMOTIONS = [
   {adjectives: ['animado', 'feliz', 'alegre', 'bobo', 'empolgado', 'euforico', 'contente', 'sorridente'], words: ['sorrindo', 'rindo', 'alegria'], categories: ['Muito feliz', 'Feliz'], emoji: '😄', label: 'feliz / animado'},
   {adjectives: ['confuso', 'duvidoso', 'indeciso'], words: ['duvida', 'incerteza', 'confusao'], categories: ['Surpresa'], emoji: '🤔', label: 'em dúvida'},
   {adjectives: ['surpreso', 'espantado', 'chocado'], words: ['surpresa'], categories: ['Surpresa'], emoji: '😲', label: 'surpreso'},
-  {adjectives: ['bravo', 'furioso', 'irritado', 'malvado', 'nervoso', 'raivoso', 'enraivecido'], words: ['raiva', 'irritacao'], categories: ['Raiva'], emoji: '😠', label: 'bravo / furioso'},
+  {adjectives: ['bravo', 'furioso', 'irritado', 'nervoso', 'raivoso', 'enraivecido'], words: ['raiva', 'irritacao'], categories: ['Raiva'], emoji: '😠', label: 'bravo / furioso'},
   {adjectives: ['serio', 'determinado', 'focado'], words: [], categories: ['Confiança'], emoji: '😐', label: 'sério / determinado'},
   {adjectives: ['confiante', 'orgulhoso'], words: ['confianca'], categories: ['Confiança'], emoji: '😎', label: 'confiante'},
   {adjectives: ['tenso', 'ansioso', 'preocupado'], words: [], categories: ['Medo'], emoji: '😬', label: 'tenso'},
   {adjectives: ['machucado'], words: ['dor', 'dores', 'sofrimento'], categories: ['Triste', 'Muito triste'], emoji: '😣', label: 'com dor'},
   {adjectives: ['triste', 'decepcionado', 'choroso', 'desanimado'], words: ['chorando', 'choro', 'tristeza'], categories: ['Triste', 'Muito triste'], emoji: '😢', label: 'triste'},
   {adjectives: ['assustado', 'apavorado'], words: ['medo'], categories: ['Medo'], emoji: '😨', label: 'com medo'},
+  // Expressions matched by meaning: each one mixes related emotions and favours emotes whose Roblox name evokes it.
+  {adjectives: ['impressionado', 'maravilhado', 'admirado', 'encantado', 'fascinado', 'boquiaberto', 'pasmo'], words: ['impressao'], categories: ['Muito feliz', 'Medo', 'Surpresa'], emoji: '🤩', label: 'impressionado', mix: true, hints: ['excited', 'shocked', 'scared', 'gasp', 'jump']},
+  {adjectives: ['malvado', 'malicioso', 'malefico', 'maldoso', 'diabolico', 'sinistro', 'perverso', 'travesso', 'vingativo'], words: ['malicia', 'maldade'], categories: ['Confiança', 'Raiva', 'Feliz'], lead: 'Malvado', emoji: '😈', label: 'malicioso / maléfico', mix: true, hints: ['evil', 'godlike', 'baddie', 'sassy', 'tsundere', 'crossed', 'hehe', 'laughing', 'aura']},
+  {adjectives: ['desesperado', 'aflito', 'angustiado', 'atordoado'], words: ['desespero', 'panico', 'agonia'], categories: ['Muito triste', 'Medo'], emoji: '😫', label: 'desesperado', mix: true, hints: ['panic', 'breaking', 'distress', 'terrified', 'tantrum', 'sobbing']},
+  {adjectives: ['pensativo', 'reflexivo', 'intrigado'], words: ['pensando', 'refletindo'], categories: ['Surpresa', 'Descanso'], emoji: '🤔', label: 'pensativo', mix: true, hints: ['confused', 'shrug', 'meditation', 'dozing']},
+  {adjectives: ['vermelho', 'corado', 'envergonhado', 'timido', 'constrangido'], words: ['vergonha', 'corando', 'timidez'], categories: ['Triste', 'Feliz', 'Medo'], emoji: '😳', label: 'envergonhado / corado', mix: true, hints: ['shy', 'nervous', 'tsundere', 'curled']},
+  {adjectives: ['desconfortavel', 'encabulado'], words: ['graca'], categories: ['Triste', 'Surpresa', 'Medo'], emoji: '😅', label: 'sem graça', mix: true, hints: ['shy', 'shrug', 'nervous', 'awkward']},
+  {adjectives: ['debochado', 'zombeteiro', 'ironico', 'sarcastico', 'provocador'], words: ['deboche', 'zombando', 'debochando', 'ironia', 'sarcasmo'], categories: ['Feliz', 'Confiança', 'Negação'], emoji: '😏', label: 'debochado', mix: true, hints: ['laughing', 'laugh', 'haha', 'hehe', 'sassy', 'show', 'head', 'nuh']},
+  {adjectives: ['curioso', 'interessado'], words: ['curiosidade'], categories: ['Surpresa', 'Confirmação'], emoji: '🧐', label: 'curioso', mix: true, hints: ['confused', 'soyjak', 'point', 'nod']},
+  {adjectives: ['fofo', 'meigo', 'carinhoso', 'doce'], words: ['fofura'], categories: ['Feliz', 'Cumprimentos'], emoji: '🥰', label: 'fofo', mix: true, hints: ['cute', 'cutie', 'kawaii', 'cutesy', 'adorable']},
+  {adjectives: ['apaixonado', 'romantico', 'amoroso'], words: ['paixao', 'amor'], categories: ['Feliz', 'Muito feliz'], emoji: '😍', label: 'apaixonado', mix: true, hints: ['shy', 'cutie', 'cute', 'cutesy', 'adorable', 'heart']},
+  {adjectives: ['convencido', 'metido', 'arrogante', 'esnobe', 'superior', 'vaidoso'], words: ['arrogancia'], categories: ['Confiança'], emoji: '😌', label: 'convencido', mix: true, hints: ['proud', 'show', 'sassy', 'baddie', 'flex', 'fashionable', 'godlike']},
+  {adjectives: ['desconfiado', 'suspeito', 'cetico', 'incredulo'], words: ['desconfianca', 'suspeita'], categories: ['Surpresa', 'Negação'], emoji: '🤨', label: 'desconfiado', mix: true, hints: ['confused', 'shrug', 'disagree', 'crossed', 'disapproval']},
+  {adjectives: ['enojado', 'enjoado', 'repugnado'], words: ['nojo', 'asco'], categories: ['Negação', 'Raiva'], emoji: '🤢', label: 'com nojo', mix: true, hints: ['stop', 'out', 'disagree', 'dont', 'shake']},
+  {adjectives: ['aliviado'], words: ['alivio', 'suspirando', 'suspiro'], categories: ['Feliz', 'Descanso'], emoji: '😮‍💨', label: 'aliviado', mix: true, hints: ['smile', 'relax', 'relaxed', 'chill', 'happy']},
+  {adjectives: ['cansado', 'exausto', 'sonolento', 'entediado', 'sono'], words: ['cansaco', 'tedio', 'bocejando', 'dormindo'], categories: ['Descanso', 'Triste'], emoji: '🥱', label: 'cansado', mix: true, hints: ['sleepy', 'sleep', 'dozing', 'bored', 'slumped']},
+  {adjectives: ['desnorteado', 'tonto', 'perdido', 'zonzo'], words: ['tontura'], categories: ['Surpresa'], emoji: '😵‍💫', label: 'desnorteado', mix: true, hints: ['dizzy', 'confused']},
+  {adjectives: ['tranquilo', 'calmo', 'relaxado', 'sereno'], words: ['calma', 'paz'], categories: ['Descanso', 'Feliz'], emoji: '😌', label: 'tranquilo', mix: true, hints: ['relax', 'relaxed', 'chill', 'meditation', 'peaceful', 'smile']},
+  {adjectives: ['impaciente', 'frustrado', 'indignado', 'zangado', 'emburrado'], words: ['impaciencia', 'frustracao', 'indignacao'], categories: ['Raiva', 'Negação'], emoji: '😤', label: 'impaciente', mix: true, hints: ['frustrated', 'crossed', 'stomp', 'pout', 'shake']},
+  {adjectives: ['risonho', 'gargalhando'], words: ['risada', 'risadas', 'riso', 'gargalhada'], categories: ['Feliz', 'Muito feliz'], emoji: '😂', label: 'rindo', mix: true, hints: ['laughing', 'laugh', 'haha', 'hehe']},
+  {adjectives: ['apreensivo', 'aterrorizado', 'receoso'], words: ['suando', 'suor', 'tremendo', 'receio'], categories: ['Medo'], emoji: '😰', label: 'nervoso / suando', mix: true, hints: ['nervous', 'shaking', 'stressed', 'worried', 'shivering']},
+  {adjectives: [], words: ['franzindo', 'sobrancelhas'], categories: ['Raiva', 'Surpresa'], emoji: '😒', label: 'franzindo as sobrancelhas', mix: true, hints: ['angry', 'pout', 'confused']},
+  {adjectives: ['concentrado', 'atento'], words: ['concentracao'], categories: ['Confiança'], emoji: '🎯', label: 'concentrado', mix: true, hints: ['confident', 'poise']},
 ].map(entry => ({...entry, terms: new Set([...adjectiveForms(entry.adjectives), ...entry.words])}));
 
 // A short, explicit negation must not turn "não muito feliz" into a happy face.
@@ -93,10 +116,13 @@ function facialExpressions(line) {
       continue;
     }
     if (!faceEnd && [':', '-', '–', '—'].includes(word)) continue;
-    if (!SCENE_TERMS.has(word) && !FACE_LINKS.has(word)) break;
-    if (SCENE_TERMS.has(word)) {
+    // “Sem graça” is an expression of its own, not a negation.
+    const awkward = word === 'graca' && previousWords.at(-1) === 'sem';
+    const term = SCENE_TERMS.has(word) && (word !== 'graca' || awkward);
+    if (!term && !FACE_LINKS.has(word)) break;
+    if (term) {
       faceEnd = match.index + match[0].length;
-      if (!NEGATED_EXPRESSION.test(previousWords.join(' '))) positiveTerms.add(word);
+      if (awkward || !NEGATED_EXPRESSION.test(previousWords.join(' '))) positiveTerms.add(word);
     }
     // Stop at the first action/object instead of interpreting the remainder of the take.
     previousWords.push(word);
@@ -232,12 +258,16 @@ function contextForScene(rows, block, documentLength) {
 }
 
 function facialRecommendations(entries, emotions, limit, searchable) {
-  const pools = emotions.map(emotion => entries.filter(item => emotion.categories.includes(item.category ?? item.c)).map((item, index) => {
-    const text = searchable.get(item);
-    const related = [...emotion.terms].some(term => text.words.has(term));
-    const facial = /\b(?:rosto|facial|face|expression)\b/.test(text.value);
-    return {item, index, score: (related ? 10 : 0) + (facial ? 4 : 0)};
-  }).sort((a, b) => b.score - a.score || a.index - b.index).map(entry => entry.item));
+  // Mixed-meaning expressions take turns between their categories; the others keep one pool per expression.
+  const dedicated = emotion => emotion.lead && entries.some(item => item.category === emotion.lead);
+  const pools = emotions.flatMap(emotion => (dedicated(emotion) ? [[emotion.lead]] : emotion.mix ? emotion.categories.map(category => [category]) : [emotion.categories])
+    .map(categories => entries.filter(item => categories.includes(item.category ?? item.c)).map((item, index) => {
+      const text = searchable.get(item);
+      const related = [...emotion.terms].some(term => text.words.has(term));
+      const evokes = !dedicated(emotion) && emotion.hints?.some(hint => text.nameWords.has(hint));
+      const facial = /\b(?:rosto|facial|face|expression)\b/.test(text.value);
+      return {item, index, score: (evokes ? 20 : 0) + (related ? 10 : 0) + (facial ? 4 : 0)};
+    }).sort((a, b) => b.score - a.score || a.index - b.index).map(entry => entry.item)));
   const selected = new Map();
   const longest = Math.max(0, ...pools.map(pool => pool.length));
   // Interleave explicit facial emotions so one category cannot consume a mixed expression's five slots.
@@ -313,7 +343,8 @@ export function recommendEmotesForDocument(documentText, catalog, limit = 5, con
   const sections = documentArcSections(arcSections, documentText.length);
   const searchable = new Map(entries.map(item => {
     const value = sceneNormalize([item.originalName ?? item.name ?? item.n, item.description ?? item.d, ...(Array.isArray(item.tags ?? item.t) ? item.tags ?? item.t : [])].filter(value => typeof value === 'string').join(' '));
-    return [item, {value, words: new Set(value.match(/[a-z]+/g) || [])}];
+    const nameWords = new Set(sceneNormalize(item.originalName ?? item.name ?? item.n).replace(/['’]/g, '').match(/[a-z]+/g) || []);
+    return [item, {value, nameWords, words: new Set(value.match(/[a-z]+/g) || [])}];
   }));
   return scopedSceneBlocks(documentText, sections).map((block, index) => {
     const arc = sections.length ? arcForScene(sections, block) : block.arc;
