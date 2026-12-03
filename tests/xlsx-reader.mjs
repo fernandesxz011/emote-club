@@ -122,36 +122,34 @@ test('a Google Sheets export is read by header, with arcs, speech and source row
   });
 });
 
-test('columns are found by their titles even when they were moved', async () => {
+test('faces always come from column D, whatever the titles or other columns say', async () => {
   const buffer = workbook([{name: 'Roteiro', rows: [
-    [1, {A: 'Nº', B: 'Fala', C: 'Descrição da cena', D: 'Notas'}],
-    [2, {A: '1', B: 'Oi', C: 'ROSTO FELIZ', D: 'ROSTO BRAVO (nota)'}],
-    [3, {A: '2', B: 'Nossa', C: 'ROSTO CHOCADO', D: 'ROSTO TRISTE (nota)'}],
+    [1, {A: 'Descrição', B: 'Resumo do vídeo'}],
+    [2, {A: 'Nº', B: 'Descrição da cena', C: 'Fala', D: 'Notas'}],
+    [3, {A: '1', B: 'ROSTO TRISTE', C: 'Oi', D: 'ROSTO FELIZ', E: 'ROSTO TRISTE'}],
+    [4, {B: 'ROSTO TRISTE', C: 'ROSTO TRISTE', E: 'ROSTO TRISTE'}],
+    [5, {A: '2', C: 'Nossa', D: 'ROSTO BRAVO'}],
   ]}]);
   await withParser(async () => {
     const script = await readXlsxScript(file(buffer));
-    assert.equal(script.text, 'ROSTO FELIZ\n\nROSTO CHOCADO');
-    assert.deepEqual(script.columnLetters, {description: 'C', context: 'B'});
-    assert.deepEqual(script.contextRows.map(row => row.text), ['Oi', 'Nossa']);
-    assert.deepEqual(script.sourceRows.map(row => row.row), [2, 3]);
-  });
-});
-
-test('a sheet without titles falls back to D for the scene and C for the speech, using only the first tab', async () => {
-  const buffer = workbook([
-    {name: 'Roteiro', rows: [[1, {C: 'c', D: 'd'}], [2, {A: 'x', C: 'Oi', D: 'ROSTO FELIZ'}]]},
-    {name: 'Outra', rows: [[1, {D: 'ROSTO BRAVO'}]]},
-  ]);
-  await withParser(async () => {
-    const script = await readXlsxScript(file(buffer));
-    assert.equal(script.text, 'ROSTO FELIZ');
-    assert.deepEqual(script.sourceRows, [{start: 0, end: 11, row: 2}]);
-    assert.deepEqual(script.contextRows, [{start: 0, end: 11, text: 'Oi'}]);
+    assert.equal(script.text, 'Notas\n\nROSTO FELIZ\n\nROSTO BRAVO');
     assert.deepEqual(script.columnLetters, {description: 'D', context: 'C'});
+    assert.deepEqual(script.contextRows.map(row => row.text), ['Oi', 'Nossa']);
+    assert.deepEqual(script.sourceRows.map(row => row.row), [2, 3, 5]);
   });
 });
 
-test('every visible tab with a title is read, rows count per tab and hidden tabs are skipped', async () => {
+test('tabs without a face in column D are skipped, and a workbook without any says so', async () => {
+  const notes = {name: 'Notas', rows: [[1, {B: 'ROSTO TRISTE', D: 'Total'}]]};
+  await withParser(async () => {
+    const script = await readXlsxScript(file(workbook([notes, {name: 'Roteiro', rows: [[1, {C: 'Oi', D: 'ROSTO FELIZ'}]]}])));
+    assert.equal(script.text, 'ROSTO FELIZ');
+    assert.deepEqual(script.sheets, ['Roteiro']);
+    await assert.rejects(readXlsxScript(file(workbook([notes]))), /ROSTO.*coluna D/);
+  });
+});
+
+test('every visible tab with faces is read, rows count per tab and hidden tabs are skipped', async () => {
   const buffer = workbook([
     {name: 'Arco A', rows: [[1, header], [2, {D: 'ROSTO FELIZ'}]]},
     {name: 'Rascunho', hidden: true, rows: [[1, header], [2, {D: 'ROSTO BRAVO'}]]},
@@ -187,7 +185,7 @@ test('unreadable workbooks fail with clear messages', async () => {
   await withParser(async () => {
     await assert.rejects(readXlsxScript(file(zip({'a.txt': 'x'}))), /Não encontrei as abas/);
     await assert.rejects(readXlsxScript(file(zip({'xl/workbook.xml': '<workbook xmlns="' + MAIN + '"><sheets><sheet name="Roteiro" r:id="rId9" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"/></sheets></workbook>', 'xl/_rels/workbook.xml.rels': '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"/>'}))), /dados da aba “Roteiro”/);
-    await assert.rejects(readXlsxScript(file(workbook([{name: 'Roteiro', rows: [[1, header]]}]))), /Descrição da cena/);
+    await assert.rejects(readXlsxScript(file(workbook([{name: 'Roteiro', rows: [[1, header]]}]))), /coluna D/);
     await assert.rejects(readXlsxScript(file(workbook([{name: 'Oculta', hidden: true, rows: [[1, header]]}]))), /abas visíveis/);
     await assert.rejects(readXlsxScript(file('texto', 'roteiro.txt', 'text/plain')), /Formato não suportado/);
     await assert.rejects(readXlsxScript(file(workbook([]), 'roteiro.xlsx', 'text/html')), /tipo do arquivo/);
