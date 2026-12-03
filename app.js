@@ -30,6 +30,7 @@ const categories = [
  {name:'Medo',emoji:'!',color:'#B9A3E6',bg:'#B9A3E6',ink:'#17203d',description:'Susto, recuo e tremor.'},
  {name:'Surpresa',emoji:'✧',color:'#D08BFF',bg:'#D08BFF',ink:'#17203d',description:'Dúvida, choque e “opa”.'},
  {name:'Negação',emoji:'×',color:'#FF8FC8',bg:'#FF8FC8',ink:'#17203d',description:'Não, recusa e discordância.'},
+ {name:'Malvado',emoji:'♠',color:'#E0567A',bg:'#E0567A',ink:'#17203d',description:'Vilão, malícia e risada maligna.',curatedOnly:true},
 ];
 const categoryOf = name => categories.find(c => c.name === name) || categories[0];
 const keywordIdeas = {
@@ -39,7 +40,7 @@ const keywordIdeas = {
  'Raiva':['irritação','bravo','frustração'], 'Surpresa':['espanto','choque','revelação'],
  'Dança':['festa','ritmo','coreografia'], 'Cumprimentos':['olá','despedida','saudação'],
  'Descanso':['relaxar','pausa','cansaço'], 'Medo':['susto','pânico','receio'],
- 'Confiança':['atitude','orgulho','pose']
+ 'Confiança':['atitude','orgulho','pose'], 'Malvado':['vilão','maldade','risada']
 };
 let savedFavorites;
 try { savedFavorites = JSON.parse(localStorage.getItem('emoteclub-favorites') || '[]'); } catch { savedFavorites = []; }
@@ -506,6 +507,7 @@ function setView(view) {state.view=view;state.category='all';state.query='';$('#
 function reset() {setView('all');}
 async function favorite(id) {
  if (!state.personalReady || state.pendingSaves.has(id)) return;
+ if (state.items.find(item=>item.id===id)?.localOnly) {toast('Os emotes malvados ainda não podem ser salvos na conta. Copie o ID para usar.');return;}
  if (!state.user?.signedIn || !state.user?.profile) {openProfile();return;}
  if (state.personalStorage!=='shared') {toast('Não foi possível sincronizar seus salvos. Abra Meu cadastro para tentar novamente.');return;}
  const epoch=authEpoch;const save=!state.favorites.has(id);
@@ -601,7 +603,14 @@ function toggleSidebar() {const open=$('#sidebar').classList.toggle('mobile-open
 $('#mobile-menu').addEventListener('click',toggleSidebar);
 $('#grid-view').addEventListener('click',()=>setLayout(false));$('#list-view').addEventListener('click',()=>setLayout(true));
 function setLayout(list) {$('#emote-grid').classList.toggle('list-mode',list);$('#grid-view').classList.toggle('active',!list);$('#list-view').classList.toggle('active',list);$('#grid-view').setAttribute('aria-pressed',String(!list));$('#list-view').setAttribute('aria-pressed',String(list));}
-$('#emote-category').innerHTML='<option value="" disabled selected>Selecione uma emoção</option>'+categories.map(c=>`<option value="${c.name}">${c.name}</option>`).join('');
+// A curated-only category accepts uploads once the shared API itself lists it.
+function renderCategoryOptions() {
+ const select=$('#emote-category'),chosen=select.value;
+ const open=categories.filter(c=>!c.curatedOnly||state.items.some(item=>item.category===c.name&&!item.localOnly));
+ select.innerHTML='<option value="" disabled selected>Selecione uma emoção</option>'+open.map(c=>`<option value="${c.name}">${c.name}</option>`).join('');
+ if(chosen)select.value=chosen;
+}
+renderCategoryOptions();
 $('#emote-category').addEventListener('change',refreshKeywordSuggestions);
 $('#emote-tags').addEventListener('input',()=>{validateKeywordInput();refreshKeywordSuggestions();});
 $('#add-next').addEventListener('click',()=>{if(validateAddForm($('#add-form'),'panel-emote'))setAddTab('classification',true);});
@@ -616,9 +625,20 @@ $('#validate-emote').addEventListener('click',validateEmote);
 $('#add-form').addEventListener('submit',saveEmote);
 $('#emote-id').addEventListener('input',()=>{$('#validation-result').hidden=true;});
 document.addEventListener('keydown',event=>{if(event.key==='/'&&!event.ctrlKey&&!event.metaKey&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)&&!$$('dialog').some(d=>d.open)){event.preventDefault();$('#search').focus();}});
+// The evil collection ships with the site because the shared API does not know this category yet.
+async function addEvilEmotes() {
+ if(!state.items.length)return;
+ try {
+  const evil=await (await fetch('./malvados.json')).json();
+  const known=new Set(state.items.map(item=>String(item.id)));
+  state.items=numberEmotes([...state.items,...evil.filter(item=>!known.has(item.id)).map(item=>({...item,localOnly:true}))]);
+ } catch { /* The rest of the catalog stays usable without this collection. */ }
+}
 async function load() {
  try {const data=await requestJSON('/api/emotes');state.items=numberEmotes(data.items);state.storage=data.storage;if(data.warning){$('#catalog-status').textContent=data.warning;$('#catalog-status').hidden=false;}}
  catch {try {state.items=numberEmotes(await (await fetch('./seed.json')).json());state.storage='unavailable';$('#catalog-status').textContent='Exibindo o acervo inicial. Não foi possível conectar aos cadastros da equipe. Atualize a página para tentar novamente.';$('#catalog-status').hidden=false;}catch{$('#catalog-status').textContent='Não foi possível carregar a biblioteca. Atualize a página para tentar novamente.';$('#catalog-status').hidden=false;state.items=[];}}
+ await addEvilEmotes();
+ renderCategoryOptions();
  render();
 }
 load();

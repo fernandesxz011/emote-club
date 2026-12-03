@@ -1,6 +1,6 @@
 import {AuthError, registerAccount, loginAccount, logoutAccount, sessionIdentity} from './auth.js';
 
-export const CATEGORIES = ['Feliz', 'Muito feliz', 'Triste', 'Muito triste', 'Confirmação', 'Negação', 'Raiva', 'Surpresa', 'Dança', 'Cumprimentos', 'Descanso', 'Medo', 'Confiança'];
+export const CATEGORIES = ['Feliz', 'Muito feliz', 'Triste', 'Muito triste', 'Confirmação', 'Negação', 'Raiva', 'Surpresa', 'Dança', 'Cumprimentos', 'Descanso', 'Medo', 'Confiança', 'Malvado'];
 
 const responseHeaders = {
   'Content-Type': 'application/json; charset=utf-8',

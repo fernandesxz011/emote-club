@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {inflateSync, crc32} from 'node:zlib';
-import {CATEGORIES} from '../server.js';
+import {CATEGORIES as API_CATEGORIES, createWorker} from '../server.js';
 
+// seed.json holds the audited emotions; the evil collection lives in its own file.
+const CATEGORIES = API_CATEGORIES.filter(category => category !== 'Malvado');
 const seed = JSON.parse(readFileSync(new URL('../seed.json', import.meta.url), 'utf8'));
 const audit = JSON.parse(readFileSync(new URL('../catalog-audit.json', import.meta.url), 'utf8'));
 const seedById = new Map(seed.map(item => [item.id, item]));
@@ -195,4 +197,24 @@ test('expansion adds ten per emotion without reusing community IDs or claiming c
   }
   assert.ok(expansion.videoReferences.some(x=>x.channel==='Zoomy'));
   assert.ok(expansion.videoReferences.some(x=>x.channel==='Silver'));
+});
+
+test('the evil collection has 25 distinct emotes outside the main catalog, each with its own thumbnail', () => {
+  const evil = JSON.parse(readFileSync(new URL('../malvados.json', import.meta.url), 'utf8'));
+  assert.equal(evil.length, 25);
+  assert.equal(new Set(evil.map(item => item.id)).size, 25);
+  for (const item of evil) {
+    assert.equal(seedById.has(item.id), false, item.id);
+    assert.equal(item.category, 'Malvado');
+    assert.equal(item.source, `https://www.roblox.com/catalog/${item.id}`);
+    checkPng(readFileSync(new URL('..' + item.thumbnail, import.meta.url)), item.id);
+  }
+});
+
+test('the shared API lists the evil collection and accepts its category', async () => {
+  const evil = JSON.parse(readFileSync(new URL('../malvados.json', import.meta.url), 'utf8'));
+  assert.ok(API_CATEGORIES.includes('Malvado'));
+  const response = await createWorker({seed: [...seed, ...evil]}).fetch(new Request('https://example.com/api/emotes'), {}, {});
+  const {items} = await response.json();
+  assert.equal(items.filter(item => item.category === 'Malvado').length, 25);
 });
