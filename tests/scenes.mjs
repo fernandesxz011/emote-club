@@ -361,3 +361,45 @@ test('a whole document without ROSTO keeps its existing fallback without attribu
   assert.equal(scenes[0].arc, undefined);
   assert.deepEqual(scenes[0].recommendations, []);
 });
+
+import {filterScenesByRange, selectScenesByLines} from '../library.js';
+
+test('scenes report the spreadsheet row and tab they came from', () => {
+  const text = 'ROSTO FELIZ\n\nROSTO BRAVO';
+  const rows = [{start: 0, end: 11, row: 20, sheet: 'Arco A'}, {start: 13, end: 24, row: 21, sheet: 'Arco A'}];
+  const scenes = recommendEmotesForDocument(text, catalog, 5, [], [], rows);
+  assert.deepEqual(scenes.map(scene => [scene.scene, scene.row, scene.sheet]), [[1, 20, 'Arco A'], [2, 21, 'Arco A']]);
+  assert.equal('row' in recommendEmotesForDocument(text, catalog)[0], false);
+  assert.throws(() => recommendEmotesForDocument(text, catalog, 5, [], [], [{start: 0, end: 99, row: 3}]), /posição inválida/);
+  assert.throws(() => recommendEmotesForDocument(text, catalog, 5, [], [], [{start: 0, end: 5, row: 0}]), /posição inválida/);
+  assert.throws(() => recommendEmotesForDocument(text, catalog, 5, [], [], 'x'), /linhas de origem/);
+});
+
+test('a row range keeps only those scenes and preserves their original numbers', () => {
+  const text = Array.from({length: 6}, () => 'ROSTO FELIZ').join('\n\n');
+  const rows = Array.from({length: 6}, (_, index) => ({start: index * 13, end: index * 13 + 11, row: 10 + index * 5}));
+  const scenes = recommendEmotesForDocument(text, catalog, 5, [], [], rows);
+  assert.deepEqual(filterScenesByRange(scenes, {from: 20, to: 30}).map(scene => [scene.scene, scene.row]), [[3, 20], [4, 25], [5, 30]]);
+  assert.deepEqual(filterScenesByRange(scenes, {from: 30, to: Infinity}).map(scene => scene.row), [30, 35]);
+  assert.deepEqual(filterScenesByRange(scenes, {to: 15}).map(scene => scene.row), [10, 15]);
+  assert.equal(filterScenesByRange(scenes, null), scenes);
+  assert.deepEqual(filterScenesByRange(scenes, {from: 100, to: 200}), []);
+});
+
+test('without source rows the range counts scene numbers, and invalid ranges are rejected', () => {
+  const scenes = recommendEmotesForDocument(Array.from({length: 5}, () => 'ROSTO BRAVO').join('\n\n'), catalog);
+  assert.deepEqual(filterScenesByRange(scenes, {from: 2, to: 4}).map(scene => scene.scene), [2, 3, 4]);
+  for (const range of [{from: 0, to: 3}, {from: 4, to: 2}, {from: 1.5, to: 3}, {from: 1, to: -1}]) assert.throws(() => filterScenesByRange(scenes, range), /intervalo válido/);
+  assert.throws(() => filterScenesByRange(null, {from: 1, to: 2}), /cenas analisadas/);
+});
+
+test('specific lines can be picked individually or as ranges, in script order and without repeats', () => {
+  const scenes = [10, 12, 15, 20, 25, 30].map((row, index) => ({scene: index + 1, row}));
+  const rows = text => selectScenesByLines(scenes, text).scenes.map(scene => scene.row);
+  assert.deepEqual(rows('25, 10'), [10, 25]);
+  assert.deepEqual(rows('12; 15 20-30, 25'), [12, 15, 20, 25, 30]);
+  assert.deepEqual(rows('10 a 12, 20 – 25'), [10, 12, 20, 25]);
+  assert.deepEqual(selectScenesByLines(scenes, '10, 11, 40-50').missing, ['11', '40-50']);
+  assert.deepEqual(selectScenesByLines([{scene: 1}, {scene: 2}, {scene: 3}], '1,3').scenes, [{scene: 1}, {scene: 3}]);
+  for (const text of ['', ' , ', 'abc', '0', '5-2', '1-2-3', '-4']) assert.throws(() => selectScenesByLines(scenes, text), RangeError);
+});

@@ -349,7 +349,7 @@ test('structured Word readers bound D and C text and reject legacy DOC explicitl
     });
   }
   await assert.rejects(readScriptDocument(file('legacy', 'roteiro.doc', 'application/msword')), /antigo.*docx/);
-  await assert.rejects(readScriptDocument(file('text', 'roteiro.txt', 'text/plain')), /Word.*PDF/);
+  await assert.rejects(readScriptDocument(file('text', 'roteiro.txt', 'text/plain')), /Google Docs.*docx/);
   await withParser(bodyParser(wordNode('body', [paragraph('ROSTO FELIZ')])), async () => {
     const script = await readScriptDocument(file(archive()));
     assert.equal(script.format, 'docx');assert.equal(script.layout, 'paragraphs');assert.equal(script.text, 'ROSTO FELIZ');
@@ -382,5 +382,45 @@ test('table arc headers with soft-break subtitles work outside tables and in mer
     assert.equal(script.text, 'ROSTO FELIZ\n\nROSTO BRAVO\n\nROSTO SURPRESO');
     assert.deepEqual(script.arcSections.map(section => section.arc), ['1', '3', '4']);
     assert.doesNotMatch(script.text, /subtítulo/i);
+  });
+});
+
+test('Word tables find the description and speech columns by their titles', async () => {
+  const cells = values => row(values.map(value => cell(value)));
+  const body = wordNode('body', [table([
+    cells(['Nº', 'Fala [BR]', 'Descrição da cena', 'Notas', 'E', 'F', 'G']),
+    cells(['1', 'Olá, gente!', 'ROSTO FELIZ', 'ROSTO BRAVO nota', 'e', 'f', 'g']),
+    cells(['2', 'Não acredito.', 'ROSTO CHOCADO', 'ROSTO TRISTE nota', 'e', 'f', 'g']),
+  ])]);
+  await readBody(body, script => {
+    assert.equal(script.text, 'ROSTO FELIZ\n\nROSTO CHOCADO');
+    assert.deepEqual(script.contextRows, [{start: 0, end: 11, text: 'Olá, gente!'}, {start: 13, end: 26, text: 'Não acredito.'}]);
+    assert.deepEqual(script.columnLetters, {description: 'C', context: 'B'});
+    assert.doesNotMatch(script.text, /BRAVO|TRISTE|nota/);
+  });
+});
+
+test('Word tables without titles keep reading D with C as speech', async () => {
+  const body = wordNode('body', [table([dataRow('ROSTO FELIZ', 'Oi')])]);
+  await readBody(body, script => {
+    assert.equal(script.text, 'ROSTO FELIZ');
+    assert.deepEqual(script.columnLetters, {description: 'D', context: 'C'});
+  });
+});
+
+test('PDFs are refused before reading, with the Google Docs download path', async () => {
+  for (const name of ['roteiro.pdf', 'roteiro.PDF']) {
+    const pdf = {name, size: 20, type: 'application/pdf', arrayBuffer() {throw new Error('Must not read');}};
+    for (const read of [readScriptDocument, readSceneDocument, readDocxScript, readDocxFile]) await assert.rejects(read(pdf), /PDFs não são aceitos.*Google Docs.*\.docx/);
+  }
+});
+
+test('rows and cells wrapped in content controls are read like the others', async () => {
+  const wrap = node => wordNode('sdt', [wordNode('sdtPr'), wordNode('sdtContent', [node])]);
+  const wrappedCells = dataRow('ROSTO TRISTE', 'FALA TRÊS');
+  wrappedCells.children = wrappedCells.children.map(child => child.localName === 'tc' ? wrap(child) : child);
+  await readBody(wordNode('body', [wrap(table([dataRow('ROSTO FELIZ', 'FALA UM'), wrap(dataRow('ROSTO BRAVO', 'FALA DOIS')), wrappedCells]))]), script => {
+    assert.equal(script.text, 'ROSTO FELIZ\n\nROSTO BRAVO\n\nROSTO TRISTE');
+    assert.deepEqual(script.contextRows.map(context => context.text), ['FALA UM', 'FALA DOIS', 'FALA TRÊS']);
   });
 });

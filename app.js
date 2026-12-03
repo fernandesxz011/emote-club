@@ -1,4 +1,4 @@
-import {getRecency, formatAddedDate, recommendEmotesForDocument} from './library.js';
+import {getRecency, formatAddedDate, recommendEmotesForDocument, filterScenesByRange, selectScenesByLines} from './library.js';
 import {createSessionStore} from './session-store.js';
 import {createPeopleView} from './people.js';
 import {parseArcHeading} from './script-arcs.js';
@@ -51,8 +51,10 @@ let sceneReadVersion=0;
 let sceneAnalysisResults=[];
 let sceneFilteredResults=[];
 let selectedSceneArc='all';
+let selectedSceneLines=new Set();
 let sceneAvailableArcs=[];
 let sceneScriptLayout='table';
+let sceneColumnLetters={description:'D',context:'C'};
 let sceneVisibleCount=0;
 const SCENE_PAGE_SIZE=25;
 const peopleView=createPeopleView({requestJSON,onOpenAccount:openProfile,copyId,safeImage});
@@ -76,6 +78,8 @@ function updateSceneControls() {
  button.disabled=sceneReading||!ready;
  button.textContent=sceneReading?'Lendo roteiro…':'Analisar roteiro';
  $('#scene-document').disabled=sceneReading;
+ $('#scene-row-from').disabled=sceneReading;
+ $('#scene-row-to').disabled=sceneReading;
  $('#scene-tool').setAttribute('aria-busy',String(sceneReading));
  const notice=$('#scene-catalog-state');
  notice.hidden=ready;
@@ -91,8 +95,10 @@ function clearSceneResults() {
  sceneAnalysisResults=[];
  sceneFilteredResults=[];
  selectedSceneArc='all';
+ selectedSceneLines=new Set();
  sceneAvailableArcs=[];
  sceneScriptLayout='table';
+ sceneColumnLetters={description:'D',context:'C'};
  sceneVisibleCount=0;
  const results=$('#scene-results');
  results.replaceChildren();
@@ -137,6 +143,7 @@ function createSceneResult(result,catalog) {
   const identity=sceneElement('div','scene-result-identity');
   identity.append(sceneElement('span','scene-number',`CENA ${String(result.scene).padStart(2,'0')}`));
   if(result.arc)identity.append(sceneElement('span','scene-arc-label',result.arc.label));
+  if(result.row)identity.append(sceneElement('span','scene-row-label',`${result.sheet?result.sheet+' · ':''}LINHA ${result.row}`));
   const title=sceneElement('h4','',String(result.title||'Expressão da cena').slice(0,180));
   identity.append(title,sceneElement('p','scene-face-label',result.face?.label||'Expressão não identificada'));
   header.append(sceneExpressionMark(result.face?.label||''),identity);
@@ -145,10 +152,10 @@ function createSceneResult(result,catalog) {
   const description=sceneElement('details','scene-description');
   description.append(
    sceneElement('summary','','Ver texto da cena'),
-   sceneElement('h5','',sceneScriptLayout==='table'?'Descrição do take — coluna D':'Descrição do take — roteiro Word'),
+   sceneElement('h5','',sceneScriptLayout==='table'?`Descrição do take — coluna ${sceneColumnLetters.description}`:'Descrição do take — roteiro Word'),
    sceneElement('p','',String(result.description||''))
   );
-  if(sceneScriptLayout==='table')description.append(sceneElement('h5','','Fala em português — coluna C'),sceneElement('p','',String(result.columnC||'Não há texto na coluna C associado a esta cena.')));
+  if(sceneScriptLayout==='table')description.append(sceneElement('h5','',`Fala em português${sceneColumnLetters.context?' — coluna '+sceneColumnLetters.context:''}`),sceneElement('p','',String(result.columnC||'Não há texto de fala associado a esta cena.')));
   copy.append(description);
   if(result.note)copy.append(sceneElement('p','scene-note',String(result.note)));
   article.append(copy);
@@ -218,21 +225,104 @@ function appendSceneResults(moveFocus=false) {
   firstAdded.scrollIntoView({block:'start',behavior:'auto'});
  }
 }
+function scenesInSelectedArc() {
+ return sceneAnalysisResults.filter(scene=>selectedSceneArc==='all'||(selectedSceneArc==='unassigned'?!scene.arc:scene.arc?.id===selectedSceneArc));
+}
+function showFilteredScenes() {
+ const available=scenesInSelectedArc();
+ sceneFilteredResults=selectedSceneLines.size?available.filter(scene=>selectedSceneLines.has(scene.scene)):available;
+ sceneVisibleCount=0;
+ $('#scene-results-list').replaceChildren();
+ if(!available.length)$('#scene-results-list').append(sceneElement('p','scene-no-match',`Não encontrei cenas iniciadas com “ROSTO...” neste arco. Confira ${sceneScriptLayout==='paragraphs'?'os marcadores do roteiro Word':'a coluna D do roteiro'}.`));
+ const one=sceneFilteredResults.length===1;
+ const suffix=selectedSceneLines.size?(one?' selecionada':' selecionadas'):selectedSceneArc==='all'?(one?' analisada':' analisadas'):selectedSceneArc==='unassigned'?' sem arco identificado':` no Arco ${selectedSceneArc}`;
+ $('#scene-results-title').textContent=`${sceneFilteredResults.length} ${one?'cena':'cenas'}${suffix}`;
+ appendSceneResults();
+}
 function filterSceneArc(value) {
  const valid=value==='all'||value==='unassigned'&&sceneAnalysisResults.some(scene=>!scene.arc)||sceneAvailableArcs.includes(value);
  selectedSceneArc=valid?value:'all';
- sceneFilteredResults=sceneAnalysisResults.filter(scene=>selectedSceneArc==='all'||(selectedSceneArc==='unassigned'?!scene.arc:scene.arc?.id===selectedSceneArc));
- sceneVisibleCount=0;
- $('#scene-results-list').replaceChildren();
- if(!sceneFilteredResults.length)$('#scene-results-list').append(sceneElement('p','scene-no-match',`Não encontrei cenas iniciadas com “ROSTO...” neste arco. Confira ${sceneScriptLayout==='paragraphs'?'os marcadores do roteiro Word':'a coluna D do roteiro'}.`));
- const suffix=selectedSceneArc==='all'?(sceneFilteredResults.length===1?' analisada':' analisadas'):selectedSceneArc==='unassigned'?' sem arco identificado':` no Arco ${selectedSceneArc}`;
- $('#scene-results-title').textContent=`${sceneFilteredResults.length} ${sceneFilteredResults.length===1?'cena':'cenas'}${suffix}`;
- appendSceneResults();
+ selectedSceneLines.clear();
+ renderSceneLines();
+ showFilteredScenes();
+}
+function sceneLineStatus(message='',error=false) {
+ const status=$('#scene-line-status');
+ const count=selectedSceneLines.size;
+ status.textContent=message||(count?`${count} ${count===1?'linha selecionada':'linhas selecionadas'}. Só ${count===1?'ela aparece':'elas aparecem'} abaixo.`:'Nenhuma linha marcada: todas as cenas aparecem abaixo.');
+ status.classList.toggle('error',error);
+ $('#scene-line-clear').disabled=!count;
+}
+function renderSceneLines() {
+ $('#scene-line-numbers').value='';
+ $('#scene-line-list').replaceChildren(...scenesInSelectedArc().map(scene=>{
+  const row=sceneElement('li','');
+  const label=sceneElement('label','');
+  const box=sceneElement('input','');
+  box.type='checkbox';
+  box.value=String(scene.scene);
+  const position=scene.row?`${scene.sheet?scene.sheet+' · ':''}Linha ${scene.row}`:`Linha ${scene.scene}`;
+  const text=sceneElement('span','scene-line-text');
+  text.append(sceneElement('strong','',String(scene.title||'Expressão da cena')));
+  if(scene.columnC)text.append(sceneElement('small','',String(scene.columnC).slice(0,200)));
+  label.append(box,sceneElement('span','scene-line-number',position),text);
+  row.append(label);
+  return row;
+ }));
+ sceneLineStatus();
+}
+function selectSceneNumbers() {
+ const input=$('#scene-line-numbers');
+ try {
+  const {scenes,missing}=selectScenesByLines(scenesInSelectedArc(),input.value);
+  if(!scenes.length)throw new Error(`Nenhuma cena encontrada em: ${missing.join(', ')}.`);
+  selectedSceneLines=new Set(scenes.map(scene=>scene.scene));
+  for(const box of $$('#scene-line-list input'))box.checked=selectedSceneLines.has(Number(box.value));
+  sceneLineStatus(missing.length?`${scenes.length} ${scenes.length===1?'linha selecionada':'linhas selecionadas'}. Sem cena em: ${missing.join(', ')}.`:'');
+  showFilteredScenes();
+ } catch(error) {sceneLineStatus(error.message,true);input.focus();}
+}
+function createSceneLinePicker() {
+ const picker=sceneElement('details','scene-line-picker');
+ picker.open=true;
+ const form=sceneElement('form','scene-line-form');
+ const label=sceneElement('label','','Números das linhas');
+ label.htmlFor='scene-line-numbers';
+ const input=sceneElement('input','');
+ input.id='scene-line-numbers';
+ input.type='text';
+ input.maxLength=500;
+ input.autocomplete='off';
+ input.placeholder='Ex.: 12, 15, 20-30';
+ input.setAttribute('aria-describedby','scene-line-status');
+ const apply=sceneElement('button','button secondary','Selecionar');
+ apply.type='submit';
+ const clear=sceneElement('button','button secondary','Limpar seleção');
+ clear.type='button';
+ clear.id='scene-line-clear';
+ clear.addEventListener('click',()=>{selectedSceneLines.clear();renderSceneLines();showFilteredScenes();input.focus();});
+ form.append(label,input,apply,clear);
+ form.addEventListener('submit',event=>{event.preventDefault();selectSceneNumbers();});
+ const status=sceneElement('p','scene-line-status');
+ status.id='scene-line-status';
+ status.setAttribute('role','status');
+ const list=sceneElement('ul','scene-line-list');
+ list.id='scene-line-list';
+ list.setAttribute('aria-label','Linhas do roteiro');
+ list.addEventListener('change',event=>{
+  const scene=Number(event.target.value);
+  if(event.target.checked)selectedSceneLines.add(scene);else selectedSceneLines.delete(scene);
+  sceneLineStatus();
+  showFilteredScenes();
+ });
+ picker.append(sceneElement('summary','','Escolher linhas específicas'),form,status,list);
+ return picker;
 }
 function renderSceneResults(results,arcSections=[]) {
  sceneAnalysisResults=results;
  sceneFilteredResults=results;
  selectedSceneArc='all';
+ selectedSceneLines=new Set();
  sceneVisibleCount=0;
  const heading=sceneElement('h3','scene-results-title',`${results.length} ${results.length===1?'cena analisada':'cenas analisadas'}`);
  heading.id='scene-results-title';
@@ -273,26 +363,48 @@ function renderSceneResults(results,arcSections=[]) {
  more.addEventListener('click',()=>appendSceneResults(true));
  actions.append(more);
  const root=$('#scene-results');
- root.replaceChildren(heading,filter,count,arcHelp,hint,list,actions);
+ root.replaceChildren(heading,filter,arcHelp,createSceneLinePicker(),count,hint,list,actions);
+ renderSceneLines();
  root.hidden=false;
  root.setAttribute('aria-labelledby','scene-results-title');
  appendSceneResults();
 }
-$('#scene-document').addEventListener('change',()=>{
+for(const selector of ['#scene-document','#scene-row-from','#scene-row-to'])$(selector).addEventListener('change',()=>{
  sceneReadVersion++;
  clearSceneResults();
  const status=$('#scene-tool-status');
  status.textContent='';
  status.hidden=true;
 });
+function readSceneRange() {
+ const read=selector=>{
+  const input=$(selector);
+  const text=input.value.trim();
+  if(!text)return {value:null};
+  if(!/^\d{1,7}$/.test(text)||Number(text)<1)return {error:input};
+  return {value:Number(text)};
+ };
+ const from=read('#scene-row-from'),to=read('#scene-row-to');
+ if(from.error||to.error)return {error:'Use apenas números inteiros a partir de 1 no trecho de linhas.',field:from.error||to.error};
+ if(from.value!==null&&to.value!==null&&from.value>to.value)return {error:'A linha inicial precisa ser menor ou igual à linha final.',field:$('#scene-row-from')};
+ return {range:from.value===null&&to.value===null?null:{from:from.value??1,to:to.value??Infinity}};
+}
+function describeSceneRange(range,byRow) {
+ const unit=byRow?'linhas':'cenas';
+ return range.to===Infinity?`${unit} a partir de ${range.from}`:`${unit} ${range.from} a ${range.to}`;
+}
 $('#analyze-scenes').addEventListener('click',async()=>{
  if(sceneReading)return;
  const input=$('#scene-document');
  const file=input.files?.[0];
  clearSceneResults();
- if(!file){sceneStatus('Selecione seu roteiro em Word (.docx) ou PDF antes de analisar.','error');input.focus();return;}
+ if(!file){sceneStatus('Selecione seu roteiro do Google Docs (.docx) ou em planilha (.xlsx) antes de analisar.','error');input.focus();return;}
  if(/\.doc$/i.test(file.name)){sceneStatus('Este é um arquivo Word antigo (.doc). Abra-o no Word ou Google Docs e salve como Documento do Word (.docx) para analisar.','error');input.focus();return;}
- if(!/\.(?:docx|pdf)$/i.test(file.name)){sceneStatus('Envie seu roteiro em Word (.docx) ou PDF.','error');input.focus();return;}
+ if(/\.xls$/i.test(file.name)){sceneStatus('Este é um arquivo Excel antigo (.xls). Abra-o no Excel ou Google Planilhas e baixe como Microsoft Excel (.xlsx) para analisar.','error');input.focus();return;}
+ if(/\.pdf$/i.test(file.name)){sceneStatus('PDFs não são aceitos. Abra o roteiro no Google Docs e use Arquivo → Fazer download → Microsoft Word (.docx).','error');input.focus();return;}
+ if(!/\.(?:xlsx|docx)$/i.test(file.name)){sceneStatus('Envie seu roteiro do Google Docs (.docx) ou em planilha (.xlsx).','error');input.focus();return;}
+ const requested=readSceneRange();
+ if(requested.error){sceneStatus(requested.error,'error');requested.field.focus();return;}
  if(!state.items.length){sceneStatus('Aguarde o carregamento do catálogo para analisar o roteiro.','error');return;}
  const version=++sceneReadVersion;
  sceneReading=true;
@@ -302,14 +414,23 @@ $('#analyze-scenes').addEventListener('click',async()=>{
   const {readScriptDocument}=await import('./document-reader.js');
   const script=await readScriptDocument(file);
   if(version!==sceneReadVersion||input.files?.[0]!==file)return;
-  const results=recommendEmotesForDocument(script.text,state.items,5,script.contextRows,script.arcSections);
-  if(!results.length)throw new Error('Não encontrei texto para analisar neste documento.');
-  if(results.length>500)throw new Error('O roteiro ultrapassa o limite de 500 cenas. Divida o documento e tente novamente.');
+  const analyzed=recommendEmotesForDocument(script.text,state.items,5,script.contextRows,script.arcSections,script.sourceRows||[]);
+  if(!analyzed.length)throw new Error('Não encontrei texto para analisar neste documento.');
+  const byRow=analyzed.some(scene=>scene.row!==undefined);
+  const results=filterScenesByRange(analyzed,requested.range);
+  if(!results.length){
+   const positions=analyzed.map(scene=>byRow?scene.row:scene.scene).filter(Number.isFinite);
+   throw new Error(`Nenhuma cena nas ${describeSceneRange(requested.range,byRow)}. Este roteiro tem cenas ${byRow?'nas linhas':'numeradas'} de ${Math.min(...positions)} a ${Math.max(...positions)}.`);
+  }
+  if(results.length>500)throw new Error('O trecho ultrapassa o limite de 500 cenas. Escolha um intervalo menor em “Analisar só um trecho” ou divida o documento.');
   sceneScriptLayout=script.layout||'table';
-  renderSceneResults(results,script.arcSections);
+  sceneColumnLetters=script.columnLetters||{description:'D',context:'C'};
+  const shownArcs=requested.range?(script.arcSections||[]).filter(section=>results.some(scene=>scene.arc?.id===section.arc)):script.arcSections;
+  renderSceneResults(results,shownArcs);
   const initialCatalog=state.storage==='shared'?'':' As sugestões usam o acervo inicial, pois o catálogo compartilhado está indisponível.';
-  const readingDescription=sceneScriptLayout==='paragraphs'?'As sugestões consideram somente a expressão da linha “ROSTO...”.':'As sugestões consideram somente a emoção do rosto na coluna D; a coluna C fica em “Ver texto da cena”.';
-  sceneStatus(`${results.length} ${results.length===1?'cena analisada':'cenas analisadas'}. ${readingDescription}${initialCatalog}`,'success');
+  const readingDescription=sceneScriptLayout==='paragraphs'?'As sugestões consideram somente a expressão da linha “ROSTO...”.':`As sugestões consideram somente a emoção do rosto na coluna ${sceneColumnLetters.description}; ${sceneColumnLetters.context?`a coluna ${sceneColumnLetters.context} (fala)`:'a fala'} fica em “Ver texto da cena”.`;
+  const rangeDescription=requested.range?` Trecho: ${describeSceneRange(requested.range,byRow)}.`:'';
+  sceneStatus(`${results.length} ${results.length===1?'cena analisada':'cenas analisadas'}.${rangeDescription} ${readingDescription}${initialCatalog}`,'success');
  } catch(error) {
   if(version===sceneReadVersion){clearSceneResults();sceneStatus(error.message||'Não foi possível analisar o documento.','error');}
  } finally {
