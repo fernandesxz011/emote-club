@@ -1,7 +1,8 @@
 [
   {
     "id": "4849499887",
-    "name": "Happy",
+    "name": "Feliz 1",
+    "originalName": "Happy",
     "category": "Feliz",
     "description": "Energia positiva para uma boa notícia, encontro ou começo de gravação.",
     "tags": [
@@ -34,7 +35,8 @@
   },
   {
     "id": "3576686446",
-    "name": "Hello",
+    "name": "Cumprimentos 1",
+    "originalName": "Hello",
     "category": "Cumprimentos",
     "description": "Aceno de saudação para abrir uma cena ou receber um colega.",
     "tags": [
@@ -68,7 +70,8 @@
   },
   {
     "id": "4849487550",
-    "name": "Agree",
+    "name": "Confirmação 1",
+    "originalName": "Agree",
     "category": "Confirmação",
     "description": "Gesto de concordância para responder sim e confirmar uma ideia.",
     "tags": [
@@ -102,7 +105,8 @@
   },
   {
     "id": "5104374556",
-    "name": "Tantrum",
+    "name": "Raiva 1",
+    "originalName": "Tantrum",
     "category": "Raiva",
     "description": "Reação de birra para frustração, indignação e explosões de impaciência.",
     "tags": [
@@ -136,7 +140,8 @@
   },
   {
     "id": "4849502101",
-    "name": "Sad",
+    "name": "Triste 1",
+    "originalName": "Sad",
     "category": "Triste",
     "description": "Expressão de tristeza para decepção, despedida ou uma notícia ruim.",
     "tags": [
@@ -170,7 +175,8 @@
   },
   {
     "id": "4849495710",
-    "name": "Disagree",
+    "name": "Negação 1",
+    "originalName": "Disagree",
     "category": "Negação",
     "description": "Gesto de discordância para recusar uma proposta ou responder não.",
     "tags": [
@@ -204,7 +210,8 @@
   },
   {
     "id": "5895009708",
-    "name": "Jumping Cheer",
+    "name": "Muito feliz 1",
+    "originalName": "Jumping Cheer",
     "category": "Muito feliz",
     "description": "Comemoração com saltos para uma reação de alegria intensa.",
     "tags": [
@@ -238,7 +245,8 @@
   },
   {
     "id": "4940592718",
-    "name": "Confused",
+    "name": "Surpresa 1",
+    "originalName": "Confused",
     "category": "Surpresa",
     "description": "Reação de confusão para algo inesperado ou difícil de entender.",
     "tags": [
@@ -272,7 +280,8 @@
   },
   {
     "id": "4102315500",
-    "name": "Haha",
+    "name": "Feliz 2",
+    "originalName": "Haha",
     "category": "Feliz",
     "description": "Reação de risada para piadas, zoeira e momentos engraçados.",
     "tags": [
@@ -306,7 +315,8 @@
   },
   {
     "id": "3994127840",
-    "name": "Celebrate",
+    "name": "Feliz 3",
+    "originalName": "Celebrate",
     "category": "Feliz",
     "description": "Uma comemoração para celebrar uma pequena vitória em cena.",
     "tags": [
@@ -339,7 +349,8 @@
   },
   {
     "id": "5915779043",
-    "name": "Applaud",
+    "name": "Confirmação 2",
+    "originalName": "Applaud",
     "category": "Confirmação",
     "description": "Aplausos para demonstrar apoio, aprovação e reconhecimento.",
     "tags": [
@@ -373,7 +384,8 @@
   },
   {
     "id": "4940602656",
-    "name": "Jumping Wave",
+    "name": "Muito feliz 2",
+    "originalName": "Jumping Wave",
     "category": "Muito feliz",
     "description": "Aceno com saltos para encontrar alguém com muita empolgação.",
     "tags": [
@@ -407,7 +419,8 @@
   },
   {
     "id": "3360686498",
-    "name": "Stadium",
+    "name": "Muito feliz 3",
+    "originalName": "Stadium",
     "category": "Muito feliz",
     "description": "Gesto de torcida para dar energia a uma conquista coletiva.",
     "tags": [
@@ -441,7 +454,8 @@
   },
   {
     "id": "3762654854",
-    "name": "Greatest",
+    "name": "Muito feliz 4",
+    "originalName": "Greatest",
     "category": "Muito feliz",
     "description": "Uma reação confiante para celebrar que você mandou bem.",
     "tags": [
@@ -475,7 +489,8 @@
   },
   {
     "id": "5230661597",
-    "name": "Bored",
+    "name": "Triste 2",
+    "originalName": "Bored",
     "category": "Triste",
     "description": "Reação de tédio e desânimo para esperas e cenas sem energia.",
     "tags": [
@@ -509,7 +524,8 @@
   },
   {
     "id": "3576717965",
-    "name": "Shy",
+    "name": "Triste 3",
+    "originalName": "Shy",
     "category": "Triste",
     "description": "Reação tímida para cenas de constrangimento ou vulnerabilidade.",
     "tags": [
@@ -543,7 +559,8 @@
   },
   {
     "id": "124300863605270",
-    "name": "Sitting Sad Crying",
+    "name": "Muito triste 1",
+    "originalName": "Sitting Sad Crying",
     "category": "Muito triste",
     "description": "Pose sentada de choro para uma cena de tristeza e isolamento.",
     "tags": [
@@ -576,7 +593,8 @@
   },
   {
     "id": "122660651264618",
-    "name": "Crying Curled Ball",
+    "name": "Muito triste 2",
+    "originalName": "Crying Curled Ball",
     "category": "Muito triste",
     "description": "O avatar se encolhe em uma bola e chora, em uma reação de tristeza intensa.",
     "tags": [
@@ -609,7 +627,8 @@
   },
   {
     "id": "81959243147756",
-    "name": "Crying on floor",
+    "name": "Muito triste 3",
+    "originalName": "Crying on floor",
     "category": "Muito triste",
     "description": "Choro no chão para uma derrota dramática ou uma cena emocional.",
     "tags": [
@@ -642,7 +661,8 @@
   },
   {
     "id": "3360689775",
-    "name": "Salute",
+    "name": "Confirmação 3",
+    "originalName": "Salute",
     "category": "Confirmação",
     "description": "Continência para mostrar respeito ou confirmar que entendeu uma ordem.",
     "tags": [
@@ -676,7 +696,8 @@
   },
   {
     "id": "137980489530934",
-    "name": "Nodding Yes ✅",
+    "name": "Confirmação 4",
+    "originalName": "Nodding Yes ✅",
     "category": "Confirmação",
     "description": "Aceno afirmativo com a cabeça para responder sim em diálogos.",
     "tags": [
@@ -708,7 +729,8 @@
   },
   {
     "id": "3934984583",
-    "name": "Get Out",
+    "name": "Negação 2",
+    "originalName": "Get Out",
     "category": "Negação",
     "description": "Reação de rejeição para mandar embora ou reprovar uma ideia absurda.",
     "tags": [
@@ -742,7 +764,8 @@
   },
   {
     "id": "94459884375170",
-    "name": "No!",
+    "name": "Negação 3",
+    "originalName": "No!",
     "category": "Negação",
     "description": "Uma negativa enfática para deixar clara uma recusa na cena.",
     "tags": [
@@ -774,7 +797,8 @@
   },
   {
     "id": "7202896732",
-    "name": "Boxing Punch - KSI",
+    "name": "Raiva 2",
+    "originalName": "Boxing Punch - KSI",
     "category": "Raiva",
     "description": "Sequência de socos de boxe para encenar um confronto ou desafio.",
     "tags": [
@@ -808,7 +832,8 @@
   },
   {
     "id": "4849497510",
-    "name": "Power Blast",
+    "name": "Raiva 3",
+    "originalName": "Power Blast",
     "category": "Raiva",
     "description": "Pose de explosão de poder para um momento de fúria ou transformação.",
     "tags": [
@@ -842,7 +867,8 @@
   },
   {
     "id": "3934986896",
-    "name": "Dizzy",
+    "name": "Surpresa 2",
+    "originalName": "Dizzy",
     "category": "Surpresa",
     "description": "Reação de tontura para um susto, confusão ou gag de desequilíbrio.",
     "tags": [
@@ -876,7 +902,8 @@
   },
   {
     "id": "3576968026",
-    "name": "Shrug",
+    "name": "Surpresa 3",
+    "originalName": "Shrug",
     "category": "Surpresa",
     "description": "Encolher de ombros para dizer que não sabe ou não entendeu.",
     "tags": [
@@ -910,7 +937,8 @@
   },
   {
     "id": "5915776835",
-    "name": "High Wave",
+    "name": "Cumprimentos 2",
+    "originalName": "High Wave",
     "category": "Cumprimentos",
     "description": "Aceno alto para cumprimentar alguém ou chamar atenção à distância.",
     "tags": [
@@ -944,7 +972,8 @@
   },
   {
     "id": "4646306583",
-    "name": "Curtsy",
+    "name": "Cumprimentos 3",
+    "originalName": "Curtsy",
     "category": "Cumprimentos",
     "description": "Reverência delicada para uma apresentação ou cumprimento formal.",
     "tags": [
@@ -978,7 +1007,8 @@
   },
   {
     "id": "5230615437",
-    "name": "Beckon",
+    "name": "Cumprimentos 4",
+    "originalName": "Beckon",
     "category": "Cumprimentos",
     "description": "Gesto para chamar alguém e convidar a pessoa a se aproximar.",
     "tags": [
@@ -1012,7 +1042,8 @@
   },
   {
     "id": "6869813008",
-    "name": "Samba",
+    "name": "Dança 1",
+    "originalName": "Samba",
     "category": "Dança",
     "description": "Dança com clima de festa para cenas leves e comemorações em grupo.",
     "tags": [
@@ -1046,7 +1077,8 @@
   },
   {
     "id": "5917570207",
-    "name": "Floss Dance",
+    "name": "Dança 2",
+    "originalName": "Floss Dance",
     "category": "Dança",
     "description": "O clássico floss para momentos divertidos e transições descontraídas.",
     "tags": [
@@ -1080,7 +1112,8 @@
   },
   {
     "id": "5938365243",
-    "name": "Dolphin Dance",
+    "name": "Dança 3",
+    "originalName": "Dolphin Dance",
     "category": "Dança",
     "description": "Dança descontraída para inserir humor e movimento em uma gravação.",
     "tags": [
@@ -1114,7 +1147,8 @@
   },
   {
     "id": "3576721660",
-    "name": "Robot",
+    "name": "Dança 4",
+    "originalName": "Robot",
     "category": "Dança",
     "description": "Movimentos de robô para humor mecânico e cenas de dança.",
     "tags": [
@@ -1148,7 +1182,8 @@
   },
   {
     "id": "3762641826",
-    "name": "Side to Side",
+    "name": "Dança 5",
+    "originalName": "Side to Side",
     "category": "Dança",
     "description": "Dança lateral para acompanhar uma música ou animar uma cena.",
     "tags": [
@@ -1182,7 +1217,8 @@
   },
   {
     "id": "3716633898",
-    "name": "Twirl",
+    "name": "Dança 6",
+    "originalName": "Twirl",
     "category": "Dança",
     "description": "Giros para uma entrada alegre, apresentação ou transição de cena.",
     "tags": [
@@ -1216,7 +1252,8 @@
   },
   {
     "id": "4689362868",
-    "name": "Sleep",
+    "name": "Descanso 1",
+    "originalName": "Sleep",
     "category": "Descanso",
     "description": "Pose de sono para cenas de cansaço, espera ou descanso.",
     "tags": [
@@ -1250,7 +1287,8 @@
   },
   {
     "id": "4940597758",
-    "name": "Cower",
+    "name": "Medo 1",
+    "originalName": "Cower",
     "category": "Medo",
     "description": "Reação de se encolher para encenar medo ou insegurança.",
     "tags": [
@@ -1284,7 +1322,8 @@
   },
   {
     "id": "3823158750",
-    "name": "Godlike",
+    "name": "Confiança 1",
+    "originalName": "Godlike",
     "category": "Confiança",
     "description": "Pose imponente para entradas triunfais e momentos de poder.",
     "tags": [
@@ -1318,7 +1357,8 @@
   },
   {
     "id": "5104377791",
-    "name": "Hero Landing",
+    "name": "Confiança 2",
+    "originalName": "Hero Landing",
     "category": "Confiança",
     "description": "Aterrissagem de herói para uma entrada marcante na gravação.",
     "tags": [
@@ -1352,7 +1392,8 @@
   },
   {
     "id": "82607397127940",
-    "name": "Happy Sit 😄",
+    "name": "Feliz 4",
+    "originalName": "Happy Sit 😄",
     "category": "Feliz",
     "description": "Pose sentada com uma proposta alegre para diálogos e cenas leves.",
     "tags": [
@@ -1384,7 +1425,8 @@
   },
   {
     "id": "119727231951292",
-    "name": "Silly Happy Spin",
+    "name": "Feliz 5",
+    "originalName": "Silly Happy Spin",
     "category": "Feliz",
     "description": "Giro divertido com clima de felicidade para uma reação espontânea.",
     "tags": [
@@ -1416,7 +1458,8 @@
   },
   {
     "id": "112716621133061",
-    "name": "Happy Dog Pet Emote",
+    "name": "Feliz 6",
+    "originalName": "Happy Dog Pet Emote",
     "category": "Feliz",
     "description": "Pulinhos alegres com tema de cachorro para uma reação brincalhona.",
     "tags": [
@@ -1448,7 +1491,8 @@
   },
   {
     "id": "84996869989119",
-    "name": "♡ : Cutesy Gacha Life happy profile pose [OG]",
+    "name": "Feliz 7",
+    "originalName": "♡ : Cutesy Gacha Life happy profile pose [OG]",
     "category": "Feliz",
     "description": "Pose alegre inspirada em Gacha Life para apresentar o avatar em cena.",
     "tags": [
@@ -1480,7 +1524,8 @@
   },
   {
     "id": "112157538059399",
-    "name": "Happy Catgirl Pose",
+    "name": "Feliz 8",
+    "originalName": "Happy Catgirl Pose",
     "category": "Feliz",
     "description": "Pose de catgirl feliz para uma reação leve com tema de gatinho.",
     "tags": [
@@ -1512,7 +1557,8 @@
   },
   {
     "id": "94454346043409",
-    "name": "Happy",
+    "name": "Feliz 9",
+    "originalName": "Happy",
     "category": "Feliz",
     "description": "Passos de dança alegres para uma comemoração cheia de boas vibrações.",
     "tags": [
@@ -1543,7 +1589,8 @@
   },
   {
     "id": "76671703417899",
-    "name": "Happy",
+    "name": "Feliz 10",
+    "originalName": "Happy",
     "category": "Feliz",
     "description": "Reação com tema de felicidade para variar as cenas de bom humor.",
     "tags": [
@@ -1574,7 +1621,8 @@
   },
   {
     "id": "130356414280539",
-    "name": "Happy ",
+    "name": "Feliz 11",
+    "originalName": "Happy ",
     "category": "Feliz",
     "description": "Emote alegre para representar satisfação em uma conversa.",
     "tags": [
@@ -1605,7 +1653,8 @@
   },
   {
     "id": "137539669926928",
-    "name": "[BEST] Sitting Happy Idle",
+    "name": "Feliz 12",
+    "originalName": "[BEST] Sitting Happy Idle",
     "category": "Feliz",
     "description": "Pose sentada de felicidade para uma cena tranquila entre amigos.",
     "tags": [
@@ -1637,7 +1686,8 @@
   },
   {
     "id": "96306407054944",
-    "name": "[L] ♡ hehe! happy little wiggles",
+    "name": "Feliz 13",
+    "originalName": "[L] ♡ hehe! happy little wiggles",
     "category": "Feliz",
     "description": "Pequenos movimentos alegres para uma reação brincalhona e delicada.",
     "tags": [
@@ -1669,7 +1719,8 @@
   },
   {
     "id": "90732297369620",
-    "name": "Happy Cutie Dance",
+    "name": "Feliz 14",
+    "originalName": "Happy Cutie Dance",
     "category": "Feliz",
     "description": "Dança fofa com tema de felicidade para deixar a gravação mais leve.",
     "tags": [
@@ -1701,7 +1752,8 @@
   },
   {
     "id": "92129286446617",
-    "name": "MM2 Sitting Happy",
+    "name": "Feliz 15",
+    "originalName": "MM2 Sitting Happy",
     "category": "Feliz",
     "description": "Pose sentada com clima feliz e referência a MM2 para variar os takes.",
     "tags": [
@@ -1733,7 +1785,8 @@
   },
   {
     "id": "77519822285697",
-    "name": "Little Wave",
+    "name": "Cumprimentos 5",
+    "originalName": "Little Wave",
     "category": "Cumprimentos",
     "description": "Uma opção de pequeno aceno para cumprimentar os amigos e variar as entradas em cena.",
     "tags": [
@@ -1764,7 +1817,8 @@
   },
   {
     "id": "120635007771289",
-    "name": "Annyeong (안녕)",
+    "name": "Cumprimentos 6",
+    "originalName": "Annyeong (안녕)",
     "category": "Cumprimentos",
     "description": "Saudação de “olá” para uma chegada amigável. O nome faz referência ao cumprimento coreano.",
     "tags": [
@@ -1795,7 +1849,8 @@
   },
   {
     "id": "112828841042848",
-    "name": "Salute",
+    "name": "Cumprimentos 7",
+    "originalName": "Salute",
     "category": "Cumprimentos",
     "description": "Uma alternativa de saudação formal para apresentações e encontros entre personagens.",
     "tags": [
@@ -1826,7 +1881,8 @@
   },
   {
     "id": "100361639778145",
-    "name": "Attack on Titan Salute",
+    "name": "Cumprimentos 8",
+    "originalName": "Attack on Titan Salute",
     "category": "Cumprimentos",
     "description": "Saudação inspirada em Attack on Titan, indicada para cenas temáticas e homenagens à série.",
     "tags": [
@@ -1857,7 +1913,8 @@
   },
   {
     "id": "118569043197403",
-    "name": "Eren Salute",
+    "name": "Cumprimentos 9",
+    "originalName": "Eren Salute",
     "category": "Cumprimentos",
     "description": "Outra opção de saudação com referência a Eren, útil para encontros em histórias inspiradas em anime.",
     "tags": [
@@ -1888,7 +1945,8 @@
   },
   {
     "id": "116277033231215",
-    "name": "Salute (Proper)",
+    "name": "Cumprimentos 10",
+    "originalName": "Salute (Proper)",
     "category": "Cumprimentos",
     "description": "Saudação apresentada pelo criador como uma versão formal e correta do gesto.",
     "tags": [
@@ -1919,7 +1977,8 @@
   },
   {
     "id": "106640307740815",
-    "name": "[👋] Handshake",
+    "name": "Cumprimentos 11",
+    "originalName": "[👋] Handshake",
     "category": "Cumprimentos",
     "description": "Emote com proposta de aperto de mão para encontros e cumprimentos entre personagens.",
     "tags": [
@@ -1950,7 +2009,8 @@
   },
   {
     "id": "96416658728463",
-    "name": "Attack On Titan Salute",
+    "name": "Cumprimentos 12",
+    "originalName": "Attack On Titan Salute",
     "category": "Cumprimentos",
     "description": "Versão de saudação de Attack on Titan para demonstrar respeito e identificação com a série.",
     "tags": [
@@ -1981,7 +2041,8 @@
   },
   {
     "id": "132680656473478",
-    "name": "Cute wave ",
+    "name": "Cumprimentos 13",
+    "originalName": "Cute wave ",
     "category": "Cumprimentos",
     "description": "Aceno para poses e cumprimentos amigáveis, conforme a proposta descrita pelo criador.",
     "tags": [
@@ -2012,7 +2073,8 @@
   },
   {
     "id": "102625716057964",
-    "name": "/e Wave",
+    "name": "Cumprimentos 14",
+    "originalName": "/e Wave",
     "category": "Cumprimentos",
     "description": "Uma versão de aceno para dizer “oi” e marcar a chegada de um personagem na cena.",
     "tags": [
@@ -2043,7 +2105,8 @@
   },
   {
     "id": "106277300733329",
-    "name": "Quick Wave Emote",
+    "name": "Cumprimentos 15",
+    "originalName": "Quick Wave Emote",
     "category": "Cumprimentos",
     "description": "Aceno curto para dizer “olá” ou “tchau”, de acordo com a descrição oficial do emote.",
     "tags": [
@@ -2074,7 +2137,8 @@
   },
   {
     "id": "138340039708408",
-    "name": "Agreeing",
+    "name": "Confirmação 5",
+    "originalName": "Agreeing",
     "category": "Confirmação",
     "description": "Um aceno de cabeça simples para demonstrar que você concorda com a outra pessoa.",
     "tags": [
@@ -2105,7 +2169,8 @@
   },
   {
     "id": "80173277129810",
-    "name": "Agreeing",
+    "name": "Confirmação 6",
+    "originalName": "Agreeing",
     "category": "Confirmação",
     "description": "Uma alternativa de resposta afirmativa para diálogos rápidos e decisões em grupo.",
     "tags": [
@@ -2136,7 +2201,8 @@
   },
   {
     "id": "124269295401400",
-    "name": "Agreed [Thumbs Up]",
+    "name": "Confirmação 7",
+    "originalName": "Agreed [Thumbs Up]",
     "category": "Confirmação",
     "description": "Sinal de positivo para aprovar uma ideia, confirmar uma escolha ou elogiar um resultado.",
     "tags": [
@@ -2167,7 +2233,8 @@
   },
   {
     "id": "105310031904347",
-    "name": "Agreeing Handshake",
+    "name": "Confirmação 8",
+    "originalName": "Agreeing Handshake",
     "category": "Confirmação",
     "description": "Aperto de mão com proposta de acordo de negócios. Combina com contratos e parcerias na história.",
     "tags": [
@@ -2198,7 +2265,8 @@
   },
   {
     "id": "125851211526383",
-    "name": "Nodding YES / Agree",
+    "name": "Confirmação 9",
+    "originalName": "Nodding YES / Agree",
     "category": "Confirmação",
     "description": "Confirmação com a cabeça, útil para responder “sim” em conversas sem interromper o take.",
     "tags": [
@@ -2229,7 +2297,8 @@
   },
   {
     "id": "117714843104143",
-    "name": "[YES] Nodding Head [HEAD ONLY]",
+    "name": "Confirmação 10",
+    "originalName": "[YES] Nodding Head [HEAD ONLY]",
     "category": "Confirmação",
     "description": "Move somente a cabeça para dizer “sim”, mantendo o restante do corpo na pose.",
     "tags": [
@@ -2260,7 +2329,8 @@
   },
   {
     "id": "106391222049620",
-    "name": "Excited Yes",
+    "name": "Confirmação 11",
+    "originalName": "Excited Yes",
     "category": "Confirmação",
     "description": "Uma confirmação rápida com a cabeça para aceitar uma proposta com entusiasmo.",
     "tags": [
@@ -2291,7 +2361,8 @@
   },
   {
     "id": "93390034833597",
-    "name": "Nodding Yes",
+    "name": "Confirmação 12",
+    "originalName": "Nodding Yes",
     "category": "Confirmação",
     "description": "Outra opção de aceno afirmativo com a cabeça para variar respostas positivas nas gravações.",
     "tags": [
@@ -2322,7 +2393,8 @@
   },
   {
     "id": "84138923135954",
-    "name": "Big Hand Yes 👍 ",
+    "name": "Confirmação 13",
+    "originalName": "Big Hand Yes 👍 ",
     "category": "Confirmação",
     "description": "Sinal de positivo com a proposta de uma mão grande. Opção para uma aprovação mais chamativa.",
     "tags": [
@@ -2353,7 +2425,8 @@
   },
   {
     "id": "76208293584610",
-    "name": "Crossed Arms Nod Head Yes",
+    "name": "Confirmação 14",
+    "originalName": "Crossed Arms Nod Head Yes",
     "category": "Confirmação",
     "description": "Combina braços cruzados e confirmação com a cabeça para uma aprovação de atitude mais firme.",
     "tags": [
@@ -2384,7 +2457,8 @@
   },
   {
     "id": "121558579858176",
-    "name": "SUPER YES",
+    "name": "Confirmação 15",
+    "originalName": "SUPER YES",
     "category": "Confirmação",
     "description": "Uma afirmação enfática para momentos em que o personagem aceita a ideia com muita vontade.",
     "tags": [
@@ -2415,7 +2489,8 @@
   },
   {
     "id": "115344615095212",
-    "name": "Angry Rage Emote",
+    "name": "Raiva 4",
+    "originalName": "Angry Rage Emote",
     "category": "Raiva",
     "description": "Reação de fúria para marcar o momento em que o personagem perde a calma.",
     "tags": [
@@ -2446,7 +2521,8 @@
   },
   {
     "id": "127496944347146",
-    "name": "Angry Rage Emote😡",
+    "name": "Raiva 5",
+    "originalName": "Angry Rage Emote😡",
     "category": "Raiva",
     "description": "Emote de raiva intensa para uma resposta dramática de irritação.",
     "tags": [
@@ -2477,7 +2553,8 @@
   },
   {
     "id": "99482091578274",
-    "name": "Angry",
+    "name": "Raiva 6",
+    "originalName": "Angry",
     "category": "Raiva",
     "description": "Reação de raiva para um personagem irritado com o que acabou de acontecer.",
     "tags": [
@@ -2508,7 +2585,8 @@
   },
   {
     "id": "94938095956442",
-    "name": "Angry Scream",
+    "name": "Raiva 7",
+    "originalName": "Angry Scream",
     "category": "Raiva",
     "description": "Grito de raiva para uma explosão dramática de irritação no roteiro.",
     "tags": [
@@ -2539,7 +2617,8 @@
   },
   {
     "id": "73079617350165",
-    "name": "angry stomp",
+    "name": "Raiva 8",
+    "originalName": "angry stomp",
     "category": "Raiva",
     "description": "Batida de pé de raiva para mostrar impaciência ou protesto.",
     "tags": [
@@ -2571,7 +2650,8 @@
   },
   {
     "id": "82738612551935",
-    "name": "ANGRY 😡",
+    "name": "Raiva 9",
+    "originalName": "ANGRY 😡",
     "category": "Raiva",
     "description": "Reação enfurecida para responder a uma provocação ou contrariedade.",
     "tags": [
@@ -2602,7 +2682,8 @@
   },
   {
     "id": "78892921889565",
-    "name": "Angry Idle",
+    "name": "Raiva 10",
+    "originalName": "Angry Idle",
     "category": "Raiva",
     "description": "Postura parada de irritação para manter a expressão de raiva durante um diálogo.",
     "tags": [
@@ -2634,7 +2715,8 @@
   },
   {
     "id": "80378125299533",
-    "name": "GoAnimate Angry Pose",
+    "name": "Raiva 11",
+    "originalName": "GoAnimate Angry Pose",
     "category": "Raiva",
     "description": "Pose brava inspirada em GoAnimate para uma bronca ou reclamação teatral.",
     "tags": [
@@ -2666,7 +2748,8 @@
   },
   {
     "id": "105528466269817",
-    "name": "Angry Arm Swing (TV)",
+    "name": "Raiva 12",
+    "originalName": "Angry Arm Swing (TV)",
     "category": "Raiva",
     "description": "Movimento irritado com o braço direito para uma reação física exagerada.",
     "tags": [
@@ -2698,7 +2781,8 @@
   },
   {
     "id": "121112851513057",
-    "name": "Angry Arms Crossed Idle",
+    "name": "Raiva 13",
+    "originalName": "Angry Arms Crossed Idle",
     "category": "Raiva",
     "description": "Postura de braços cruzados para mostrar um personagem bravo ou contrariado.",
     "tags": [
@@ -2730,7 +2814,8 @@
   },
   {
     "id": "103366026917267",
-    "name": "🔥 Angry Rage Emote 🔥",
+    "name": "Raiva 14",
+    "originalName": "🔥 Angry Rage Emote 🔥",
     "category": "Raiva",
     "description": "Reação de fúria para reforçar uma cena de irritação intensa.",
     "tags": [
@@ -2761,7 +2846,8 @@
   },
   {
     "id": "91227380238329",
-    "name": "Angry Rage",
+    "name": "Raiva 15",
+    "originalName": "Angry Rage",
     "category": "Raiva",
     "description": "Reação em modo de fúria para uma virada de humor explosiva na história.",
     "tags": [
@@ -2792,7 +2878,8 @@
   },
   {
     "id": "112226299478698",
-    "name": "Sad Sideways Lying Pose V2",
+    "name": "Triste 4",
+    "originalName": "Sad Sideways Lying Pose V2",
     "category": "Triste",
     "description": "Pose deitada de lado com tema triste; uma opção para pausas dramáticas silenciosas.",
     "tags": [
@@ -2824,7 +2911,8 @@
   },
   {
     "id": "91234757662928",
-    "name": "Sad Lonely Sit Pose",
+    "name": "Triste 5",
+    "originalName": "Sad Lonely Sit Pose",
     "category": "Triste",
     "description": "Pose sentada de solidão para mostrar um personagem isolado do grupo.",
     "tags": [
@@ -2855,7 +2943,8 @@
   },
   {
     "id": "93763176187001",
-    "name": "Absolute Sadness Elden Ring Emote",
+    "name": "Triste 6",
+    "originalName": "Absolute Sadness Elden Ring Emote",
     "category": "Triste",
     "description": "Reação de abatimento inspirada no gesto de desânimo de Elden Ring.",
     "tags": [
@@ -2886,7 +2975,8 @@
   },
   {
     "id": "129224812221086",
-    "name": "Sadness Sit / Sitting",
+    "name": "Triste 7",
+    "originalName": "Sadness Sit / Sitting",
     "category": "Triste",
     "description": "Pose sentada de tristeza para cenas de decepção com amigos ou isolamento.",
     "tags": [
@@ -2918,7 +3008,8 @@
   },
   {
     "id": "91090072020613",
-    "name": "🐾 sad cat sit :c",
+    "name": "Triste 8",
+    "originalName": "🐾 sad cat sit :c",
     "category": "Triste",
     "description": "Pose sentada com tema de gatinho triste para uma reação delicada e melancólica.",
     "tags": [
@@ -2950,7 +3041,8 @@
   },
   {
     "id": "89857229755782",
-    "name": "Sad",
+    "name": "Triste 9",
+    "originalName": "Sad",
     "category": "Triste",
     "description": "Uma reação simples de tristeza para cenas em que o personagem está para baixo sem explicar o motivo.",
     "tags": [
@@ -2981,7 +3073,8 @@
   },
   {
     "id": "92275751196875",
-    "name": "sad vampiric sit",
+    "name": "Triste 10",
+    "originalName": "sad vampiric sit",
     "category": "Triste",
     "description": "Pose sentada de tristeza com tema vampírico para momentos mais sombrios da gravação.",
     "tags": [
@@ -3013,7 +3106,8 @@
   },
   {
     "id": "80306387453703",
-    "name": "Sad",
+    "name": "Triste 11",
+    "originalName": "Sad",
     "category": "Triste",
     "description": "Pose sentada com as pernas recolhidas para transmitir tristeza e recolhimento.",
     "tags": [
@@ -3045,7 +3139,8 @@
   },
   {
     "id": "116612854274751",
-    "name": "▣ Sad ▣ - JL BM Studio.",
+    "name": "Triste 12",
+    "originalName": "▣ Sad ▣ - JL BM Studio.",
     "category": "Triste",
     "description": "Emote de tema triste da JL BM Studio para uma reação melancólica no roteiro.",
     "tags": [
@@ -3076,7 +3171,8 @@
   },
   {
     "id": "80144240019571",
-    "name": "Sad Sit",
+    "name": "Triste 13",
+    "originalName": "Sad Sit",
     "category": "Triste",
     "description": "Pose sentada de desânimo com proposta delicada para cenas de abatimento.",
     "tags": [
@@ -3107,7 +3203,8 @@
   },
   {
     "id": "75261730394012",
-    "name": "Sad Eva Child/Shinji Pose/Evangelion",
+    "name": "Triste 14",
+    "originalName": "Sad Eva Child/Shinji Pose/Evangelion",
     "category": "Triste",
     "description": "Pose sentada inspirada em Shinji, com cabeça baixa e mãos unidas, para momentos de conflito interno.",
     "tags": [
@@ -3139,7 +3236,8 @@
   },
   {
     "id": "71799379937166",
-    "name": "♡ adorable kawaii curled up sad girl pose",
+    "name": "Triste 15",
+    "originalName": "♡ adorable kawaii curled up sad girl pose",
     "category": "Triste",
     "description": "Pose encolhida com tema triste para mostrar um personagem mais retraído.",
     "tags": [
@@ -3171,7 +3269,8 @@
   },
   {
     "id": "92028852909434",
-    "name": "No!",
+    "name": "Negação 4",
+    "originalName": "No!",
     "category": "Negação",
     "description": "Uma resposta de “isso nunca vai acontecer” para recusas decididas na gravação.",
     "tags": [
@@ -3203,7 +3302,8 @@
   },
   {
     "id": "95992192839529",
-    "name": "No",
+    "name": "Negação 5",
+    "originalName": "No",
     "category": "Negação",
     "description": "Opção de negativa para responder “não” em diálogos e contracenas.",
     "tags": [
@@ -3235,7 +3335,8 @@
   },
   {
     "id": "104061926203510",
-    "name": "No.",
+    "name": "Negação 6",
+    "originalName": "No.",
     "category": "Negação",
     "description": "Balança a cabeça rapidamente em sinal de não, conforme a descrição oficial.",
     "tags": [
@@ -3267,7 +3368,8 @@
   },
   {
     "id": "83409752409918",
-    "name": "No",
+    "name": "Negação 7",
+    "originalName": "No",
     "category": "Negação",
     "description": "O criador descreve como negar algo ou alguém; serve para marcar uma recusa na cena.",
     "tags": [
@@ -3299,7 +3401,8 @@
   },
   {
     "id": "133131197300340",
-    "name": "No.",
+    "name": "Negação 8",
+    "originalName": "No.",
     "category": "Negação",
     "description": "Negativa insistente para repetir um “não” e encerrar uma proposta no diálogo.",
     "tags": [
@@ -3331,7 +3434,8 @@
   },
   {
     "id": "92833428896077",
-    "name": "No! don't!",
+    "name": "Negação 9",
+    "originalName": "No! don't!",
     "category": "Negação",
     "description": "Reação de “não quero que isso aconteça”, útil para impedir uma decisão na história.",
     "tags": [
@@ -3363,7 +3467,8 @@
   },
   {
     "id": "105342211434199",
-    "name": "✋STOP🙅‍♂️",
+    "name": "Negação 10",
+    "originalName": "✋STOP🙅‍♂️",
     "category": "Negação",
     "description": "Estende a mão e balança a cabeça, segundo o criador, para um “pare” dramático.",
     "tags": [
@@ -3395,7 +3500,8 @@
   },
   {
     "id": "127994504442192",
-    "name": "Stop Fighting! ",
+    "name": "Negação 11",
+    "originalName": "Stop Fighting! ",
     "category": "Negação",
     "description": "O criador recomenda para pedir que os amigos parem de brigar. Sugestão para interromper uma discussão.",
     "tags": [
@@ -3427,7 +3533,8 @@
   },
   {
     "id": "129579733620258",
-    "name": "Head Shake",
+    "name": "Negação 12",
+    "originalName": "Head Shake",
     "category": "Negação",
     "description": "Movimento de cabeça descrito pelo criador como intenso; opção para uma negativa exagerada.",
     "tags": [
@@ -3459,7 +3566,8 @@
   },
   {
     "id": "138578820421052",
-    "name": "Head Shake",
+    "name": "Negação 13",
+    "originalName": "Head Shake",
     "category": "Negação",
     "description": "Emote de balançar a cabeça, sugerido para reprovar uma tentativa ou ideia na cena.",
     "tags": [
@@ -3491,7 +3599,8 @@
   },
   {
     "id": "91380965860245",
-    "name": "Nuh Uh! (Finger Wiggle)",
+    "name": "Negação 14",
+    "originalName": "Nuh Uh! (Finger Wiggle)",
     "category": "Negação",
     "description": "Gesto de “nuh uh” com o dedo indicado no título. O criador recomenda avatar com corpo Blocky.",
     "tags": [
@@ -3523,7 +3632,8 @@
   },
   {
     "id": "79062221839395",
-    "name": "Nod of Disapproval",
+    "name": "Negação 15",
+    "originalName": "Nod of Disapproval",
     "category": "Negação",
     "description": "Negativa com a cabeça; a descrição oficial chama o gesto de sinal universal de discordância.",
     "tags": [
@@ -3555,7 +3665,8 @@
   },
   {
     "id": "140621901208063",
-    "name": "Happy Jumps",
+    "name": "Muito feliz 5",
+    "originalName": "Happy Jumps",
     "category": "Muito feliz",
     "description": "Saltos felizes para uma notícia que merece muita comemoração.",
     "tags": [
@@ -3587,7 +3698,8 @@
   },
   {
     "id": "78801501730748",
-    "name": "Happy Kawaii Jump ",
+    "name": "Muito feliz 6",
+    "originalName": "Happy Kawaii Jump ",
     "category": "Muito feliz",
     "description": "Salto alegre com estilo kawaii para uma reação de empolgação.",
     "tags": [
@@ -3619,7 +3731,8 @@
   },
   {
     "id": "134895901279334",
-    "name": "Happy Celebration",
+    "name": "Muito feliz 7",
+    "originalName": "Happy Celebration",
     "category": "Muito feliz",
     "description": "Dança de celebração inspirada em Bob’s Burgers para um momento muito feliz.",
     "tags": [
@@ -3651,7 +3764,8 @@
   },
   {
     "id": "96558453936394",
-    "name": "Excited Jumps",
+    "name": "Muito feliz 8",
+    "originalName": "Excited Jumps",
     "category": "Muito feliz",
     "description": "Pulos de empolgação para demonstrar que você mal consegue ficar parado.",
     "tags": [
@@ -3683,7 +3797,8 @@
   },
   {
     "id": "107785096168432",
-    "name": "Excited Jumping",
+    "name": "Muito feliz 9",
+    "originalName": "Excited Jumping",
     "category": "Muito feliz",
     "description": "Saltos animados para uma reação de entusiasmo intenso.",
     "tags": [
@@ -3715,7 +3830,8 @@
   },
   {
     "id": "131727710044659",
-    "name": "Excited Tappy Jump",
+    "name": "Muito feliz 10",
+    "originalName": "Excited Tappy Jump",
     "category": "Muito feliz",
     "description": "Pulinhos de empolgação com um ritmo brincalhão.",
     "tags": [
@@ -3747,7 +3863,8 @@
   },
   {
     "id": "132828694527761",
-    "name": "🪙 Silly Yippee Jumping of Pure Excitement",
+    "name": "Muito feliz 11",
+    "originalName": "🪙 Silly Yippee Jumping of Pure Excitement",
     "category": "Muito feliz",
     "description": "Pulos divertidos de entusiasmo para uma comemoração exagerada.",
     "tags": [
@@ -3779,7 +3896,8 @@
   },
   {
     "id": "104363556314126",
-    "name": "Jump For Joy Celebration",
+    "name": "Muito feliz 12",
+    "originalName": "Jump For Joy Celebration",
     "category": "Muito feliz",
     "description": "Pular de alegria para marcar o melhor momento de uma vitória.",
     "tags": [
@@ -3811,7 +3929,8 @@
   },
   {
     "id": "90801839422125",
-    "name": "Jump of Joy",
+    "name": "Muito feliz 13",
+    "originalName": "Jump of Joy",
     "category": "Muito feliz",
     "description": "Um salto de alegria para reagir a uma surpresa muito boa.",
     "tags": [
@@ -3843,7 +3962,8 @@
   },
   {
     "id": "131266416781618",
-    "name": "Super Kawaii Happy Jump!",
+    "name": "Muito feliz 14",
+    "originalName": "Super Kawaii Happy Jump!",
     "category": "Muito feliz",
     "description": "Salto feliz com estilo kawaii para uma reação muito animada.",
     "tags": [
@@ -3875,7 +3995,8 @@
   },
   {
     "id": "97116325283343",
-    "name": "Happy Jump!",
+    "name": "Muito feliz 15",
+    "originalName": "Happy Jump!",
     "category": "Muito feliz",
     "description": "Saltos e pulos alegres para celebrar sem conseguir ficar parado.",
     "tags": [
@@ -3907,7 +4028,8 @@
   },
   {
     "id": "116912168572273",
-    "name": "Surprised Emote",
+    "name": "Surpresa 4",
+    "originalName": "Surprised Emote",
     "category": "Surpresa",
     "description": "Reação de choque descrita como rápida e dramática para revelações e acontecimentos inesperados.",
     "tags": [
@@ -3938,7 +4060,8 @@
   },
   {
     "id": "107441483310642",
-    "name": "Shook 😱",
+    "name": "Surpresa 5",
+    "originalName": "Shook 😱",
     "category": "Surpresa",
     "description": "Uma reação de abalo e espanto para quando o personagem perde a pose diante de uma surpresa.",
     "tags": [
@@ -3969,7 +4092,8 @@
   },
   {
     "id": "120277700669921",
-    "name": "Surprised!",
+    "name": "Surpresa 6",
+    "originalName": "Surprised!",
     "category": "Surpresa",
     "description": "Uma opção de surpresa para reagir a notícias inesperadas e momentos de “meu Deus!”.",
     "tags": [
@@ -4000,7 +4124,8 @@
   },
   {
     "id": "140204274131647",
-    "name": "Shocked",
+    "name": "Surpresa 7",
+    "originalName": "Shocked",
     "category": "Surpresa",
     "description": "Reação de choque para cenas em que o personagem custa a acreditar no que acabou de ver.",
     "tags": [
@@ -4031,7 +4156,8 @@
   },
   {
     "id": "98810771901073",
-    "name": "Shocked emote",
+    "name": "Surpresa 8",
+    "originalName": "Shocked emote",
     "category": "Surpresa",
     "description": "Uma alternativa de reação chocada para variar os takes de espanto. Confira o movimento na prévia.",
     "tags": [
@@ -4062,7 +4188,8 @@
   },
   {
     "id": "122690738704916",
-    "name": "Shocked [Face Expression]",
+    "name": "Surpresa 9",
+    "originalName": "Shocked [Face Expression]",
     "category": "Surpresa",
     "description": "Expressão de choque focada no rosto. Confira a prévia com a cabeça do seu avatar antes de gravar.",
     "tags": [
@@ -4093,7 +4220,8 @@
   },
   {
     "id": "119260671035673",
-    "name": "Shocked Emote",
+    "name": "Surpresa 10",
+    "originalName": "Shocked Emote",
     "category": "Surpresa",
     "description": "Emote proposto como reação de surpresa e atordoamento para entradas e revelações inesperadas.",
     "tags": [
@@ -4124,7 +4252,8 @@
   },
   {
     "id": "134307160589135",
-    "name": "Shocked Meme Emote",
+    "name": "Surpresa 11",
+    "originalName": "Shocked Meme Emote",
     "category": "Surpresa",
     "description": "Reação de choque em linguagem de meme para cenas de humor e acontecimentos absurdos.",
     "tags": [
@@ -4155,7 +4284,8 @@
   },
   {
     "id": "136684049404375",
-    "name": "Gear 5 Luffy Surprised Anime Expression",
+    "name": "Surpresa 12",
+    "originalName": "Gear 5 Luffy Surprised Anime Expression",
     "category": "Surpresa",
     "description": "Expressão surpresa inspirada no Luffy Gear 5, com referência à luta contra Kaido em One Piece.",
     "tags": [
@@ -4186,7 +4316,8 @@
   },
   {
     "id": "129593761197591",
-    "name": "[BEST] Lord have mercy",
+    "name": "Surpresa 13",
+    "originalName": "[BEST] Lord have mercy",
     "category": "Surpresa",
     "description": "Reação com a proposta de “tenha misericórdia”, adequada a um espanto exagerado em cenas cômicas.",
     "tags": [
@@ -4217,7 +4348,8 @@
   },
   {
     "id": "83705071241807",
-    "name": "Soyjak Point",
+    "name": "Surpresa 14",
+    "originalName": "Soyjak Point",
     "category": "Surpresa",
     "description": "Gesto de apontar inspirado no meme Soyjak para chamar a atenção para algo surpreendente na cena.",
     "tags": [
@@ -4248,7 +4380,8 @@
   },
   {
     "id": "71259962988868",
-    "name": "surprised shy cutesy emote",
+    "name": "Surpresa 15",
+    "originalName": "surprised shy cutesy emote",
     "category": "Surpresa",
     "description": "Pose proposta como surpresa tímida para reações delicadas e encontros inesperados.",
     "tags": [
@@ -4279,7 +4412,8 @@
   },
   {
     "id": "70407212407712",
-    "name": "sad crying timid down",
+    "name": "Muito triste 4",
+    "originalName": "sad crying timid down",
     "category": "Muito triste",
     "description": "Reação de choro tímido para um personagem abatido e retraído.",
     "tags": [
@@ -4311,7 +4445,8 @@
   },
   {
     "id": "92993758955506",
-    "name": "sad crying emote",
+    "name": "Muito triste 5",
+    "originalName": "sad crying emote",
     "category": "Muito triste",
     "description": "Choro de tristeza profunda para uma decepção ou notícia difícil na cena.",
     "tags": [
@@ -4342,7 +4477,8 @@
   },
   {
     "id": "112210068477261",
-    "name": "Weeping / Cry / Sad Emote",
+    "name": "Muito triste 6",
+    "originalName": "Weeping / Cry / Sad Emote",
     "category": "Muito triste",
     "description": "Reação de pranto para expressar uma tristeza que já não cabe em palavras.",
     "tags": [
@@ -4373,7 +4509,8 @@
   },
   {
     "id": "130445113322385",
-    "name": "Sad depressed crying sit",
+    "name": "Muito triste 7",
+    "originalName": "Sad depressed crying sit",
     "category": "Muito triste",
     "description": "Choro sentado com tema de tristeza profunda para cenas de abatimento.",
     "tags": [
@@ -4405,7 +4542,8 @@
   },
   {
     "id": "73810550543526",
-    "name": "sad crying",
+    "name": "Muito triste 8",
+    "originalName": "sad crying",
     "category": "Muito triste",
     "description": "Choro com movimento para frente e para trás, útil em uma reação mais prolongada.",
     "tags": [
@@ -4436,7 +4574,8 @@
   },
   {
     "id": "98206500742922",
-    "name": "Breaking Down / Distress / Sadness / Stressed",
+    "name": "Muito triste 9",
+    "originalName": "Breaking Down / Distress / Sadness / Stressed",
     "category": "Muito triste",
     "description": "Reação de desmoronamento emocional para momentos de aflição, tristeza ou estresse no roteiro.",
     "tags": [
@@ -4468,7 +4607,8 @@
   },
   {
     "id": "135424520994445",
-    "name": "crying",
+    "name": "Muito triste 10",
+    "originalName": "crying",
     "category": "Muito triste",
     "description": "Reação de choro para quando a cena pede uma demonstração direta de tristeza intensa.",
     "tags": [
@@ -4499,7 +4639,8 @@
   },
   {
     "id": "125446498913081",
-    "name": "Crying",
+    "name": "Muito triste 11",
+    "originalName": "Crying",
     "category": "Muito triste",
     "description": "Emote de choro para variar as reações de tristeza nas gravações.",
     "tags": [
@@ -4530,7 +4671,8 @@
   },
   {
     "id": "90425743502387",
-    "name": "Crying",
+    "name": "Muito triste 12",
+    "originalName": "Crying",
     "category": "Muito triste",
     "description": "Choro escondendo o rosto nas mãos para uma cena de mágoa ou decepção.",
     "tags": [
@@ -4562,7 +4704,8 @@
   },
   {
     "id": "73613278415262",
-    "name": "😢 Crying 😭 😭",
+    "name": "Muito triste 13",
+    "originalName": "😢 Crying 😭 😭",
     "category": "Muito triste",
     "description": "Reação de choro para um momento dramático de perda ou decepção na história.",
     "tags": [
@@ -4593,7 +4736,8 @@
   },
   {
     "id": "82649058816245",
-    "name": "Crying in a Ball 🥺",
+    "name": "Muito triste 14",
+    "originalName": "Crying in a Ball 🥺",
     "category": "Muito triste",
     "description": "Choro com o corpo recolhido em uma bola, para mostrar fragilidade em uma cena emocional.",
     "tags": [
@@ -4625,7 +4769,8 @@
   },
   {
     "id": "106604817351766",
-    "name": "Crying",
+    "name": "Muito triste 15",
+    "originalName": "Crying",
     "category": "Muito triste",
     "description": "Uma opção de choro para cenas de tristeza intensa e pedidos de consolo.",
     "tags": [
@@ -4656,7 +4801,8 @@
   },
   {
     "id": "4391208058",
-    "name": "Shuffle",
+    "name": "Dança 7",
+    "originalName": "Shuffle",
     "category": "Dança",
     "description": "Passos de shuffle para uma sequência de dança animada.",
     "tags": [
@@ -4690,7 +4836,8 @@
   },
   {
     "id": "4049646104",
-    "name": "Line Dance",
+    "name": "Dança 8",
+    "originalName": "Line Dance",
     "category": "Dança",
     "description": "Dança em linha para coordenar os movimentos da equipe.",
     "tags": [
@@ -4724,7 +4871,8 @@
   },
   {
     "id": "5915773992",
-    "name": "Break Dance",
+    "name": "Dança 9",
+    "originalName": "Break Dance",
     "category": "Dança",
     "description": "Dança de break para uma cena de apresentação com atitude.",
     "tags": [
@@ -4758,7 +4906,8 @@
   },
   {
     "id": "3934988903",
-    "name": "Fancy Feet",
+    "name": "Dança 10",
+    "originalName": "Fancy Feet",
     "category": "Dança",
     "description": "Dança que destaca o trabalho dos pés e o ritmo.",
     "tags": [
@@ -4792,7 +4941,8 @@
   },
   {
     "id": "4212499637",
-    "name": "Dorky Dance",
+    "name": "Dança 11",
+    "originalName": "Dorky Dance",
     "category": "Dança",
     "description": "Dança desajeitada e bem humorada para uma cena de comédia.",
     "tags": [
@@ -4826,7 +4976,8 @@
   },
   {
     "id": "4272484885",
-    "name": "Baby Dance",
+    "name": "Dança 12",
+    "originalName": "Baby Dance",
     "category": "Dança",
     "description": "Dança brincalhona com tema de bebê para takes de humor.",
     "tags": [
@@ -4860,7 +5011,8 @@
   },
   {
     "id": "3570535774",
-    "name": "Top Rock",
+    "name": "Dança 13",
+    "originalName": "Top Rock",
     "category": "Dança",
     "description": "Passos de top rock para uma apresentação de dança urbana.",
     "tags": [
@@ -4894,7 +5046,8 @@
   },
   {
     "id": "3576747102",
-    "name": "Around Town",
+    "name": "Dança 14",
+    "originalName": "Around Town",
     "category": "Dança",
     "description": "Dança descontraída para animar encontros e cenas em grupo.",
     "tags": [
@@ -4928,7 +5081,8 @@
   },
   {
     "id": "3716636630",
-    "name": "Monkey",
+    "name": "Dança 15",
+    "originalName": "Monkey",
     "category": "Dança",
     "description": "Dança com tema de macaco para uma coreografia divertida.",
     "tags": [
@@ -4962,7 +5116,8 @@
   },
   {
     "id": "126204099952447",
-    "name": "Relaxing Floating Lying Down Emote",
+    "name": "Descanso 2",
+    "originalName": "Relaxing Floating Lying Down Emote",
     "category": "Descanso",
     "description": "Emote anunciado como deitar e flutuar relaxando. Sugestão para pausas com um toque fantástico.",
     "tags": [
@@ -4994,7 +5149,8 @@
   },
   {
     "id": "124949822720888",
-    "name": "Sleepy Time Emote! 😴💤 (Sleeping)",
+    "name": "Descanso 3",
+    "originalName": "Sleepy Time Emote! 😴💤 (Sleeping)",
     "category": "Descanso",
     "description": "Emote de dormir, apresentado pelo criador como hora de dar boa noite.",
     "tags": [
@@ -5026,7 +5182,8 @@
   },
   {
     "id": "140579392800845",
-    "name": "Sleep - Slumped Over 😴💤",
+    "name": "Descanso 4",
+    "originalName": "Sleep - Slumped Over 😴💤",
     "category": "Descanso",
     "description": "Sono em postura inclinada, indicado no título; combina com cansaço durante uma espera.",
     "tags": [
@@ -5058,7 +5215,8 @@
   },
   {
     "id": "71545486958204",
-    "name": "☁😴 Cloud 9 Sleeping (Flying) 😴💤",
+    "name": "Descanso 5",
+    "originalName": "☁😴 Cloud 9 Sleeping (Flying) 😴💤",
     "category": "Descanso",
     "description": "O criador descreve voar e dormir nas nuvens. Opção para um descanso fantasioso.",
     "tags": [
@@ -5090,7 +5248,8 @@
   },
   {
     "id": "87048330987810",
-    "name": "Lay Side Calm Sleeping",
+    "name": "Descanso 6",
+    "originalName": "Lay Side Calm Sleeping",
     "category": "Descanso",
     "description": "Deita de lado em uma pose de sono calmo, conforme o título; pode compor cenas tranquilas.",
     "tags": [
@@ -5122,7 +5281,8 @@
   },
   {
     "id": "91299657366103",
-    "name": "Sleeping Face Down",
+    "name": "Descanso 7",
+    "originalName": "Sleeping Face Down",
     "category": "Descanso",
     "description": "Emote de dormir de bruços. O criador recomenda o pacote Woman 3.0 para o melhor resultado.",
     "tags": [
@@ -5154,7 +5314,8 @@
   },
   {
     "id": "135071909039014",
-    "name": "Relax",
+    "name": "Descanso 8",
+    "originalName": "Relax",
     "category": "Descanso",
     "description": "Opção intitulada Relax para compor um momento de pausa entre as cenas.",
     "tags": [
@@ -5186,7 +5347,8 @@
   },
   {
     "id": "124799303554236",
-    "name": "Chill Sit😌",
+    "name": "Descanso 9",
+    "originalName": "Chill Sit😌",
     "category": "Descanso",
     "description": "Pose sentada relaxada, confirmada pelo título e pela descrição do criador.",
     "tags": [
@@ -5218,7 +5380,8 @@
   },
   {
     "id": "79192067640111",
-    "name": "Chill Sit",
+    "name": "Descanso 10",
+    "originalName": "Chill Sit",
     "category": "Descanso",
     "description": "Emote anunciado como Chill Sit; sugestão para uma espera sentada e descontraída.",
     "tags": [
@@ -5250,7 +5413,8 @@
   },
   {
     "id": "115542676494125",
-    "name": "Chill Sit Emote",
+    "name": "Descanso 11",
+    "originalName": "Chill Sit Emote",
     "category": "Descanso",
     "description": "Emote de sentar relaxado anunciado no título, para intervalos e conversas da equipe.",
     "tags": [
@@ -5282,7 +5446,8 @@
   },
   {
     "id": "77334190986749",
-    "name": "✨Chill sit",
+    "name": "Descanso 12",
+    "originalName": "✨Chill sit",
     "category": "Descanso",
     "description": "Senta e bate as mãos nos joelhos, segundo a descrição oficial, para uma pausa casual.",
     "tags": [
@@ -5314,7 +5479,8 @@
   },
   {
     "id": "107330902486930",
-    "name": "Chill Sit",
+    "name": "Descanso 13",
+    "originalName": "Chill Sit",
     "category": "Descanso",
     "description": "Senta e olha ao redor, conforme o criador; opção para esperar alguém chegar à cena.",
     "tags": [
@@ -5346,7 +5512,8 @@
   },
   {
     "id": "129848542941828",
-    "name": "Meditation",
+    "name": "Descanso 14",
+    "originalName": "Meditation",
     "category": "Descanso",
     "description": "Emote de meditação apresentado como busca de paz interior, para cenas de tranquilidade.",
     "tags": [
@@ -5378,7 +5545,8 @@
   },
   {
     "id": "134169789766029",
-    "name": "Meditation",
+    "name": "Descanso 15",
+    "originalName": "Meditation",
     "category": "Descanso",
     "description": "Meditação de cabeça para baixo, conforme a descrição oficial, para uma pausa incomum.",
     "tags": [
@@ -5410,7 +5578,8 @@
   },
   {
     "id": "77599961289214",
-    "name": "Scared Cowering Shivering",
+    "name": "Medo 2",
+    "originalName": "Scared Cowering Shivering",
     "category": "Medo",
     "description": "Corpo retraído e tremor para representar um personagem assustado.",
     "tags": [
@@ -5441,7 +5610,8 @@
   },
   {
     "id": "93899507516853",
-    "name": "Scared / Fearful / Cold - Shivering / Quivering",
+    "name": "Medo 3",
+    "originalName": "Scared / Fearful / Cold - Shivering / Quivering",
     "category": "Medo",
     "description": "Tremor que pode comunicar medo ou frio, sugerido pelo criador para cenas de susto.",
     "tags": [
@@ -5472,7 +5642,8 @@
   },
   {
     "id": "73250315597804",
-    "name": "Scared Fetal",
+    "name": "Medo 4",
+    "originalName": "Scared Fetal",
     "category": "Medo",
     "description": "Posição fetal para um personagem que tenta se proteger do que está acontecendo.",
     "tags": [
@@ -5503,7 +5674,8 @@
   },
   {
     "id": "140001870255177",
-    "name": "scared idle pose",
+    "name": "Medo 5",
+    "originalName": "scared idle pose",
     "category": "Medo",
     "description": "Postura de espera assustada para manter a tensão enquanto outro personagem age.",
     "tags": [
@@ -5534,7 +5706,8 @@
   },
   {
     "id": "82414695808858",
-    "name": "Scared",
+    "name": "Medo 6",
+    "originalName": "Scared",
     "category": "Medo",
     "description": "Corpo encolhido com gesto de não, uma reação de receio descrita pelo criador.",
     "tags": [
@@ -5565,7 +5738,8 @@
   },
   {
     "id": "71592236601718",
-    "name": "Scared Sit",
+    "name": "Medo 7",
+    "originalName": "Scared Sit",
     "category": "Medo",
     "description": "Pose sentada de medo para uma pausa de tensão durante a gravação.",
     "tags": [
@@ -5596,7 +5770,8 @@
   },
   {
     "id": "136715095826984",
-    "name": "Scared Sit",
+    "name": "Medo 8",
+    "originalName": "Scared Sit",
     "category": "Medo",
     "description": "Postura sentada de susto, proposta no catálogo para situações de horror.",
     "tags": [
@@ -5627,7 +5802,8 @@
   },
   {
     "id": "97802600675728",
-    "name": "Rolling Nervous & Scared",
+    "name": "Medo 9",
+    "originalName": "Rolling Nervous & Scared",
     "category": "Medo",
     "description": "Movimento de rolar associado a nervosismo e medo, útil para exagerar uma reação.",
     "tags": [
@@ -5658,7 +5834,8 @@
   },
   {
     "id": "95202420127081",
-    "name": "Stressed / Scared Sit",
+    "name": "Medo 10",
+    "originalName": "Stressed / Scared Sit",
     "category": "Medo",
     "description": "Pose sentada que combina estresse e medo em uma reação mais contida.",
     "tags": [
@@ -5689,7 +5866,8 @@
   },
   {
     "id": "70462015956773",
-    "name": "Scared",
+    "name": "Medo 11",
+    "originalName": "Scared",
     "category": "Medo",
     "description": "Corpo recolhido numa bola, sugerido para um personagem com medo de se mexer.",
     "tags": [
@@ -5720,7 +5898,8 @@
   },
   {
     "id": "100560542426315",
-    "name": "Terrified Scared Shaking Sit / Sitting",
+    "name": "Medo 12",
+    "originalName": "Terrified Scared Shaking Sit / Sitting",
     "category": "Medo",
     "description": "Tremor sentado de terror para reagir a monstros ou uma presença assustadora.",
     "tags": [
@@ -5751,7 +5930,8 @@
   },
   {
     "id": "111637404427248",
-    "name": "Panic Insane Shivering Idle Pose",
+    "name": "Medo 13",
+    "originalName": "Panic Insane Shivering Idle Pose",
     "category": "Medo",
     "description": "Espera com tremor de pânico para sustentar o nervosismo entre as falas.",
     "tags": [
@@ -5782,7 +5962,8 @@
   },
   {
     "id": "131445958780041",
-    "name": "[ Scared Cold Nervous ] Shiver",
+    "name": "Medo 14",
+    "originalName": "[ Scared Cold Nervous ] Shiver",
     "category": "Medo",
     "description": "Tremor que o criador sugere para medo, frio ou nervosismo, conforme a cena.",
     "tags": [
@@ -5813,7 +5994,8 @@
   },
   {
     "id": "103049334923868",
-    "name": "panic rocking back and forth",
+    "name": "Medo 15",
+    "originalName": "panic rocking back and forth",
     "category": "Medo",
     "description": "Balanço para frente e para trás para transmitir pânico e insegurança.",
     "tags": [
@@ -5844,7 +6026,8 @@
   },
   {
     "id": "3994130516",
-    "name": "Bodybuilder",
+    "name": "Confiança 3",
+    "originalName": "Bodybuilder",
     "category": "Confiança",
     "description": "Pose de fisiculturista para demonstrar força e autoconfiança.",
     "tags": [
@@ -5878,7 +6061,8 @@
   },
   {
     "id": "3576745472",
-    "name": "Fashionable",
+    "name": "Confiança 4",
+    "originalName": "Fashionable",
     "category": "Confiança",
     "description": "Poses de moda para mostrar o visual com atitude diante da câmera.",
     "tags": [
@@ -5912,7 +6096,8 @@
   },
   {
     "id": "116711882754785",
-    "name": "Show That Fit",
+    "name": "Confiança 5",
+    "originalName": "Show That Fit",
     "category": "Confiança",
     "description": "Pose orgulhosa para mostrar o look e entrar em cena com confiança.",
     "tags": [
@@ -5944,7 +6129,8 @@
   },
   {
     "id": "75482297161934",
-    "name": "Confident Pose ♡",
+    "name": "Confiança 6",
+    "originalName": "Confident Pose ♡",
     "category": "Confiança",
     "description": "Pose confiante para apresentações e retratos do avatar.",
     "tags": [
@@ -5976,7 +6162,8 @@
   },
   {
     "id": "135123150497783",
-    "name": "Confident Girl Pose",
+    "name": "Confiança 7",
+    "originalName": "Confident Girl Pose",
     "category": "Confiança",
     "description": "Pose feminina confiante para mostrar atitude em cena.",
     "tags": [
@@ -6008,7 +6195,8 @@
   },
   {
     "id": "92978954233090",
-    "name": "🎀 Doll-Like Confidence Idle Pose",
+    "name": "Confiança 8",
+    "originalName": "🎀 Doll-Like Confidence Idle Pose",
     "category": "Confiança",
     "description": "Pose delicada de boneca com atitude confiante para mostrar o visual.",
     "tags": [
@@ -6040,7 +6228,8 @@
   },
   {
     "id": "105624744022482",
-    "name": "Confident Step Pose",
+    "name": "Confiança 9",
+    "originalName": "Confident Step Pose",
     "category": "Confiança",
     "description": "Pose com postura de passarela para apresentar o avatar com segurança.",
     "tags": [
@@ -6072,7 +6261,8 @@
   },
   {
     "id": "122389262342400",
-    "name": "Confident Baddie Profile Pose",
+    "name": "Confiança 10",
+    "originalName": "Confident Baddie Profile Pose",
     "category": "Confiança",
     "description": "Pose de perfil com atitude para uma apresentação segura e marcante.",
     "tags": [
@@ -6104,7 +6294,8 @@
   },
   {
     "id": "120913764038894",
-    "name": "Show Off Pose",
+    "name": "Confiança 11",
+    "originalName": "Show Off Pose",
     "category": "Confiança",
     "description": "Pose para se exibir com autoconfiança diante da câmera.",
     "tags": [
@@ -6136,7 +6327,8 @@
   },
   {
     "id": "101228262651232",
-    "name": "Sassy Model Pose",
+    "name": "Confiança 12",
+    "originalName": "Sassy Model Pose",
     "category": "Confiança",
     "description": "Pose de modelo com atitude ousada para mostrar o look.",
     "tags": [
@@ -6168,7 +6360,8 @@
   },
   {
     "id": "74973192307703",
-    "name": "Cute confident pose standing hands on side",
+    "name": "Confiança 13",
+    "originalName": "Cute confident pose standing hands on side",
     "category": "Confiança",
     "description": "Pose em pé com as mãos ao lado para uma apresentação confiante.",
     "tags": [
@@ -6200,7 +6393,8 @@
   },
   {
     "id": "84190746664272",
-    "name": "💪 Flex your Muscles",
+    "name": "Confiança 14",
+    "originalName": "💪 Flex your Muscles",
     "category": "Confiança",
     "description": "Pose de fisiculturismo para flexionar os músculos e mostrar força.",
     "tags": [
@@ -6232,7 +6426,8 @@
   },
   {
     "id": "105626567136590",
-    "name": "Tricep Flex",
+    "name": "Confiança 15",
+    "originalName": "Tricep Flex",
     "category": "Confiança",
     "description": "Flexão dos tríceps em uma pose focada para demonstrar força e confiança.",
     "tags": [
@@ -6264,7 +6459,8 @@
   },
   {
     "id": "89773150666498",
-    "name": "Happy smile",
+    "name": "Feliz 16",
+    "originalName": "Happy smile",
     "category": "Feliz",
     "description": "Sorriso para uma reação positiva e leve.",
     "tags": [
@@ -6294,7 +6490,8 @@
   },
   {
     "id": "96996059906904",
-    "name": "Laughing Hard Emote",
+    "name": "Feliz 17",
+    "originalName": "Laughing Hard Emote",
     "category": "Feliz",
     "description": "Risada intensa para uma fala engraçada.",
     "tags": [
@@ -6324,7 +6521,8 @@
   },
   {
     "id": "120377955931156",
-    "name": "Shy Smile Pose",
+    "name": "Feliz 18",
+    "originalName": "Shy Smile Pose",
     "category": "Feliz",
     "description": "Sorriso tímido para alegria contida.",
     "tags": [
@@ -6354,7 +6552,8 @@
   },
   {
     "id": "93667486418150",
-    "name": "Laughing Loudly",
+    "name": "Feliz 19",
+    "originalName": "Laughing Loudly",
     "category": "Feliz",
     "description": "Gargalhada para um momento divertido.",
     "tags": [
@@ -6384,7 +6583,8 @@
   },
   {
     "id": "97600663931647",
-    "name": "Smile [ NEW ]",
+    "name": "Feliz 20",
+    "originalName": "Smile [ NEW ]",
     "category": "Feliz",
     "description": "Sorriso para uma resposta bem-humorada.",
     "tags": [
@@ -6414,7 +6614,8 @@
   },
   {
     "id": "115590261565539",
-    "name": "Shy laugh",
+    "name": "Feliz 21",
+    "originalName": "Shy laugh",
     "category": "Feliz",
     "description": "Risada tímida para uma reação discreta.",
     "tags": [
@@ -6444,7 +6645,8 @@
   },
   {
     "id": "95381088473823",
-    "name": "cute hehe laughing doll idle pose",
+    "name": "Feliz 22",
+    "originalName": "cute hehe laughing doll idle pose",
     "category": "Feliz",
     "description": "Risadinha para um momento de humor leve.",
     "tags": [
@@ -6474,7 +6676,8 @@
   },
   {
     "id": "121893485712492",
-    "name": "Laughing",
+    "name": "Feliz 23",
+    "originalName": "Laughing",
     "category": "Feliz",
     "description": "Risada para uma fala divertida.",
     "tags": [
@@ -6504,7 +6707,8 @@
   },
   {
     "id": "119292936847205",
-    "name": "Laugh Out Loud",
+    "name": "Feliz 24",
+    "originalName": "Laugh Out Loud",
     "category": "Feliz",
     "description": "Gargalhada para uma reação de bom humor.",
     "tags": [
@@ -6534,7 +6738,8 @@
   },
   {
     "id": "112859338876030",
-    "name": "laugh a lot",
+    "name": "Feliz 25",
+    "originalName": "laugh a lot",
     "category": "Feliz",
     "description": "Risada prolongada para uma cena engraçada.",
     "tags": [
@@ -6564,7 +6769,8 @@
   },
   {
     "id": "135513377448640",
-    "name": "🎉Mii Cheering🎉",
+    "name": "Muito feliz 16",
+    "originalName": "🎉Mii Cheering🎉",
     "category": "Muito feliz",
     "description": "Comemoração para uma conquista empolgante.",
     "tags": [
@@ -6594,7 +6800,8 @@
   },
   {
     "id": "92354116736998",
-    "name": "Happy Cheering",
+    "name": "Muito feliz 17",
+    "originalName": "Happy Cheering",
     "category": "Muito feliz",
     "description": "Torcida alegre para uma vitória.",
     "tags": [
@@ -6624,7 +6831,8 @@
   },
   {
     "id": "91825914019996",
-    "name": "Jump and Cheer! Knight Studios",
+    "name": "Muito feliz 18",
+    "originalName": "Jump and Cheer! Knight Studios",
     "category": "Muito feliz",
     "description": "Pulo de comemoração para uma conquista.",
     "tags": [
@@ -6654,7 +6862,8 @@
   },
   {
     "id": "91493533146082",
-    "name": "Excited Happy Jumps",
+    "name": "Muito feliz 19",
+    "originalName": "Excited Happy Jumps",
     "category": "Muito feliz",
     "description": "Pulos de felicidade para entusiasmo.",
     "tags": [
@@ -6684,7 +6893,8 @@
   },
   {
     "id": "130154140722574",
-    "name": "really happy cheerful jumping emote",
+    "name": "Muito feliz 20",
+    "originalName": "really happy cheerful jumping emote",
     "category": "Muito feliz",
     "description": "Pulos animados para felicidade intensa.",
     "tags": [
@@ -6714,7 +6924,8 @@
   },
   {
     "id": "83362515790472",
-    "name": "Classic Celebration",
+    "name": "Muito feliz 21",
+    "originalName": "Classic Celebration",
     "category": "Muito feliz",
     "description": "Celebração clássica para um resultado positivo.",
     "tags": [
@@ -6744,7 +6955,8 @@
   },
   {
     "id": "129432639701288",
-    "name": "Silly Celebrating jump",
+    "name": "Muito feliz 22",
+    "originalName": "Silly Celebrating jump",
     "category": "Muito feliz",
     "description": "Salto de comemoração para uma surpresa feliz.",
     "tags": [
@@ -6774,7 +6986,8 @@
   },
   {
     "id": "137259285788018",
-    "name": "Excited",
+    "name": "Muito feliz 23",
+    "originalName": "Excited",
     "category": "Muito feliz",
     "description": "Empolgação para uma notícia muito boa.",
     "tags": [
@@ -6804,7 +7017,8 @@
   },
   {
     "id": "102088500224444",
-    "name": "Excited Cutie Jumps",
+    "name": "Muito feliz 24",
+    "originalName": "Excited Cutie Jumps",
     "category": "Muito feliz",
     "description": "Pulinhos de entusiasmo para uma reação animada.",
     "tags": [
@@ -6834,7 +7048,8 @@
   },
   {
     "id": "94078224121461",
-    "name": "Little excitement jumps! ♡",
+    "name": "Muito feliz 25",
+    "originalName": "Little excitement jumps! ♡",
     "category": "Muito feliz",
     "description": "Pequenos pulos de alegria para uma fala empolgada.",
     "tags": [
@@ -6864,7 +7079,8 @@
   },
   {
     "id": "85717283943447",
-    "name": "Sad Look [Face expression]",
+    "name": "Triste 16",
+    "originalName": "Sad Look [Face expression]",
     "category": "Triste",
     "description": "Olhar triste para uma fala abatida.",
     "tags": [
@@ -6894,7 +7110,8 @@
   },
   {
     "id": "86061538929135",
-    "name": "Disappointed",
+    "name": "Triste 17",
+    "originalName": "Disappointed",
     "category": "Triste",
     "description": "Decepção para uma notícia desanimadora.",
     "tags": [
@@ -6924,7 +7141,8 @@
   },
   {
     "id": "103940912369396",
-    "name": "Disappointed Emote",
+    "name": "Triste 18",
+    "originalName": "Disappointed Emote",
     "category": "Triste",
     "description": "Reação decepcionada para uma expectativa frustrada.",
     "tags": [
@@ -6954,7 +7172,8 @@
   },
   {
     "id": "127483833056125",
-    "name": "Cute Sad Disappointed Pose Emote",
+    "name": "Triste 19",
+    "originalName": "Cute Sad Disappointed Pose Emote",
     "category": "Triste",
     "description": "Pose triste de decepção para uma resposta abatida.",
     "tags": [
@@ -6984,7 +7203,8 @@
   },
   {
     "id": "107110921454185",
-    "name": "Sad Defeat 😔",
+    "name": "Triste 20",
+    "originalName": "Sad Defeat 😔",
     "category": "Triste",
     "description": "Derrota triste para uma cena de frustração.",
     "tags": [
@@ -7014,7 +7234,8 @@
   },
   {
     "id": "112442975014865",
-    "name": "Sad Emote",
+    "name": "Triste 21",
+    "originalName": "Sad Emote",
     "category": "Triste",
     "description": "Tristeza para uma fala sem ânimo.",
     "tags": [
@@ -7044,7 +7265,8 @@
   },
   {
     "id": "125080041527510",
-    "name": "Sad",
+    "name": "Triste 22",
+    "originalName": "Sad",
     "category": "Triste",
     "description": "Reação triste para um momento melancólico.",
     "tags": [
@@ -7074,7 +7296,8 @@
   },
   {
     "id": "81232510239250",
-    "name": "Sad Curled Up Pose",
+    "name": "Triste 23",
+    "originalName": "Sad Curled Up Pose",
     "category": "Triste",
     "description": "Pose encolhida para tristeza e vulnerabilidade.",
     "tags": [
@@ -7104,7 +7327,8 @@
   },
   {
     "id": "109205363572884",
-    "name": "Sad Sit - Head on Knees",
+    "name": "Triste 24",
+    "originalName": "Sad Sit - Head on Knees",
     "category": "Triste",
     "description": "Cabeça apoiada nos joelhos para abatimento.",
     "tags": [
@@ -7134,7 +7358,8 @@
   },
   {
     "id": "82440767932253",
-    "name": "Upset",
+    "name": "Triste 25",
+    "originalName": "Upset",
     "category": "Triste",
     "description": "Reação chateada para uma fala de desânimo.",
     "tags": [
@@ -7164,7 +7389,8 @@
   },
   {
     "id": "110608689838773",
-    "name": "Sobbing (Crying) ☹️🥺",
+    "name": "Muito triste 16",
+    "originalName": "Sobbing (Crying) ☹️🥺",
     "category": "Muito triste",
     "description": "Soluço de choro para tristeza intensa.",
     "tags": [
@@ -7194,7 +7420,8 @@
   },
   {
     "id": "93962991100856",
-    "name": "Boohoo Cry",
+    "name": "Muito triste 17",
+    "originalName": "Boohoo Cry",
     "category": "Muito triste",
     "description": "Choro para uma reação de tristeza profunda.",
     "tags": [
@@ -7224,7 +7451,8 @@
   },
   {
     "id": "100753722354167",
-    "name": "Hiding & Crying",
+    "name": "Muito triste 18",
+    "originalName": "Hiding & Crying",
     "category": "Muito triste",
     "description": "Esconder-se chorando para uma cena de vulnerabilidade.",
     "tags": [
@@ -7254,7 +7482,8 @@
   },
   {
     "id": "118393117990601",
-    "name": "Crying Tantrum",
+    "name": "Muito triste 19",
+    "originalName": "Crying Tantrum",
     "category": "Muito triste",
     "description": "Crise de choro para frustração intensa.",
     "tags": [
@@ -7284,7 +7513,8 @@
   },
   {
     "id": "84397545992677",
-    "name": "Crying and Sobbing 😭",
+    "name": "Muito triste 20",
+    "originalName": "Crying and Sobbing 😭",
     "category": "Muito triste",
     "description": "Choro e soluços para sofrimento intenso.",
     "tags": [
@@ -7314,7 +7544,8 @@
   },
   {
     "id": "93343028296969",
-    "name": "Crying (Sobbing)",
+    "name": "Muito triste 21",
+    "originalName": "Crying (Sobbing)",
     "category": "Muito triste",
     "description": "Choro com soluços para uma fala muito triste.",
     "tags": [
@@ -7344,7 +7575,8 @@
   },
   {
     "id": "123322853900444",
-    "name": "Sobbing",
+    "name": "Muito triste 22",
+    "originalName": "Sobbing",
     "category": "Muito triste",
     "description": "Soluçar para uma reação de dor emocional.",
     "tags": [
@@ -7374,7 +7606,8 @@
   },
   {
     "id": "72563874283215",
-    "name": "Sob 😭",
+    "name": "Muito triste 23",
+    "originalName": "Sob 😭",
     "category": "Muito triste",
     "description": "Soluço para uma cena de tristeza profunda.",
     "tags": [
@@ -7404,7 +7637,8 @@
   },
   {
     "id": "130209844364472",
-    "name": "Crying and Sobbing",
+    "name": "Muito triste 24",
+    "originalName": "Crying and Sobbing",
     "category": "Muito triste",
     "description": "Choro e soluços para um momento de desespero.",
     "tags": [
@@ -7434,7 +7668,8 @@
   },
   {
     "id": "120585082447726",
-    "name": "Crying In Hands (Sobbing)",
+    "name": "Muito triste 25",
+    "originalName": "Crying In Hands (Sobbing)",
     "category": "Muito triste",
     "description": "Chorar com o rosto nas mãos para tristeza intensa.",
     "tags": [
@@ -7464,7 +7699,8 @@
   },
   {
     "id": "97758548682195",
-    "name": "Head Nod",
+    "name": "Confirmação 16",
+    "originalName": "Head Nod",
     "category": "Confirmação",
     "description": "Aceno de cabeça para uma resposta afirmativa.",
     "tags": [
@@ -7494,7 +7730,8 @@
   },
   {
     "id": "92126149862237",
-    "name": "Nod of Approval",
+    "name": "Confirmação 17",
+    "originalName": "Nod of Approval",
     "category": "Confirmação",
     "description": "Aceno de cabeça em concordância.",
     "tags": [
@@ -7524,7 +7761,8 @@
   },
   {
     "id": "95529768904817",
-    "name": "Cartoony Nod",
+    "name": "Confirmação 18",
+    "originalName": "Cartoony Nod",
     "category": "Confirmação",
     "description": "Aceno cartunesco de cabeça para confirmar.",
     "tags": [
@@ -7554,7 +7792,8 @@
   },
   {
     "id": "119273838020006",
-    "name": "Cute head Nodding Emote",
+    "name": "Confirmação 19",
+    "originalName": "Cute head Nodding Emote",
     "category": "Confirmação",
     "description": "Aceno de cabeça para concordar com uma fala.",
     "tags": [
@@ -7584,7 +7823,8 @@
   },
   {
     "id": "92808909764332",
-    "name": "Yes.",
+    "name": "Confirmação 20",
+    "originalName": "Yes.",
     "category": "Confirmação",
     "description": "Resposta de sim para uma confirmação.",
     "tags": [
@@ -7614,7 +7854,8 @@
   },
   {
     "id": "86400996382114",
-    "name": "Yes",
+    "name": "Confirmação 21",
+    "originalName": "Yes",
     "category": "Confirmação",
     "description": "Resposta afirmativa para uma decisão.",
     "tags": [
@@ -7644,7 +7885,8 @@
   },
   {
     "id": "117017204142241",
-    "name": "Yes!",
+    "name": "Confirmação 22",
+    "originalName": "Yes!",
     "category": "Confirmação",
     "description": "Afirmação para aceitar uma proposta.",
     "tags": [
@@ -7674,7 +7916,8 @@
   },
   {
     "id": "128151709241588",
-    "name": "Aura Lean Nod 🙂‍↕️",
+    "name": "Confirmação 23",
+    "originalName": "Aura Lean Nod 🙂‍↕️",
     "category": "Confirmação",
     "description": "Aceno descontraído de cabeça para uma confirmação.",
     "tags": [
@@ -7704,7 +7947,8 @@
   },
   {
     "id": "126729884505618",
-    "name": "Relaxed Nonchalant Head Nod 🙂‍↕️ 🎩",
+    "name": "Confirmação 24",
+    "originalName": "Relaxed Nonchalant Head Nod 🙂‍↕️ 🎩",
     "category": "Confirmação",
     "description": "Aceno relaxado de cabeça para concordar.",
     "tags": [
@@ -7734,7 +7978,8 @@
   },
   {
     "id": "105491466110769",
-    "name": "cute head nodding vibing sit idle",
+    "name": "Confirmação 25",
+    "originalName": "cute head nodding vibing sit idle",
     "category": "Confirmação",
     "description": "Aceno de cabeça sentado para uma confirmação breve.",
     "tags": [
@@ -7764,7 +8009,8 @@
   },
   {
     "id": "85431767439010",
-    "name": "Disappointed Head Shake",
+    "name": "Negação 16",
+    "originalName": "Disappointed Head Shake",
     "category": "Negação",
     "description": "Balanço de cabeça em desaprovação.",
     "tags": [
@@ -7794,7 +8040,8 @@
   },
   {
     "id": "108062686385190",
-    "name": "[NO] Shaking Head [HEAD ONLY]",
+    "name": "Negação 17",
+    "originalName": "[NO] Shaking Head [HEAD ONLY]",
     "category": "Negação",
     "description": "Movimento apenas da cabeça para dizer não.",
     "tags": [
@@ -7824,7 +8071,8 @@
   },
   {
     "id": "98723628875611",
-    "name": "Dissapointed No Head Shake",
+    "name": "Negação 18",
+    "originalName": "Dissapointed No Head Shake",
     "category": "Negação",
     "description": "Negação com a cabeça e decepção.",
     "tags": [
@@ -7853,7 +8101,8 @@
   },
   {
     "id": "96775205670355",
-    "name": "Shaking one's head",
+    "name": "Negação 19",
+    "originalName": "Shaking one's head",
     "category": "Negação",
     "description": "Balanço de cabeça para discordar.",
     "tags": [
@@ -7883,7 +8132,8 @@
   },
   {
     "id": "112652023957397",
-    "name": "Fast Head Shake",
+    "name": "Negação 20",
+    "originalName": "Fast Head Shake",
     "category": "Negação",
     "description": "Balanço rápido de cabeça para recusar.",
     "tags": [
@@ -7913,7 +8163,8 @@
   },
   {
     "id": "75260497835875",
-    "name": "Crossed Arms Shake Head No",
+    "name": "Negação 21",
+    "originalName": "Crossed Arms Shake Head No",
     "category": "Negação",
     "description": "Braços cruzados e cabeça negando para discordância.",
     "tags": [
@@ -7943,7 +8194,8 @@
   },
   {
     "id": "105402674046740",
-    "name": "Shake My Head",
+    "name": "Negação 22",
+    "originalName": "Shake My Head",
     "category": "Negação",
     "description": "Balanço de cabeça para desaprovação.",
     "tags": [
@@ -7975,7 +8227,8 @@
   },
   {
     "id": "120538195527210",
-    "name": "Idle Playful Head Shaking ♥",
+    "name": "Negação 23",
+    "originalName": "Idle Playful Head Shaking ♥",
     "category": "Negação",
     "description": "Balanço de cabeça brincalhão para uma recusa leve.",
     "tags": [
@@ -8005,7 +8258,8 @@
   },
   {
     "id": "106103380424459",
-    "name": "No Nodding",
+    "name": "Negação 24",
+    "originalName": "No Nodding",
     "category": "Negação",
     "description": "Movimento de cabeça para sinalizar não.",
     "tags": [
@@ -8035,7 +8289,8 @@
   },
   {
     "id": "132930406353963",
-    "name": "Сrazy Head Shake",
+    "name": "Negação 25",
+    "originalName": "Сrazy Head Shake",
     "category": "Negação",
     "description": "Balanço intenso de cabeça para rejeitar uma ideia.",
     "tags": [
@@ -8065,7 +8320,8 @@
   },
   {
     "id": "126852945647496",
-    "name": "Cute Angry Anime Pose (Dynamic Head)",
+    "name": "Raiva 16",
+    "originalName": "Cute Angry Anime Pose (Dynamic Head)",
     "category": "Raiva",
     "description": "Pose irritada com indicação de cabeça dinâmica no catálogo.",
     "tags": [
@@ -8095,7 +8351,8 @@
   },
   {
     "id": "83285992830248",
-    "name": "Angry Cross Arms Idle",
+    "name": "Raiva 17",
+    "originalName": "Angry Cross Arms Idle",
     "category": "Raiva",
     "description": "Braços cruzados para uma reação contrariada.",
     "tags": [
@@ -8125,7 +8382,8 @@
   },
   {
     "id": "136188611265380",
-    "name": "Angry Cute Tsundere 😡",
+    "name": "Raiva 18",
+    "originalName": "Angry Cute Tsundere 😡",
     "category": "Raiva",
     "description": "Irritação para uma fala de impaciência.",
     "tags": [
@@ -8154,7 +8412,8 @@
   },
   {
     "id": "104720248573495",
-    "name": "😡 Cute Angry Tsundere Idle [LOOP] 😡",
+    "name": "Raiva 19",
+    "originalName": "😡 Cute Angry Tsundere Idle [LOOP] 😡",
     "category": "Raiva",
     "description": "Pose irritada para uma resposta brava.",
     "tags": [
@@ -8184,7 +8443,8 @@
   },
   {
     "id": "111450000126126",
-    "name": "Cute Angry Tsundere Hmph!",
+    "name": "Raiva 20",
+    "originalName": "Cute Angry Tsundere Hmph!",
     "category": "Raiva",
     "description": "Reação de contrariedade para uma fala irritada.",
     "tags": [
@@ -8214,7 +8474,8 @@
   },
   {
     "id": "129363932971126",
-    "name": "Cute Angry Pout Idle",
+    "name": "Raiva 21",
+    "originalName": "Cute Angry Pout Idle",
     "category": "Raiva",
     "description": "Bico irritado para uma reação de desagrado.",
     "tags": [
@@ -8244,7 +8505,8 @@
   },
   {
     "id": "124873399037541",
-    "name": "♡︎ : anime angry hmph",
+    "name": "Raiva 22",
+    "originalName": "♡︎ : anime angry hmph",
     "category": "Raiva",
     "description": "Reação irritada para uma fala de protesto.",
     "tags": [
@@ -8274,7 +8536,8 @@
   },
   {
     "id": "140641208735697",
-    "name": "Cute Shy Angry Look",
+    "name": "Raiva 23",
+    "originalName": "Cute Shy Angry Look",
     "category": "Raiva",
     "description": "Olhar irritado para uma reação contida.",
     "tags": [
@@ -8304,7 +8567,8 @@
   },
   {
     "id": "95352206745737",
-    "name": "Cute Frustrated Anime Rage",
+    "name": "Raiva 24",
+    "originalName": "Cute Frustrated Anime Rage",
     "category": "Raiva",
     "description": "Frustração intensa para uma cena de raiva.",
     "tags": [
@@ -8334,7 +8598,8 @@
   },
   {
     "id": "74718604621413",
-    "name": "Cute Angry Idle 😡",
+    "name": "Raiva 25",
+    "originalName": "Cute Angry Idle 😡",
     "category": "Raiva",
     "description": "Pose de irritação para uma fala zangada.",
     "tags": [
@@ -8364,7 +8629,8 @@
   },
   {
     "id": "124594509997508",
-    "name": "Shocked",
+    "name": "Surpresa 16",
+    "originalName": "Shocked",
     "category": "Surpresa",
     "description": "Choque para uma notícia inesperada.",
     "tags": [
@@ -8394,7 +8660,8 @@
   },
   {
     "id": "106030934291282",
-    "name": "Shock Gasp",
+    "name": "Surpresa 17",
+    "originalName": "Shock Gasp",
     "category": "Surpresa",
     "description": "Espanto para uma revelação repentina.",
     "tags": [
@@ -8424,7 +8691,8 @@
   },
   {
     "id": "83400377790314",
-    "name": "In Shock",
+    "name": "Surpresa 18",
+    "originalName": "In Shock",
     "category": "Surpresa",
     "description": "Reação de choque para uma cena inesperada.",
     "tags": [
@@ -8454,7 +8722,8 @@
   },
   {
     "id": "75731329695536",
-    "name": ". ‿ ♡ adorable shocked profile pose",
+    "name": "Surpresa 19",
+    "originalName": ". ‿ ♡ adorable shocked profile pose",
     "category": "Surpresa",
     "description": "Pose espantada para uma reação de surpresa.",
     "tags": [
@@ -8484,7 +8753,8 @@
   },
   {
     "id": "126551042836664",
-    "name": "Shocked animation",
+    "name": "Surpresa 20",
+    "originalName": "Shocked animation",
     "category": "Surpresa",
     "description": "Reação assustada para um acontecimento inesperado.",
     "tags": [
@@ -8513,7 +8783,8 @@
   },
   {
     "id": "88840543496799",
-    "name": "⚡ SHOCKED ⚡",
+    "name": "Surpresa 21",
+    "originalName": "⚡ SHOCKED ⚡",
     "category": "Surpresa",
     "description": "Choque para uma fala de espanto.",
     "tags": [
@@ -8543,7 +8814,8 @@
   },
   {
     "id": "126846437320712",
-    "name": "♡ ꒰ Cute Shocked Reaching Out Pose",
+    "name": "Surpresa 22",
+    "originalName": "♡ ꒰ Cute Shocked Reaching Out Pose",
     "category": "Surpresa",
     "description": "Pose de choque com os braços estendidos.",
     "tags": [
@@ -8573,7 +8845,8 @@
   },
   {
     "id": "104281058203639",
-    "name": "cute shocked gasping idle pose",
+    "name": "Surpresa 23",
+    "originalName": "cute shocked gasping idle pose",
     "category": "Surpresa",
     "description": "Pose de espanto para uma reação de surpresa.",
     "tags": [
@@ -8603,7 +8876,8 @@
   },
   {
     "id": "105055059220681",
-    "name": "Cute Shocked Kawaii Profile Idle Pose",
+    "name": "Surpresa 24",
+    "originalName": "Cute Shocked Kawaii Profile Idle Pose",
     "category": "Surpresa",
     "description": "Pose surpresa para uma notícia inesperada.",
     "tags": [
@@ -8632,7 +8906,8 @@
   },
   {
     "id": "107438280530673",
-    "name": "cutesy shocked idle pose",
+    "name": "Surpresa 25",
+    "originalName": "cutesy shocked idle pose",
     "category": "Surpresa",
     "description": "Pose de choque para uma fala espantada.",
     "tags": [
@@ -8662,7 +8937,8 @@
   },
   {
     "id": "135974351161463",
-    "name": "X-Step Shuffle Dance",
+    "name": "Dança 16",
+    "originalName": "X-Step Shuffle Dance",
     "category": "Dança",
     "description": "Dança X-Step Shuffle para uma cena com ritmo.",
     "tags": [
@@ -8692,7 +8968,8 @@
   },
   {
     "id": "97472187853216",
-    "name": "Cupid Shuffle",
+    "name": "Dança 17",
+    "originalName": "Cupid Shuffle",
     "category": "Dança",
     "description": "Cupid Shuffle para uma sequência de dança.",
     "tags": [
@@ -8722,7 +8999,8 @@
   },
   {
     "id": "103812361950641",
-    "name": "(NEW) Electro Shuffle",
+    "name": "Dança 18",
+    "originalName": "(NEW) Electro Shuffle",
     "category": "Dança",
     "description": "Electro Shuffle para uma cena animada.",
     "tags": [
@@ -8752,7 +9030,8 @@
   },
   {
     "id": "105907190407213",
-    "name": "Jumpstyle Shuffle",
+    "name": "Dança 19",
+    "originalName": "Jumpstyle Shuffle",
     "category": "Dança",
     "description": "Jumpstyle Shuffle para uma cena dançante.",
     "tags": [
@@ -8782,7 +9061,8 @@
   },
   {
     "id": "123152773137199",
-    "name": "Street Shuffle Dance",
+    "name": "Dança 20",
+    "originalName": "Street Shuffle Dance",
     "category": "Dança",
     "description": "Street Shuffle para uma sequência de dança.",
     "tags": [
@@ -8812,7 +9092,8 @@
   },
   {
     "id": "137450146966726",
-    "name": "Top Rock Groove Setalcix",
+    "name": "Dança 21",
+    "originalName": "Top Rock Groove Setalcix",
     "category": "Dança",
     "description": "Top Rock Groove para uma cena de dança.",
     "tags": [
@@ -8842,7 +9123,8 @@
   },
   {
     "id": "113242187372064",
-    "name": "Wavy Groove Dance",
+    "name": "Dança 22",
+    "originalName": "Wavy Groove Dance",
     "category": "Dança",
     "description": "Wavy Groove para uma cena com balanço.",
     "tags": [
@@ -8872,7 +9154,8 @@
   },
   {
     "id": "133462388819570",
-    "name": "Smooth Bounce Groove - Emote",
+    "name": "Dança 23",
+    "originalName": "Smooth Bounce Groove - Emote",
     "category": "Dança",
     "description": "Smooth Bounce Groove para uma sequência de dança.",
     "tags": [
@@ -8902,7 +9185,8 @@
   },
   {
     "id": "122430083397424",
-    "name": "Let's Groove Tonight (In Tempo)",
+    "name": "Dança 24",
+    "originalName": "Let's Groove Tonight (In Tempo)",
     "category": "Dança",
     "description": "Let’s Groove Tonight para uma cena de dança.",
     "tags": [
@@ -8932,7 +9216,8 @@
   },
   {
     "id": "138490641984857",
-    "name": "Head in the Groove",
+    "name": "Dança 25",
+    "originalName": "Head in the Groove",
     "category": "Dança",
     "description": "Head in the Groove para uma cena com ritmo.",
     "tags": [
@@ -8961,7 +9246,8 @@
   },
   {
     "id": "83950091677456",
-    "name": "cute greetings wave",
+    "name": "Cumprimentos 16",
+    "originalName": "cute greetings wave",
     "category": "Cumprimentos",
     "description": "Aceno de boas-vindas para cumprimentar.",
     "tags": [
@@ -8991,7 +9277,8 @@
   },
   {
     "id": "111972708539890",
-    "name": "Elegant Casual Greeting",
+    "name": "Cumprimentos 17",
+    "originalName": "Elegant Casual Greeting",
     "category": "Cumprimentos",
     "description": "Cumprimento casual para uma chegada.",
     "tags": [
@@ -9021,7 +9308,8 @@
   },
   {
     "id": "71555837867329",
-    "name": "NPC Greeting",
+    "name": "Cumprimentos 18",
+    "originalName": "NPC Greeting",
     "category": "Cumprimentos",
     "description": "Saudação para iniciar uma conversa.",
     "tags": [
@@ -9051,7 +9339,8 @@
   },
   {
     "id": "135030421704027",
-    "name": "Cool & Cute Greeting",
+    "name": "Cumprimentos 19",
+    "originalName": "Cool & Cute Greeting",
     "category": "Cumprimentos",
     "description": "Cumprimento descontraído para uma apresentação.",
     "tags": [
@@ -9081,7 +9370,8 @@
   },
   {
     "id": "124957385562970",
-    "name": "Cute Greeting",
+    "name": "Cumprimentos 20",
+    "originalName": "Cute Greeting",
     "category": "Cumprimentos",
     "description": "Saudação amigável para receber alguém.",
     "tags": [
@@ -9111,7 +9401,8 @@
   },
   {
     "id": "80587731934424",
-    "name": "Cute Cheerful energetic Bouncy Greeting hello wave",
+    "name": "Cumprimentos 21",
+    "originalName": "Cute Cheerful energetic Bouncy Greeting hello wave",
     "category": "Cumprimentos",
     "description": "Aceno animado para uma chegada alegre.",
     "tags": [
@@ -9141,7 +9432,8 @@
   },
   {
     "id": "71499293856228",
-    "name": "Japanese Greeting! (Konnichiwa / こんにちは)",
+    "name": "Cumprimentos 22",
+    "originalName": "Japanese Greeting! (Konnichiwa / こんにちは)",
     "category": "Cumprimentos",
     "description": "Saudação japonesa para uma apresentação respeitosa.",
     "tags": [
@@ -9171,7 +9463,8 @@
   },
   {
     "id": "88738094720907",
-    "name": "Japanese greeting bow",
+    "name": "Cumprimentos 23",
+    "originalName": "Japanese greeting bow",
     "category": "Cumprimentos",
     "description": "Reverência de cumprimento para receber alguém.",
     "tags": [
@@ -9201,7 +9494,8 @@
   },
   {
     "id": "96698229822733",
-    "name": "Welcoming Salute",
+    "name": "Cumprimentos 24",
+    "originalName": "Welcoming Salute",
     "category": "Cumprimentos",
     "description": "Saudação de boas-vindas para uma chegada.",
     "tags": [
@@ -9231,7 +9525,8 @@
   },
   {
     "id": "122407471960652",
-    "name": "✨ Wave / Salute! ✨",
+    "name": "Cumprimentos 25",
+    "originalName": "✨ Wave / Salute! ✨",
     "category": "Cumprimentos",
     "description": "Aceno de saudação para uma resposta de olá.",
     "tags": [
@@ -9261,7 +9556,8 @@
   },
   {
     "id": "84099361360446",
-    "name": "Sleepy Dozing Off - AFK Sleep Emote",
+    "name": "Descanso 16",
+    "originalName": "Sleepy Dozing Off - AFK Sleep Emote",
     "category": "Descanso",
     "description": "Cochilo para uma pausa sonolenta.",
     "tags": [
@@ -9291,7 +9587,8 @@
   },
   {
     "id": "140070150861376",
-    "name": "Sleeping",
+    "name": "Descanso 17",
+    "originalName": "Sleeping",
     "category": "Descanso",
     "description": "Sono para uma cena de descanso.",
     "tags": [
@@ -9321,7 +9618,8 @@
   },
   {
     "id": "128846867757427",
-    "name": "Casually Resting",
+    "name": "Descanso 18",
+    "originalName": "Casually Resting",
     "category": "Descanso",
     "description": "Repouso casual para uma pausa tranquila.",
     "tags": [
@@ -9351,7 +9649,8 @@
   },
   {
     "id": "91055083511272",
-    "name": "Relaxed Rest",
+    "name": "Descanso 19",
+    "originalName": "Relaxed Rest",
     "category": "Descanso",
     "description": "Descanso relaxado para uma cena de calma.",
     "tags": [
@@ -9381,7 +9680,8 @@
   },
   {
     "id": "92521799811738",
-    "name": "Sitting Rest",
+    "name": "Descanso 20",
+    "originalName": "Sitting Rest",
     "category": "Descanso",
     "description": "Descanso sentado para uma pausa.",
     "tags": [
@@ -9411,7 +9711,8 @@
   },
   {
     "id": "77304986121187",
-    "name": "Comfortably Resting",
+    "name": "Descanso 21",
+    "originalName": "Comfortably Resting",
     "category": "Descanso",
     "description": "Repouso confortável para uma pausa tranquila.",
     "tags": [
@@ -9441,7 +9742,8 @@
   },
   {
     "id": "82204146992802",
-    "name": "Resting On Side",
+    "name": "Descanso 22",
+    "originalName": "Resting On Side",
     "category": "Descanso",
     "description": "Descanso de lado para um momento de repouso.",
     "tags": [
@@ -9470,7 +9772,8 @@
   },
   {
     "id": "93903979507056",
-    "name": "Relaxed Sit",
+    "name": "Descanso 23",
+    "originalName": "Relaxed Sit",
     "category": "Descanso",
     "description": "Sentar relaxado para uma cena de descanso.",
     "tags": [
@@ -9500,7 +9803,8 @@
   },
   {
     "id": "112523725797453",
-    "name": "Peaceful Relaxed Sit",
+    "name": "Descanso 24",
+    "originalName": "Peaceful Relaxed Sit",
     "category": "Descanso",
     "description": "Sentar em paz para uma pausa serena.",
     "tags": [
@@ -9530,7 +9834,8 @@
   },
   {
     "id": "77738189540919",
-    "name": "Casual Slouch Resting Sit",
+    "name": "Descanso 25",
+    "originalName": "Casual Slouch Resting Sit",
     "category": "Descanso",
     "description": "Sentar descontraído para uma pausa de descanso.",
     "tags": [
@@ -9560,7 +9865,8 @@
   },
   {
     "id": "128231680476086",
-    "name": "cower",
+    "name": "Medo 16",
+    "originalName": "cower",
     "category": "Medo",
     "description": "Encolher-se para uma reação de medo.",
     "tags": [
@@ -9590,7 +9896,8 @@
   },
   {
     "id": "79821565840911",
-    "name": "[R6 Converter] Cower / Scared",
+    "name": "Medo 17",
+    "originalName": "[R6 Converter] Cower / Scared",
     "category": "Medo",
     "description": "Pose de medo em versão R6 indicada no catálogo.",
     "tags": [
@@ -9620,7 +9927,8 @@
   },
   {
     "id": "118686056577431",
-    "name": "Nervous Shaking",
+    "name": "Medo 18",
+    "originalName": "Nervous Shaking",
     "category": "Medo",
     "description": "Tremor de nervosismo para uma cena de tensão.",
     "tags": [
@@ -9650,7 +9958,8 @@
   },
   {
     "id": "73162856732839",
-    "name": "Nervous Shake",
+    "name": "Medo 19",
+    "originalName": "Nervous Shake",
     "category": "Medo",
     "description": "Tremor nervoso para uma reação insegura.",
     "tags": [
@@ -9680,7 +9989,8 @@
   },
   {
     "id": "83242380418844",
-    "name": "Nervous Look Around - Shy AFK Emote",
+    "name": "Medo 20",
+    "originalName": "Nervous Look Around - Shy AFK Emote",
     "category": "Medo",
     "description": "Olhar ao redor com nervosismo para tensão.",
     "tags": [
@@ -9710,7 +10020,8 @@
   },
   {
     "id": "109256793575307",
-    "name": "nervous arm rub pose",
+    "name": "Medo 21",
+    "originalName": "nervous arm rub pose",
     "category": "Medo",
     "description": "Esfregar o braço com nervosismo para insegurança.",
     "tags": [
@@ -9740,7 +10051,8 @@
   },
   {
     "id": "118010965657875",
-    "name": "♡: Worried Shy Nervous Cutesy Anime Pose Idle :♡",
+    "name": "Medo 22",
+    "originalName": "♡: Worried Shy Nervous Cutesy Anime Pose Idle :♡",
     "category": "Medo",
     "description": "Pose preocupada para uma fala apreensiva.",
     "tags": [
@@ -9770,7 +10082,8 @@
   },
   {
     "id": "73409522372867",
-    "name": "nervous",
+    "name": "Medo 23",
+    "originalName": "nervous",
     "category": "Medo",
     "description": "Nervosismo para uma reação de apreensão.",
     "tags": [
@@ -9800,7 +10113,8 @@
   },
   {
     "id": "94183342819334",
-    "name": "nervous little stance",
+    "name": "Medo 24",
+    "originalName": "nervous little stance",
     "category": "Medo",
     "description": "Postura nervosa para uma fala insegura.",
     "tags": [
@@ -9830,7 +10144,8 @@
   },
   {
     "id": "79077664895558",
-    "name": "♡ Nervous Idle Pose ♡",
+    "name": "Medo 25",
+    "originalName": "♡ Nervous Idle Pose ♡",
     "category": "Medo",
     "description": "Pose nervosa para uma reação de medo contido.",
     "tags": [
@@ -9860,7 +10175,8 @@
   },
   {
     "id": "132266682502123",
-    "name": "Confident",
+    "name": "Confiança 16",
+    "originalName": "Confident",
     "category": "Confiança",
     "description": "Confiança para uma fala decidida.",
     "tags": [
@@ -9890,7 +10206,8 @@
   },
   {
     "id": "84534639528501",
-    "name": "✅ Confidence Emote",
+    "name": "Confiança 17",
+    "originalName": "✅ Confidence Emote",
     "category": "Confiança",
     "description": "Postura de confiança para uma resposta segura.",
     "tags": [
@@ -9920,7 +10237,8 @@
   },
   {
     "id": "85537320109829",
-    "name": "Confidence Hands on hips Idle",
+    "name": "Confiança 18",
+    "originalName": "Confidence Hands on hips Idle",
     "category": "Confiança",
     "description": "Mãos na cintura para uma postura confiante.",
     "tags": [
@@ -9950,7 +10268,8 @@
   },
   {
     "id": "90954524821152",
-    "name": "Confidence",
+    "name": "Confiança 19",
+    "originalName": "Confidence",
     "category": "Confiança",
     "description": "Confiança para uma cena de determinação.",
     "tags": [
@@ -9980,7 +10299,8 @@
   },
   {
     "id": "126097140079340",
-    "name": "Poise Confidence Idle",
+    "name": "Confiança 20",
+    "originalName": "Poise Confidence Idle",
     "category": "Confiança",
     "description": "Postura firme para uma fala segura.",
     "tags": [
@@ -10010,7 +10330,8 @@
   },
   {
     "id": "114862740347486",
-    "name": "Rihanna's Confident Crossed arms Profile Pose",
+    "name": "Confiança 21",
+    "originalName": "Rihanna's Confident Crossed arms Profile Pose",
     "category": "Confiança",
     "description": "Braços cruzados para uma postura de autoconfiança.",
     "tags": [
@@ -10040,7 +10361,8 @@
   },
   {
     "id": "133300689430739",
-    "name": "R6 Idle Pose | Proud Showoff",
+    "name": "Confiança 22",
+    "originalName": "R6 Idle Pose | Proud Showoff",
     "category": "Confiança",
     "description": "Pose orgulhosa em versão R6 indicada no catálogo.",
     "tags": [
@@ -10070,7 +10392,8 @@
   },
   {
     "id": "104612775997327",
-    "name": "Show Off Confident Dance",
+    "name": "Confiança 23",
+    "originalName": "Show Off Confident Dance",
     "category": "Confiança",
     "description": "Dança de exibição para uma cena de autoconfiança.",
     "tags": [
@@ -10100,7 +10423,8 @@
   },
   {
     "id": "139950728717721",
-    "name": "Arnold Flex",
+    "name": "Confiança 24",
+    "originalName": "Arnold Flex",
     "category": "Confiança",
     "description": "Flexão de músculos para uma postura de confiança.",
     "tags": [
@@ -10130,7 +10454,8 @@
   },
   {
     "id": "74248485441791",
-    "name": "Flex Your Muscles 💪",
+    "name": "Confiança 25",
+    "originalName": "Flex Your Muscles 💪",
     "category": "Confiança",
     "description": "Exibir os músculos para uma cena de autoconfiança.",
     "tags": [
