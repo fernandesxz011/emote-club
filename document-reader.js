@@ -224,7 +224,7 @@ export async function readDocxFile(file) {
   return readableText(lines.join('\n\n'));
 }
 
-const INVALID_TABLE = 'Não foi possível identificar com segurança as colunas C e D da tabela no Word (fala e descrição da cena). Use uma tabela com pelo menos quatro colunas, com os títulos “Fala” e “Descrição da cena” na primeira linha, sem mesclar essas colunas com outras.';
+const INVALID_TABLE = 'Não foi possível identificar com segurança as colunas C e D da tabela no Word (fala e descrição da cena). Use uma tabela com pelo menos quatro colunas, sem mesclar essas colunas com outras.';
 const DELETED_CONTENT = new Set(['del', 'moveFrom']);
 const NON_SCRIPT_CONTENT = new Set(['drawing', 'pict', 'object', 'txbxContent', 'instrText', 'delText', 'sdtPr', 'customXmlPr']);
 
@@ -305,14 +305,11 @@ function cellText(cell, namespace) {
 }
 
 const headerKey = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
-const isDescriptionHeader = value => /^(?:d|descri[cç]ao(?: da| do)? (?:cena|take)|scene description)$/.test(headerKey(value));
-const DESCRIPTION_HEADER = /^(?:descricao(?: d[ao])?(?: cena| take)?|scene description)$/;
-const CONTEXT_HEADER = /^falas?(?:\s*\[?(?:br|pt-br)\]?|\s+em\s+portugues)?$/;
-const isDescriptionColumnHeader = value => DESCRIPTION_HEADER.test(headerKey(value));
-const isContextColumnHeader = value => CONTEXT_HEADER.test(headerKey(value));
-const DEFAULT_COLUMNS = Object.freeze({description: 3, context: 2});
-const columnLetter = index => {let value = index + 1, letters = '';while (value > 0) {letters = String.fromCharCode(65 + (value - 1) % 26) + letters;value = Math.floor((value - 1) / 26);}return letters;};
-const columnLetters = columns => ({description: columnLetter(columns.description), context: columns.context == null ? null : columnLetter(columns.context)});
+const isDescriptionHeader = value => /^(?:d|descricao(?: d[ao])?(?: cena| take)?|scene description)$/.test(headerKey(value));
+const isSpeechHeader = value => /^falas?(?:\s*\[?(?:br|pt-br)\]?|\s+em\s+portugues)?$/.test(headerKey(value));
+// Scripts always keep the face in column D and the speech in column C; titles never move them.
+const FACE_COLUMN = 3;
+const SPEECH_COLUMN = 2;
 
 function scriptCollector() {
   const blocks = [];
@@ -346,8 +343,8 @@ function scriptCollector() {
       markers.push({offset: length, arc: arc.id});
       return true;
     },
-    finish(layout, {format = 'docx', columns = collector.columns, emptyMessage} = {}) {
-      if (!blocks.length) throw new Error(emptyMessage || (layout === 'table' ? 'Não encontrei descrições legíveis na coluna de descrição da cena (D) da tabela do Word.' : 'O documento não contém texto legível.'));
+    finish(layout, {format = 'docx'} = {}) {
+      if (!blocks.length) throw new Error(layout === 'table' ? 'Não encontrei descrições legíveis na coluna de descrição da cena (D) da tabela do Word.' : 'O documento não contém texto legível.');
       const contextRows = [];
       let contextLength = 0;
       for (const block of blocks) {
@@ -367,32 +364,10 @@ function scriptCollector() {
       if (active) arcSections.push({start, end: length, arc: active});
       const sourceRows = blocks.filter(block => block.row !== undefined).map(block => ({start: block.start, end: block.end, row: block.row, ...(block.sheet ? {sheet: block.sheet} : {})}));
       return {text: blocks.map(block => block.text).join('\n\n'), contextRows, arcSections, format, layout,
-        ...(sourceRows.length ? {sourceRows} : {}), ...(columns ? {columnLetters: columnLetters(columns)} : {})};
+        ...(sourceRows.length ? {sourceRows} : {}), ...(layout === 'table' ? {columnLetters: {description: 'D', context: 'C'}} : {})};
     },
   };
   return collector;
-}
-
-/** Find the columns by their header text so an inserted or moved column does not silently change what is read. */
-function detectTableColumns(rows, namespace, columnCount) {
-  for (const row of rows.slice(0, 100)) {
-    try {
-      const rowProperties = property(row, namespace, 'trPr');
-      if (property(rowProperties, namespace, 'del')) continue;
-      let column = numericProperty(rowProperties, namespace, 'gridBefore', 0, columnCount);
-      const cells = [];
-      for (const node of tableParts(row, namespace, 'tc')) {
-        const span = numericProperty(property(node, namespace, 'tcPr'), namespace, 'gridSpan', 1, columnCount, 1);
-        cells.push({start: column, span, node});
-        column += span;
-      }
-      const description = cells.find(cell => cell.span === 1 && isDescriptionColumnHeader(cellText(cell.node, namespace)));
-      if (!description) continue;
-      const context = cells.find(cell => cell.span === 1 && cell.start < description.start && isContextColumnHeader(cellText(cell.node, namespace)));
-      return {description: description.start, context: context ? context.start : description.start > 0 ? description.start - 1 : null};
-    } catch { /* A malformed row is reported by the main pass below. */ }
-  }
-  return null;
 }
 
 function collectScriptTable(table, namespace, output) {
@@ -405,9 +380,6 @@ function collectScriptTable(table, namespace, output) {
   let merges = new Map();
   const rows = tableParts(table, namespace, 'tr');
   if (rows.length > 20000) throw new Error('A tabela contém linhas demais. Divida o roteiro.');
-  const columns = detectTableColumns(rows, namespace, columnCount) || output.columns || DEFAULT_COLUMNS;
-  if (columns.description >= columnCount) throw new Error(INVALID_TABLE);
-  output.columns = columns;
   for (const row of rows) {
     const rowProperties = property(row, namespace, 'trPr');
     if (property(rowProperties, namespace, 'del')) continue;
@@ -448,7 +420,7 @@ function collectScriptTable(table, namespace, output) {
       continue;
     }
     const selected = index => cells.find(cell => cell.start <= index && index < cell.start + cell.span);
-    const c = columns.context == null ? undefined : selected(columns.context), d = selected(columns.description);
+    const c = selected(SPEECH_COLUMN), d = selected(FACE_COLUMN);
     if (!d) continue;
     if (d.span !== 1 || c && c.span !== 1) throw new Error(INVALID_TABLE);
     const description = d.owner.text();
@@ -495,7 +467,6 @@ const RELATIONSHIP_NAMESPACES = ['http://schemas.openxmlformats.org/officeDocume
 const MAX_SHEETS = 30;
 const MAX_SHEET_ROWS = 20000;
 const MAX_SHEET_CELLS = 400000;
-const HEADER_SCAN_ROWS = 100;
 
 function xmlRoot(xml, expected, label) {
   if (typeof DOMParser !== 'function') throw new Error('Este navegador não oferece suporte à leitura de .xlsx. Atualize-o e tente novamente.');
@@ -572,26 +543,13 @@ function sheetRows(root, strings) {
   return rows;
 }
 
-function sheetColumns(rows) {
-  for (const row of rows.slice(0, HEADER_SCAN_ROWS)) {
-    for (const [column, text] of row.cells) {
-      if (!isDescriptionColumnHeader(text)) continue;
-      const context = [...row.cells].find(([other, value]) => other < column && isContextColumnHeader(value));
-      return {description: column, context: context ? context[0] : column > 0 ? column - 1 : null, headerRow: row.number};
-    }
-  }
-  return null;
-}
-
-function collectSheet(rows, columns, output, sheet, multiple) {
-  const column = columns.description;
+function collectSheet(rows, output, sheet, multiple) {
   for (const row of rows) {
-    if (row.number === columns.headerRow) continue;
-    const description = row.cells.get(column) || '';
+    const description = row.cells.get(FACE_COLUMN) || '';
     if (!description) {
       // A merged title row such as “ARCO 2 - Chegada” has exactly one filled cell outside the speech column.
       const filled = [...row.cells].filter(([, text]) => text);
-      if (filled.length === 1 && filled[0][0] !== columns.context) for (const line of filled[0][1].split('\n')) output.arc(line);
+      if (filled.length === 1 && filled[0][0] !== SPEECH_COLUMN) for (const line of filled[0][1].split('\n')) output.arc(line);
       continue;
     }
     if (isDescriptionHeader(description)) continue;
@@ -600,12 +558,12 @@ function collectSheet(rows, columns, output, sheet, multiple) {
       block.row = row.number;
       if (multiple) block.sheet = sheet;
     }
-    const speech = columns.context == null ? '' : row.cells.get(columns.context) || '';
-    if (speech && !isDescriptionHeader(speech) && !isContextColumnHeader(speech)) for (const block of blocks) block.contexts.set(row, speech);
+    const speech = row.cells.get(SPEECH_COLUMN) || '';
+    if (speech && !isSpeechHeader(speech)) for (const block of blocks) block.contexts.set(row, speech);
   }
 }
 
-/** Read a Google Sheets/Excel export: the description column is found by its header and C is kept as context. */
+/** Read a Google Sheets/Excel export: faces come from column D and C is kept as context. */
 export async function readXlsxScript(file) {
   selectedFile(file, 'xlsx');
   const buffer = await file.arrayBuffer();
@@ -631,15 +589,14 @@ export async function readXlsxScript(file) {
     if (!target || /\.\./.test(target)) throw new Error(`Não encontrei os dados da aba “${name}” neste .xlsx.`);
     const root = xmlRoot(await zipEntryXml(buffer, target, {...options, missing: `Não encontrei os dados da aba “${name}” neste .xlsx.`}), 'worksheet', `a aba “${name}”`);
     const rows = sheetRows(root, strings);
-    parsed.push({name, rows, columns: sheetColumns(rows)});
+    parsed.push({name, rows});
   }
-  // Tabs without a recognizable header (summaries, notes) are skipped; a sheet without headers falls back to D with C as speech.
-  let selected = parsed.filter(sheet => sheet.columns);
-  if (!selected.length) selected = [{...parsed[0], columns: {...DEFAULT_COLUMNS, headerRow: null}}];
+  // Tabs without a ROSTO line in column D (summaries, notes) are not part of the script.
+  const selected = parsed.filter(sheet => sheet.rows.some(row => /^\s*ROSTO\b/im.test(row.cells.get(FACE_COLUMN) || '')));
+  if (!selected.length) throw new Error('Não encontrei nenhuma linha “ROSTO ...” na coluna D da planilha. Confira se a descrição da cena está na coluna D.');
   const output = scriptCollector();
-  output.columns = selected[0].columns;
-  for (const sheet of selected) collectSheet(sheet.rows, sheet.columns, output, sheet.name, selected.length > 1);
-  const result = output.finish('table', {format: 'xlsx', columns: selected[0].columns, emptyMessage: `Não encontrei descrições legíveis na coluna “Descrição da cena” (${columnLetter(selected[0].columns.description)}) da planilha. Confira se o título da coluna está na primeira linha da tabela.`});
+  for (const sheet of selected) collectSheet(sheet.rows, output, sheet.name, selected.length > 1);
+  const result = output.finish('table', {format: 'xlsx'});
   return {...result, sheets: selected.map(sheet => sheet.name)};
 }
 
