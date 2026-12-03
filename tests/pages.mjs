@@ -23,10 +23,7 @@ test('Pages publica só arquivos estáticos públicos e uma configuração sem c
     await writeFile(path.join(root, '.env'), 'SECRET=private');
     await writeFile(path.join(root, 'server.js'), 'private server');
     const {output} = await buildPages({root, apiBaseUrl: 'https://api.example.com/'});
-    assert.deepEqual((await readdir(output)).sort(), [...PUBLIC_FILES, 'assets', 'vendor', 'config.js', '.nojekyll'].sort());
-    const pdfFiles = await readdir(path.join(output, 'vendor', 'pdfjs'));
-    assert.deepEqual(pdfFiles.sort(), ['LICENSE', 'cmaps', 'pdf.min.mjs', 'pdf.worker.min.mjs', 'standard_fonts'].sort());
-    assert.ok((await readFile(path.join(output, 'vendor', 'pdfjs', 'pdf.worker.min.mjs'))).length > 1000);
+    assert.deepEqual((await readdir(output)).sort(), [...PUBLIC_FILES, 'assets', 'config.js', '.nojekyll'].sort());
     assert.ok(!(await readdir(output)).includes('node_modules'), 'O pacote público não inclui node_modules.');
     assert.deepEqual(await readdir(path.join(output, 'assets')), ['emote-123.png']);
     const context = {window: {}};
