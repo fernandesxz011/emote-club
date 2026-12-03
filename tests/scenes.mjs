@@ -154,8 +154,8 @@ test('inline take actions and objects are excluded from the facial phrase and it
   assert.match(angryScene.note, /apenas 1 emote compatível/);
 });
 
-test('real facial vocabulary recognizes crying, laughing and doubt without inventing love or neutral categories', () => {
-  const scenes = recommendEmotesForDocument('ROSTO DE CHORO\nROSTO FELIZ RINDO\nROSTO DE DÚVIDA\nROSTO APAIXONADO DE JOELHOS\nROSTO PADRÃO', catalog);
+test('real facial vocabulary recognizes crying, laughing and doubt without inventing neutral categories', () => {
+  const scenes = recommendEmotesForDocument('ROSTO DE CHORO\nROSTO FELIZ RINDO\nROSTO DE DÚVIDA\nROSTO INDESCRITÍVEL DE JOELHOS\nROSTO PADRÃO', catalog);
   assert.equal(scenes[0].face.label, 'triste');
   assert.equal(scenes[1].title, 'ROSTO FELIZ RINDO');
   assert.equal(scenes[1].face.emoji, '😄');
@@ -402,4 +402,24 @@ test('specific lines can be picked individually or as ranges, in script order an
   assert.deepEqual(selectScenesByLines(scenes, '10, 11, 40-50').missing, ['11', '40-50']);
   assert.deepEqual(selectScenesByLines([{scene: 1}, {scene: 2}, {scene: 3}], '1,3').scenes, [{scene: 1}, {scene: 3}]);
   for (const text of ['', ' , ', 'abc', '0', '5-2', '1-2-3', '-4']) assert.throws(() => selectScenesByLines(scenes, text), RangeError);
+});
+
+test('expressions are matched by meaning and mix related emotions', () => {
+  const pool = ['Muito feliz', 'Medo', 'Surpresa', 'Confiança', 'Raiva', 'Feliz', 'Triste']
+    .flatMap((category, group) => Array.from({length: 5}, (_, index) => ({id: String(900000 + group * 10 + index), name: `${category} ${index + 1}`, originalName: 'Pose ' + index, category})));
+  const categories = face => new Set(recommendEmotesForDocument(face, pool)[0].recommendations.map(item => item.category));
+  assert.deepEqual(categories('ROSTO IMPRESSIONADA'), new Set(['Muito feliz', 'Medo', 'Surpresa']));
+  assert.deepEqual(categories('ROSTO MALICIOSO'), new Set(['Confiança', 'Raiva', 'Feliz']));
+  assert.deepEqual(categories('ROSTO SEM GRAÇA'), new Set(['Triste', 'Surpresa', 'Medo']));
+  assert.equal(categories('ROSTO NÃO MALICIOSO').size, 0);
+  const evil = [...pool, {id: '999999', name: 'Raiva 6', originalName: 'Evil Laugh', category: 'Raiva'}];
+  assert.ok(recommendEmotesForDocument('ROSTO MALÉFICO', evil)[0].recommendations.some(item => item.id === '999999'));
+});
+
+test('evil faces use the dedicated evil collection when the catalog has it', () => {
+  const evil = Array.from({length: 6}, (_, index) => ({id: String(950000 + index), name: 'Evil ' + index, category: 'Malvado'}));
+  const pool = [{id: '960000', name: 'Pose', category: 'Raiva'}, ...evil];
+  for (const face of ['ROSTO MALICIOSO', 'ROSTO MALVADO', 'ROSTO MALÉFICO']) {
+    assert.ok(recommendEmotesForDocument(face, pool)[0].recommendations.every(item => item.category === 'Malvado'), face);
+  }
 });

@@ -24,6 +24,8 @@ Depois da análise, use **Filtrar por arco** para mostrar apenas as cenas e suge
 
 Para ver só algumas linhas do roteiro carregado, use **Escolher linhas específicas**: marque as linhas na lista ou digite números e intervalos, como `12, 15, 20-30`. Em planilhas, valem os números das linhas; em `.docx`, a ordem das cenas. A lista acompanha o arco escolhido, e trocar de arco limpa a seleção.
 
+A categoria **Malvado** reúne 25 emotes de vilão de [`malvados.json`](malvados.json) e é usada nos rostos maliciosos. O Worker (`npm run build`) inclui a coleção e aceita a categoria. Enquanto essa versão não for implantada na API, o site mostra os emotes a partir do arquivo local e eles não podem ser salvos na conta nem enviados pela equipe.
+
 ## Pessoas e coleções
 
 A aba **Pessoas** permite buscar contas, abrir perfis e consultar as abas **Enviados** e **Salvos**. Essa área exige login e fica disponível para todos os usuários cadastrados. As coleções salvas são visíveis aos demais membros conectados; salvar ou remover um emote continua alterando somente a coleção da própria conta.
