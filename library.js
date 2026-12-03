@@ -33,7 +33,7 @@ export function listSavedItems(items, saved) {
 }
 
 const MAX_SCENE_TEXT_CHARACTERS = 200000;
-const MAX_SCENES = 500;
+const MAX_SCENES = 1000;
 const CATALOG_ID = /^\d{6,16}$/;
 const FACE_HEADING = /^\s*ROSTO\b/iu;
 const sceneNormalize = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR').replace(/\s+/g, ' ').trim();
@@ -105,7 +105,7 @@ function sceneBlocks(text) {
       continue;
     }
     if (FACE_HEADING.test(line)) {
-      if (blocks.length === MAX_SCENES) throw new Error('O roteiro ultrapassa o limite de 500 cenas. Divida o documento e tente novamente.');
+      if (blocks.length === MAX_SCENES) throw new Error('O roteiro ultrapassa o limite de 1000 cenas. Divida o documento e tente novamente.');
       if (current) current.end = match.index;
       current = {expression: line.trim(), lines: [line.trim()], context: pendingContext.join('\n').trim(), start: blocks.length ? pendingStart ?? match.index : 0, expressionStart: match.index + /ROSTO\b/iu.exec(match[1]).index, end: text.length, arc};
       blocks.push(current);
