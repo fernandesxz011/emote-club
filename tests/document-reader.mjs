@@ -100,7 +100,7 @@ test('rejects unsupported, mismatched, empty, oversized and invalid UTF-8 files'
   await assert.rejects(readSceneDocument(file(' \n\t ', 'roteiro.txt', '')), /texto legível/);
   await assert.rejects(readSceneDocument(file(Buffer.from([0xc3, 0x28]), 'roteiro.txt', '')), /UTF-8/);
   await assert.rejects(readSceneDocument(file('a'.repeat(200001), 'roteiro.txt', '')), /200 mil/);
-  await assert.rejects(readSceneDocument({name: 'a.txt', size: 10 * 1024 * 1024 + 1, arrayBuffer() {throw new Error('Must not read');}}), /10 MB/);
+  await assert.rejects(readSceneDocument({name: 'a.txt', size: 50 * 1024 * 1024 + 1, arrayBuffer() {throw new Error('Must not read');}}), /50 MB/);
 });
 
 test('stored and deflate DOCX entries reach XML parsing intact, including a data descriptor', async () => {
@@ -423,4 +423,10 @@ test('rows and cells wrapped in content controls are read like the others', asyn
     assert.equal(script.text, 'ROSTO FELIZ\n\nROSTO BRAVO\n\nROSTO TRISTE');
     assert.deepEqual(script.contextRows.map(context => context.text), ['FALA UM', 'FALA DOIS', 'FALA TRÊS']);
   });
+});
+
+test('documents up to 50 MB pass the size check and are rejected only above it', async () => {
+  const sized = (size) => ({name: 'roteiro.docx', type: mime, size, arrayBuffer: async () => new ArrayBuffer(16)});
+  await assert.rejects(readScriptDocument(sized(50 * 1024 * 1024)), error => !/limite de 50 MB/.test(error.message));
+  await assert.rejects(readScriptDocument(sized(50 * 1024 * 1024 + 1)), /limite de 50 MB/);
 });

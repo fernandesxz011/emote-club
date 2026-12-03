@@ -1,6 +1,6 @@
 import {parseArcHeading} from './script-arcs.js';
 
-const MAX_DOCUMENT_BYTES = 10 * 1024 * 1024;
+const MAX_DOCUMENT_BYTES = 50 * 1024 * 1024;
 const MAX_XML_BYTES = 12 * 1024 * 1024;
 const MAX_TEXT_CHARACTERS = 200000;
 const WORD_NAMESPACE = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
@@ -26,7 +26,7 @@ function selectedFile(file, expectedExtension) {
   }
   const type = typeof file.type === 'string' ? file.type.split(';')[0].trim().toLowerCase() : '';
   if (!MIME_TYPES[extension].has(type)) throw new Error('O tipo do arquivo não corresponde ao formato selecionado. Envie um documento .docx, .xlsx, .txt ou .md.');
-  if (file.size > MAX_DOCUMENT_BYTES) throw new Error('O arquivo ultrapassa o limite de 10 MB.');
+  if (file.size > MAX_DOCUMENT_BYTES) throw new Error('O arquivo ultrapassa o limite de 50 MB.');
   if (!file.size) throw new Error('O documento está vazio.');
   return extension;
 }
@@ -94,7 +94,7 @@ async function zipEntryXml(buffer, entryName, {kind = 'docx', optional = false, 
 async function documentXml(buffer) {return zipEntryXml(buffer, 'word/document.xml');}
 
 async function zipEntryXmlUnchecked(buffer, entryName, {optional, maxElements, missing}) {
-  if (!(buffer instanceof ArrayBuffer) || buffer.byteLength > MAX_DOCUMENT_BYTES) throw new Error('O arquivo ultrapassa o limite de 10 MB.');
+  if (!(buffer instanceof ArrayBuffer) || buffer.byteLength > MAX_DOCUMENT_BYTES) throw new Error('O arquivo ultrapassa o limite de 50 MB.');
   const view = new DataView(buffer);
   const bytes = new Uint8Array(buffer);
   const bounds = (offset, length, end = bytes.length) => {
@@ -657,7 +657,7 @@ export async function readSceneDocument(file) {
   if (extension === 'docx') return readDocxFile(file);
   if (extension === 'xlsx') return (await readXlsxScript(file)).text;
   const buffer = await file.arrayBuffer();
-  if (!(buffer instanceof ArrayBuffer) || buffer.byteLength > MAX_DOCUMENT_BYTES) throw new Error('O arquivo ultrapassa o limite de 10 MB.');
+  if (!(buffer instanceof ArrayBuffer) || buffer.byteLength > MAX_DOCUMENT_BYTES) throw new Error('O arquivo ultrapassa o limite de 50 MB.');
   let text;
   try {text = new TextDecoder('utf-8', {fatal: true}).decode(buffer);} catch {throw new Error('O texto precisa estar em UTF-8. Salve o arquivo nessa codificação e tente novamente.');}
   return readableText(text);

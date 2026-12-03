@@ -6,7 +6,7 @@ A interface de produção usa a apresentação por emoções com a lógica de co
 
 ## Analisador de roteiros
 
-Em **Emotes para o seu roteiro**, envie o roteiro do **Google Docs (.docx)** ou uma **planilha (.xlsx)**. PDFs não são aceitos. O limite por arquivo é 10 MB. Em tabelas, o leitor separa a **quarta coluna, D (descrição do take)**, da **terceira coluna, C (falas em português)**. Somente a emoção facial indicada na D determina os emotes. A coluna C aparece em **Ver texto da cena**, como contexto, e não influencia a escolha.
+Em **Emotes para o seu roteiro**, envie o roteiro do **Google Docs (.docx)** ou uma **planilha (.xlsx)**. PDFs não são aceitos. O limite por arquivo é 50 MB. Em tabelas, o leitor separa a **quarta coluna, D (descrição do take)**, da **terceira coluna, C (falas em português)**. Somente a emoção facial indicada na D determina os emotes. A coluna C aparece em **Ver texto da cena**, como contexto, e não influencia a escolha.
 
 O Word preserva a estrutura da tabela, sem depender de bordas desenhadas. Cabeçalhos de arco podem aparecer em parágrafos ou linhas mescladas. Documentos Word sem tabela também são aceitos: organize o roteiro em parágrafos com cabeçalhos como `ARCO 3` e linhas como `ROSTO FELIZ`. Nesse formato, cada linha `ROSTO ...` inicia uma cena; não há coluna C para mostrar como contexto. Arquivos antigos `.doc` precisam ser salvos como `.docx` no Word ou Google Docs.
 
