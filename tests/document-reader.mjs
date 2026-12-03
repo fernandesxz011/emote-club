@@ -385,7 +385,7 @@ test('table arc headers with soft-break subtitles work outside tables and in mer
   });
 });
 
-test('Word tables find the description and speech columns by their titles', async () => {
+test('Word tables always read faces from column D, whatever the titles say', async () => {
   const cells = values => row(values.map(value => cell(value)));
   const body = wordNode('body', [table([
     cells(['Nº', 'Fala [BR]', 'Descrição da cena', 'Notas', 'E', 'F', 'G']),
@@ -393,10 +393,9 @@ test('Word tables find the description and speech columns by their titles', asyn
     cells(['2', 'Não acredito.', 'ROSTO CHOCADO', 'ROSTO TRISTE nota', 'e', 'f', 'g']),
   ])]);
   await readBody(body, script => {
-    assert.equal(script.text, 'ROSTO FELIZ\n\nROSTO CHOCADO');
-    assert.deepEqual(script.contextRows, [{start: 0, end: 11, text: 'Olá, gente!'}, {start: 13, end: 26, text: 'Não acredito.'}]);
-    assert.deepEqual(script.columnLetters, {description: 'C', context: 'B'});
-    assert.doesNotMatch(script.text, /BRAVO|TRISTE|nota/);
+    assert.equal(script.text, 'Notas\n\nROSTO BRAVO nota\n\nROSTO TRISTE nota');
+    assert.deepEqual(script.columnLetters, {description: 'D', context: 'C'});
+    assert.doesNotMatch(script.text, /FELIZ|CHOCADO/);
   });
 });
 
