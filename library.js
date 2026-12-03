@@ -27,6 +27,25 @@ export function formatAddedDate(item) {
   return date ? date.toLocaleDateString('pt-BR') : 'Data de inclusão não informada';
 }
 
+/** Name every emote "<emotion> <number>": curated items keep catalog order, team uploads follow by date and keep their Roblox name after it. */
+export function numberEmotes(items) {
+  if (!Array.isArray(items)) throw new TypeError('Informe a lista de emotes do catálogo.');
+  const added = item => String(item.createdAt || '');
+  const ordered = [...items.filter(item => !item.addedBy),
+    ...items.filter(item => item.addedBy).sort((a, b) => added(a).localeCompare(added(b)) || String(a.id).localeCompare(String(b.id)))];
+  const counts = new Map();
+  const names = new Map();
+  for (const item of ordered) {
+    const number = (counts.get(item.category) || 0) + 1;
+    counts.set(item.category, number);
+    names.set(item, `${item.category} ${number}`);
+  }
+  return items.map(item => {
+    const originalName = item.originalName || item.name;
+    return {...item, name: item.addedBy ? `${names.get(item)} - ${originalName}` : names.get(item), originalName};
+  });
+}
+
 /** Preserve catalog order and ignore saved IDs absent from the catalog. */
 export function listSavedItems(items, saved) {
   return items.filter(item => saved.has(item.id));
@@ -293,7 +312,7 @@ export function recommendEmotesForDocument(documentText, catalog, limit = 5, con
   const origins = sourceOrigins(sourceRows, documentText.length);
   const sections = documentArcSections(arcSections, documentText.length);
   const searchable = new Map(entries.map(item => {
-    const value = sceneNormalize([item.name ?? item.n, item.description ?? item.d, ...(Array.isArray(item.tags ?? item.t) ? item.tags ?? item.t : [])].filter(value => typeof value === 'string').join(' '));
+    const value = sceneNormalize([item.originalName ?? item.name ?? item.n, item.description ?? item.d, ...(Array.isArray(item.tags ?? item.t) ? item.tags ?? item.t : [])].filter(value => typeof value === 'string').join(' '));
     return [item, {value, words: new Set(value.match(/[a-z]+/g) || [])}];
   }));
   return scopedSceneBlocks(documentText, sections).map((block, index) => {

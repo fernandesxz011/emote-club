@@ -41,7 +41,7 @@ function personName(person) {
   return String(person.displayName || person.username || 'Pessoa do Club');
 }
 
-export function createPeopleView({requestJSON, onOpenAccount, copyId, safeImage}) {
+export function createPeopleView({requestJSON, onOpenAccount, copyId, safeImage, emoteName = () => undefined}) {
   const root = document.querySelector('#people-section');
   let identity = null;
   let identityName = '';
@@ -168,8 +168,9 @@ export function createPeopleView({requestJSON, onOpenAccount, copyId, safeImage}
     const id = String(item.id || '');
     if (!/^\d{6,16}$/.test(id)) return null;
     const row = element('li', 'people-emote-row');
+    const name = emoteName(id) || item.name;
     const copy = button('', 'people-emote', () => copyId(id));
-    copy.setAttribute('aria-label', `Copiar ID de ${item.name || 'emote'}`);
+    copy.setAttribute('aria-label', `Copiar ID de ${name || 'emote'}`);
     const image = element('img');
     image.src = safeImage(item.thumbnail);
     image.alt = '';
@@ -178,7 +179,7 @@ export function createPeopleView({requestJSON, onOpenAccount, copyId, safeImage}
     image.loading = 'lazy';
     image.decoding = 'async';
     const text = element('span', 'people-emote-copy');
-    text.append(element('strong', '', item.name || 'Emote'), element('span', '', `${item.category || 'Emote'} · ${id}`));
+    text.append(element('strong', '', name || 'Emote'), element('span', '', `${item.category || 'Emote'} · ${id}`));
     const copyHint = element('span', 'people-copy-hint', 'Copiar ID');
     copyHint.append(icon('copy'));
     copy.append(image, text, copyHint);
@@ -186,7 +187,7 @@ export function createPeopleView({requestJSON, onOpenAccount, copyId, safeImage}
     external.href = `https://www.roblox.com/catalog/${id}`;
     external.target = '_blank';
     external.rel = 'noopener noreferrer';
-    external.setAttribute('aria-label', `Ver ${item.name || 'emote'} no Roblox (abre em outra aba)`);
+    external.setAttribute('aria-label', `Ver ${name || 'emote'} no Roblox (abre em outra aba)`);
     external.title = 'Ver no Roblox';
     external.append(icon('external'));
     row.append(copy, external);
