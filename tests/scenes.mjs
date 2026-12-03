@@ -127,8 +127,8 @@ test('invalid inputs, recommendation limits and oversized scripts fail clearly',
   assert.throws(() => recommendEmotesForDocument('ROSTO FELIZ', null), TypeError);
   for (const limit of [0, -1, 1.5, 6, Infinity, NaN, '5']) assert.throws(() => recommendEmotesForDocument('', catalog, limit), /1 e 5/);
   assert.throws(() => recommendEmotesForDocument('a'.repeat(200001), catalog), /200 mil caracteres/);
-  assert.throws(() => recommendEmotesForDocument('ROSTO FELIZ\n'.repeat(501), catalog), /500 cenas/);
-  assert.equal(recommendEmotesForDocument('ROSTO FELIZ\n'.repeat(500), catalog).length, 500);
+  assert.throws(() => recommendEmotesForDocument('ROSTO FELIZ\n'.repeat(1001), catalog), /1000 cenas/);
+  assert.equal(recommendEmotesForDocument('ROSTO FELIZ\n'.repeat(1000), catalog).length, 1000);
 });
 
 test('a long facial line remains bounded and keeps its original classification', () => {
